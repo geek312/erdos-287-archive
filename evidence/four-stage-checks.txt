@@ -1,0 +1,49 @@
+Lean 4.33.1, Linux, 29 December 2026
+lake build Paper287 Paper287.Parity
+Build completed successfully (9340 jobs).
+python3.12 -B tools/check_paper.py --jobs 5 --with-parity
+PASS signatures Paper287 2 Classical.choice, Quot.sound, propext
+PASS signatures Parity 5 Classical.choice, Quot.sound, propext
+PASS signatures Extended 267 Classical.choice, Quot.sound, propext
+PASS kernel Paper287.BinaryChoice
+PASS kernel Paper287.BulkBounds
+PASS kernel Paper287.Chains
+PASS kernel Paper287.Completion
+PASS kernel Paper287.Construction
+PASS kernel Paper287.Counting
+PASS kernel Paper287.Descent
+PASS kernel Paper287.EvenReserve
+PASS kernel Paper287.Exceptional
+PASS kernel Paper287.Finite
+PASS kernel Paper287.Fourier
+PASS kernel Paper287.Geometry
+PASS kernel Paper287.Incidence
+PASS kernel Paper287.Isolation
+PASS kernel Paper287.LargeTail
+PASS kernel Paper287.LayerDensity
+PASS kernel Paper287.Layers
+PASS kernel Paper287.MajorArc
+PASS kernel Paper287.Manuscript
+PASS kernel Paper287.OddDense
+PASS kernel Paper287.Parity
+PASS kernel Paper287.Pools
+PASS kernel Paper287.Pressure
+PASS kernel Paper287.PrimeBand
+PASS kernel Paper287.PrimeSupply
+PASS kernel Paper287.Quarter
+PASS kernel Paper287.Radius
+PASS kernel Paper287.Residues
+PASS kernel Paper287.Rounded
+PASS kernel Paper287.Scale
+PASS kernel Paper287.Schedule
+PASS kernel Paper287.SmoothHit
+PASS kernel Paper287.SmoothSparse
+PASS kernel Paper287.StripSupply
+PASS kernel Paper287.Thermodynamic
+PASS kernel Paper287.TiltLimit
+PASS kernel Paper287.Tilted
+PASS kernel Paper287.Transfer
+PASS kernel Paper287.Variance
+PASS kernel Paper287.Walls
+PASS kernel Paper287.Windows
+PASS 274 public theorem declarations, 41 module replays

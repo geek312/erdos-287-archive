@@ -4,14 +4,18 @@ Source companion to Junlong Xing, *Reciprocal sums with denominator gaps at most
 
 [Erdős Problem 287](https://www.erdosproblems.com/287) asks whether every representation of one by distinct unit fractions with denominators greater than one has a gap of at least three. **This archive does not settle the problem.** The weighted construction and the near-unit families in the paper do not give a counterexample.
 
+## Four-stage construction
+
+[Construction.lean](Paper287/Construction.lean) gives a conditional proof of both exponential rates, including eventual nonemptiness of the weighted family. The remaining hypotheses are three estimates on the sites in the paper. [The statement guide](docs/FOUR_STAGES.md) lists them with their quantifiers. The even reserves, the tilt, the variance estimate and the subset selections are proved within the development.
+
 ## What is proved
 
 | Paper | Formal scope |
 | --- | --- |
 | Theorem 1.5 and Lemma 2.1 | [General wall identities](Paper287/Walls.lean), [finite incidence bound](Paper287/Windows.lean) and [asymptotic consequences with a prime-count input](Paper287/Scale.lean) |
-| Theorem 1.1 | [Finite high-frequency reduction](Paper287/Completion.lean) and [tilted inversion](Paper287/Tilted.lean) |
-| Propositions 4.1–4.2 | [Chain factorization](Paper287/Chains.lean), [free sites](Paper287/Finite.lean), [finite cumulants](Paper287/Pressure.lean) and [order-zero pressure limit](Paper287/Thermodynamic.lean) |
-| Theorems 1.2–1.3 | [Exact family inclusion](Paper287/Rounded.lean) and [rate transfer conditional on the weighted count](Paper287/Transfer.lean) |
+| Theorem 1.1 | [Finite high-frequency reduction](Paper287/Completion.lean), [tilted inversion](Paper287/Tilted.lean) and [central-arc positivity](Paper287/MajorArc.lean) |
+| Propositions 4.1–4.2 | [Chain factorization](Paper287/Chains.lean), [free sites](Paper287/Finite.lean), [finite cumulants](Paper287/Pressure.lean), [pressure](Paper287/Thermodynamic.lean) and [limiting tilt](Paper287/TiltLimit.lean) |
+| Theorems 1.2–1.3 | [Exact family inclusion](Paper287/Rounded.lean) and [counting under explicit site estimates](Paper287/Construction.lean) |
 | Propositions 5.3 and 5.5 | [Fourier coverage criterion](Paper287/Fourier.lean), [prime layers](Paper287/Layers.lean) and [coverage limit](Paper287/LayerDensity.lean) |
 | Proposition A.3 | [Parity identities and moving intervals through twice the original scale](Paper287/Parity.lean) |
 | Finite exclusion in (1.4) | [Lower certificate](verification/ladder/LongCuts.lean) and [upper-bound bridge](verification/classical/Application3011.lean) |
@@ -37,7 +41,7 @@ lake build Paper287.Parity
 python3.12 -B tools/check_paper.py --parity-only
 ```
 
-After both builds, `--with-parity` checks all 16 modules in one run. The checker verifies the printed types and axioms of 133 public theorem declarations and replays each module in the kernel. See [selected output](evidence/extended-checks.txt) and [scope of the verification](docs/VERIFICATION.md). These declarations include elementary lemmas and conditional implications.
+After both builds, `--with-parity` checks all 41 modules in one run. The checker verifies the printed types and axioms of 274 public theorem declarations and replays each module in the kernel. See [selected output](evidence/four-stage-checks.txt) and [scope of the verification](docs/VERIFICATION.md). These declarations include elementary lemmas and conditional implications.
 
 ## Check the numerical examples
 

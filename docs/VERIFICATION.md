@@ -1,5 +1,11 @@
 # Verification record
 
+## Four-stage reduction · 29 December 2026
+
+The [combined check](../evidence/four-stage-checks.txt) on Linux used the pinned Lean 4.33.1 and Mathlib. The build reported 9,340 Lake jobs including dependencies, with the dependency cache available. Each of the 41 paper modules was kernel-replayed with `leanchecker`. The [original two statements](../audit/Paper287Types.txt), [267 main additions](../audit/ExtendedTypes.txt) and [five appendix statements](../audit/ParityTypes.txt) cover 274 distinct public theorems, including lemmas. The recorded signatures and axiom lists match the fresh probes. Only `propext`, `Classical.choice` and `Quot.sound` occur. These checks cover the paper modules and do not replay the entire historical dependency graph. [Read the remaining hypotheses](FOUR_STAGES.md) before citing the rate results.
+
+The prior [extended release](https://github.com/geek312/erdos-287-archive/tree/4dd4d569d12409b10bc5b7b3a6288125bd1fd2f9) and its archived verification record remain available.
+
 ## Extended formalization · 29 December 2026
 
 The [release check](../evidence/extended-checks.txt) ran on Linux using the pinned Lean 4.33.1 and Mathlib. The paper target and the appendix target built together (9,315 Lake jobs including dependencies). Existing dependency objects were available, including historical parity modules. Each of the 16 modules under `Paper287/` was kernel-replayed. The project and the selected companion proofs passed. The historical code emits linter warnings. The check does not replay every imported dependency or establish the analytic hypotheses of implications.
@@ -7,7 +13,7 @@ The [release check](../evidence/extended-checks.txt) ran on Linux using the pinn
 | Probe | Theorem declarations | Exact types and axiom lists |
 | --- | ---: | --- |
 | [Original interface](../audit/Paper287Audit.lean) | 2 | [Original types](../audit/Paper287Types.txt) |
-| [Sections 1–5, additions](../audit/ExtendedAudit.lean) | 126 | [Extended types](../audit/ExtendedTypes.txt) |
+| [Sections 1–5, additions](https://github.com/geek312/erdos-287-archive/blob/4dd4d569d12409b10bc5b7b3a6288125bd1fd2f9/audit/ExtendedAudit.lean) | 126 | [Extended types at that release](https://github.com/geek312/erdos-287-archive/blob/4dd4d569d12409b10bc5b7b3a6288125bd1fd2f9/audit/ExtendedTypes.txt) |
 | [Appendix A.3](../audit/ParityAudit.lean) | 5 | [Parity types](../audit/ParityTypes.txt) |
 
 The combined logical dependencies were `propext`, `Classical.choice` and `Quot.sound`. The original two signatures agreed byte for byte with the first release. The 133 declarations include intermediate results. [The statement guide](COVERAGE.md) indicates where external hypotheses remain. The checks below document the earlier snapshot. In particular, `tools/replay.py` retains its historical scope. Use [the new check](../tools/check_paper.py) to cover the extended proofs.
