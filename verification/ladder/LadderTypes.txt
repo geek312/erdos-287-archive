@@ -1,0 +1,959 @@
+Erdos287.LongPower.repeatQ : ℕ → ℕ → ℕ → ℕ → ℕ
+'Erdos287.LongPower.repeatQ' does not depend on any axioms
+def Erdos287.LongPower.repeatQ : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun q n a x => Nat.brecOn x (Erdos287.LongPower.repeatQ._f q n a)
+Erdos287.LongPower.lucas : ℕ → ℕ → ℕ → Bool
+'Erdos287.LongPower.lucas' depends on axioms: [propext]
+def Erdos287.LongPower.lucas : ℕ → ℕ → ℕ → Bool :=
+fun q s a =>
+  have p := 6 * q ^ s + 1;
+  have w := Erdos287.LongPower.repeatQ q p a (s - 1);
+  have u := Erdos287Certificate.powMod w q p;
+  u ^ 6 % p == 1 && !u ^ 3 % p == 1 && !u ^ 2 % p == 1 && !w ^ 6 % p == 1
+Erdos287.LongPower.Entry : Type
+'Erdos287.LongPower.Entry' does not depend on any axioms
+@[reducible] def Erdos287.LongPower.Entry : Type :=
+Erdos287.Power.Row × ℕ
+Erdos287.LongPower.valid : Erdos287.Power.Row → ℕ → Bool
+'Erdos287.LongPower.valid' depends on axioms: [propext]
+def Erdos287.LongPower.valid : Erdos287.Power.Row → ℕ → Bool :=
+fun r a =>
+  Decidable.decide (2436559 < r.q ∧ r.q < 2 ^ 40 ∧ 0 < r.s) && Erdos287.Power.certify r.q [2] r.proofTree &&
+    Erdos287.LongPower.lucas r.q r.s a
+Erdos287.LongPower.test : ℕ → ℕ → List Erdos287.LongPower.Entry → Bool
+'Erdos287.LongPower.test' depends on axioms: [propext]
+def Erdos287.LongPower.test : ℕ → ℕ → List Erdos287.LongPower.Entry → Bool :=
+fun l u x => List.brecOn (motive := fun x => ℕ → Bool) x (Erdos287.LongPower.test._f u) l
+@Erdos287.LongPower.short : ∀ {p q : ℕ}, 0 < p → q < 2 ^ 40 → ∀ (a : ℕ), ↑(Erdos287Certificate.powMod a q p) = ↑a ^ q
+'Erdos287.LongPower.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.LongPower.repeatQ_spec : ∀ {p q : ℕ},
+  0 < p → q < 2 ^ 40 → ∀ (a s : ℕ), ↑(Erdos287.LongPower.repeatQ q p a s) = ↑a ^ q ^ s
+'Erdos287.LongPower.repeatQ_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.LongPower.residue : ∀ {p : ℕ}, 1 < p → ∀ (x j : ℕ), x ^ j % p = 1 ↔ ↑x ^ j = 1
+'Erdos287.LongPower.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.LongPower.lucas_sound : ∀ {q s a : ℕ},
+  Nat.Prime q → 0 < s → q < 2 ^ 40 → Erdos287.LongPower.lucas q s a = Bool.true → Nat.Prime (6 * q ^ s + 1)
+'Erdos287.LongPower.lucas_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.LongPower.valid_prime : ∀ {r : Erdos287.Power.Row} {a : ℕ},
+  Erdos287.LongPower.valid r a = Bool.true → Nat.Prime r.q ∧ 0 < r.s ∧ 2436559 < r.q ∧ Nat.Prime (r.z + 1)
+'Erdos287.LongPower.valid_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.LongPower.span_of_valid : ∀ {r : Erdos287.Power.Row} {a : ℕ},
+  Erdos287.LongPower.valid r a = Bool.true → Erdos287.Power.Span r.z r.stop
+'Erdos287.LongPower.span_of_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.LongPower.test_sound : ∀ {l u : ℕ} {rows : List Erdos287.LongPower.Entry},
+  Erdos287.LongPower.test l u rows = Bool.true → Erdos287.Power.Span l u
+'Erdos287.LongPower.test_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287.LongPower.rowsB0000 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0000' does not depend on any axioms
+Erdos287.LongPower.testB0000 : Erdos287.LongPower.test (224 * 10 ^ 1998) (271 * (6 * 538219828957 ^ 171) / 100)
+    Erdos287.LongPower.rowsB0000 =
+  Bool.true
+'Erdos287.LongPower.testB0000' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0016 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0016' does not depend on any axioms
+Erdos287.LongPower.testB0016 : Erdos287.LongPower.test (271 * (6 * 538219828957 ^ 171) / 100)
+    (271 * (6 * 504176956477 ^ 172) / 100) Erdos287.LongPower.rowsB0016 =
+  Bool.true
+'Erdos287.LongPower.testB0016' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0032 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0032' does not depend on any axioms
+Erdos287.LongPower.testB0032 : Erdos287.LongPower.test (271 * (6 * 504176956477 ^ 172) / 100)
+    (271 * (6 * 472644112573 ^ 173) / 100) Erdos287.LongPower.rowsB0032 =
+  Bool.true
+'Erdos287.LongPower.testB0032' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0048 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0048' does not depend on any axioms
+Erdos287.LongPower.testB0048 : Erdos287.LongPower.test (271 * (6 * 472644112573 ^ 173) / 100)
+    (271 * (6 * 517762463353 ^ 173) / 100) Erdos287.LongPower.rowsB0048 =
+  Bool.true
+'Erdos287.LongPower.testB0048' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0064 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0064' does not depend on any axioms
+Erdos287.LongPower.testB0064 : Erdos287.LongPower.test (271 * (6 * 517762463353 ^ 173) / 100)
+    (271 * (6 * 416292395291 ^ 175) / 100) Erdos287.LongPower.rowsB0064 =
+  Bool.true
+'Erdos287.LongPower.testB0064' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0080 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0080' does not depend on any axioms
+Erdos287.LongPower.testB0080 : Erdos287.LongPower.test (271 * (6 * 416292395291 ^ 175) / 100)
+    (271 * (6 * 455556462401 ^ 175) / 100) Erdos287.LongPower.rowsB0080 =
+  Bool.true
+'Erdos287.LongPower.testB0080' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0096 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0096' does not depend on any axioms
+Erdos287.LongPower.testB0096 : Erdos287.LongPower.test (271 * (6 * 455556462401 ^ 175) / 100)
+    (271 * (6 * 498523954561 ^ 175) / 100) Erdos287.LongPower.rowsB0096 =
+  Bool.true
+'Erdos287.LongPower.testB0096' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0112 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0112' does not depend on any axioms
+Erdos287.LongPower.testB0112 : Erdos287.LongPower.test (271 * (6 * 498523954561 ^ 175) / 100)
+    (271 * (6 * 467889444083 ^ 176) / 100) Erdos287.LongPower.rowsB0112 =
+  Bool.true
+'Erdos287.LongPower.testB0112' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0128 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0128' does not depend on any axioms
+Erdos287.LongPower.testB0128 : Erdos287.LongPower.test (271 * (6 * 467889444083 ^ 176) / 100)
+    (271 * (6 * 511757949127 ^ 176) / 100) Erdos287.LongPower.rowsB0128 =
+  Bool.true
+'Erdos287.LongPower.testB0128' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0144 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0144' does not depend on any axioms
+Erdos287.LongPower.testB0144 : Erdos287.LongPower.test (271 * (6 * 511757949127 ^ 176) / 100)
+    (271 * (6 * 480411095617 ^ 177) / 100) Erdos287.LongPower.rowsB0144 =
+  Bool.true
+'Erdos287.LongPower.testB0144' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0160 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0160' does not depend on any axioms
+Erdos287.LongPower.testB0160 : Erdos287.LongPower.test (271 * (6 * 480411095617 ^ 177) / 100)
+    (271 * (6 * 525187734713 ^ 177) / 100) Erdos287.LongPower.rowsB0160 =
+  Bool.true
+'Erdos287.LongPower.testB0160' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0176 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0176' does not depend on any axioms
+Erdos287.LongPower.testB0176 : Erdos287.LongPower.test (271 * (6 * 525187734713 ^ 177) / 100)
+    (271 * (6 * 493121683801 ^ 178) / 100) Erdos287.LongPower.rowsB0176 =
+  Bool.true
+'Erdos287.LongPower.testB0176' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0192 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0192' does not depend on any axioms
+Erdos287.LongPower.testB0192 : Erdos287.LongPower.test (271 * (6 * 493121683801 ^ 178) / 100)
+    (271 * (6 * 538813153771 ^ 178) / 100) Erdos287.LongPower.rowsB0192 =
+  Bool.true
+'Erdos287.LongPower.testB0192' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0208 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0208' does not depend on any axioms
+Erdos287.LongPower.testB0208 : Erdos287.LongPower.test (271 * (6 * 538813153771 ^ 178) / 100)
+    (271 * (6 * 506020857367 ^ 179) / 100) Erdos287.LongPower.rowsB0208 =
+  Bool.true
+'Erdos287.LongPower.testB0208' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0224 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0224' does not depend on any axioms
+Erdos287.LongPower.testB0224 : Erdos287.LongPower.test (271 * (6 * 506020857367 ^ 179) / 100)
+    (271 * (6 * 409908367703 ^ 181) / 100) Erdos287.LongPower.rowsB0224 =
+  Bool.true
+'Erdos287.LongPower.testB0224' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0240 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0240' does not depend on any axioms
+Erdos287.LongPower.testB0240 : Erdos287.LongPower.test (271 * (6 * 409908367703 ^ 181) / 100)
+    (271 * (6 * 447232082917 ^ 181) / 100) Erdos287.LongPower.rowsB0240 =
+  Bool.true
+'Erdos287.LongPower.testB0240' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0256 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0256' does not depend on any axioms
+Erdos287.LongPower.testB0256 : Erdos287.LongPower.test (271 * (6 * 447232082917 ^ 181) / 100)
+    (271 * (6 * 487954255807 ^ 181) / 100) Erdos287.LongPower.rowsB0256 =
+  Bool.true
+'Erdos287.LongPower.testB0256' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0272 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0272' does not depend on any axioms
+Erdos287.LongPower.testB0272 : Erdos287.LongPower.test (271 * (6 * 487954255807 ^ 181) / 100)
+    (271 * (6 * 532384324957 ^ 181) / 100) Erdos287.LongPower.rowsB0272 =
+  Bool.true
+'Erdos287.LongPower.testB0272' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0288 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0288' does not depend on any axioms
+Erdos287.LongPower.testB0288 : Erdos287.LongPower.test (271 * (6 * 532384324957 ^ 181) / 100)
+    (271 * (6 * 500534121119 ^ 182) / 100) Erdos287.LongPower.rowsB0288 =
+  Bool.true
+'Erdos287.LongPower.testB0288' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0304 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0304' does not depend on any axioms
+Erdos287.LongPower.testB0304 : Erdos287.LongPower.test (271 * (6 * 500534121119 ^ 182) / 100)
+    (271 * (6 * 470906710921 ^ 183) / 100) Erdos287.LongPower.rowsB0304 =
+  Bool.true
+'Erdos287.LongPower.testB0304' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0320 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0320' does not depend on any axioms
+Erdos287.LongPower.testB0320 : Erdos287.LongPower.test (271 * (6 * 470906710921 ^ 183) / 100)
+    (271 * (6 * 513295519861 ^ 183) / 100) Erdos287.LongPower.rowsB0320 =
+  Bool.true
+'Erdos287.LongPower.testB0320' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0336 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0336' does not depend on any axioms
+Erdos287.LongPower.testB0336 : Erdos287.LongPower.test (271 * (6 * 513295519861 ^ 183) / 100)
+    (271 * (6 * 483006871349 ^ 184) / 100) Erdos287.LongPower.rowsB0336 =
+  Bool.true
+'Erdos287.LongPower.testB0336' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0352 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0352' does not depend on any axioms
+Erdos287.LongPower.testB0352 : Erdos287.LongPower.test (271 * (6 * 483006871349 ^ 184) / 100)
+    (271 * (6 * 526238177873 ^ 184) / 100) Erdos287.LongPower.rowsB0352 =
+  Bool.true
+'Erdos287.LongPower.testB0352' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0368 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0368' does not depend on any axioms
+Erdos287.LongPower.testB0368 : Erdos287.LongPower.test (271 * (6 * 526238177873 ^ 184) / 100)
+    (271 * (6 * 495281878361 ^ 185) / 100) Erdos287.LongPower.rowsB0368 =
+  Bool.true
+'Erdos287.LongPower.testB0368' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0384 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0384' does not depend on any axioms
+Erdos287.LongPower.testB0384 : Erdos287.LongPower.test (271 * (6 * 495281878361 ^ 185) / 100)
+    (271 * (6 * 539362088131 ^ 185) / 100) Erdos287.LongPower.rowsB0384 =
+  Bool.true
+'Erdos287.LongPower.testB0384' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0400 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0400' does not depend on any axioms
+Erdos287.LongPower.testB0400 : Erdos287.LongPower.test (271 * (6 * 539362088131 ^ 185) / 100)
+    (271 * (6 * 439579576067 ^ 187) / 100) Erdos287.LongPower.rowsB0400 =
+  Bool.true
+'Erdos287.LongPower.testB0400' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0416 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0416' does not depend on any axioms
+Erdos287.LongPower.testB0416 : Erdos287.LongPower.test (271 * (6 * 439579576067 ^ 187) / 100)
+    (271 * (6 * 478265941457 ^ 187) / 100) Erdos287.LongPower.rowsB0416 =
+  Bool.true
+'Erdos287.LongPower.testB0416' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0432 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0432' does not depend on any axioms
+Erdos287.LongPower.testB0432 : Erdos287.LongPower.test (271 * (6 * 478265941457 ^ 187) / 100)
+    (271 * (6 * 520356891757 ^ 187) / 100) Erdos287.LongPower.rowsB0432 =
+  Bool.true
+'Erdos287.LongPower.testB0432' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0448 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0448' does not depend on any axioms
+Erdos287.LongPower.testB0448 : Erdos287.LongPower.test (271 * (6 * 520356891757 ^ 187) / 100)
+    (271 * (6 * 490249979579 ^ 188) / 100) Erdos287.LongPower.rowsB0448 =
+  Bool.true
+'Erdos287.LongPower.testB0448' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0464 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0464' does not depend on any axioms
+Erdos287.LongPower.testB0464 : Erdos287.LongPower.test (271 * (6 * 490249979579 ^ 188) / 100)
+    (271 * (6 * 533156309311 ^ 188) / 100) Erdos287.LongPower.rowsB0464 =
+  Bool.true
+'Erdos287.LongPower.testB0464' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0480 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0480' does not depend on any axioms
+Erdos287.LongPower.testB0480 : Erdos287.LongPower.test (271 * (6 * 533156309311 ^ 188) / 100)
+    (271 * (6 * 502402633633 ^ 189) / 100) Erdos287.LongPower.rowsB0480 =
+  Bool.true
+'Erdos287.LongPower.testB0480' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0496 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0496' does not depend on any axioms
+Erdos287.LongPower.testB0496 : Erdos287.LongPower.test (271 * (6 * 502402633633 ^ 189) / 100)
+    (271 * (6 * 473719073039 ^ 190) / 100) Erdos287.LongPower.rowsB0496 =
+  Bool.true
+'Erdos287.LongPower.testB0496' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0512 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0512' does not depend on any axioms
+Erdos287.LongPower.testB0512 : Erdos287.LongPower.test (271 * (6 * 473719073039 ^ 190) / 100)
+    (271 * (6 * 514723863209 ^ 190) / 100) Erdos287.LongPower.rowsB0512 =
+  Bool.true
+'Erdos287.LongPower.testB0512' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0528 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0528' does not depend on any axioms
+Erdos287.LongPower.testB0528 : Erdos287.LongPower.test (271 * (6 * 514723863209 ^ 190) / 100)
+    (271 * (6 * 485424751571 ^ 191) / 100) Erdos287.LongPower.rowsB0528 =
+  Bool.true
+'Erdos287.LongPower.testB0528' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0544 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0544' does not depend on any axioms
+Erdos287.LongPower.testB0544 : Erdos287.LongPower.test (271 * (6 * 485424751571 ^ 191) / 100)
+    (271 * (6 * 527213595283 ^ 191) / 100) Erdos287.LongPower.rowsB0544 =
+  Bool.true
+'Erdos287.LongPower.testB0544' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0560 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0560' does not depend on any axioms
+Erdos287.LongPower.testB0560 : Erdos287.LongPower.test (271 * (6 * 527213595283 ^ 191) / 100)
+    (271 * (6 * 432522060871 ^ 193) / 100) Erdos287.LongPower.rowsB0560 =
+  Bool.true
+'Erdos287.LongPower.testB0560' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0576 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0576' does not depend on any axioms
+Erdos287.LongPower.testB0576 : Erdos287.LongPower.test (271 * (6 * 432522060871 ^ 193) / 100)
+    (271 * (6 * 469354805687 ^ 193) / 100) Erdos287.LongPower.rowsB0576 =
+  Bool.true
+'Erdos287.LongPower.testB0576' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0592 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0592' does not depend on any axioms
+Erdos287.LongPower.testB0592 : Erdos287.LongPower.test (271 * (6 * 469354805687 ^ 193) / 100)
+    (271 * (6 * 509324198561 ^ 193) / 100) Erdos287.LongPower.rowsB0592 =
+  Bool.true
+'Erdos287.LongPower.testB0592' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0608 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0608' does not depend on any axioms
+Erdos287.LongPower.testB0608 : Erdos287.LongPower.test (271 * (6 * 509324198561 ^ 193) / 100)
+    (271 * (6 * 480793975891 ^ 194) / 100) Erdos287.LongPower.rowsB0608 =
+  Bool.true
+'Erdos287.LongPower.testB0608' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0624 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0624' does not depend on any axioms
+Erdos287.LongPower.testB0624 : Erdos287.LongPower.test (271 * (6 * 480793975891 ^ 194) / 100)
+    (271 * (6 * 521517872041 ^ 194) / 100) Erdos287.LongPower.rowsB0624 =
+  Bool.true
+'Erdos287.LongPower.testB0624' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0640 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0640' does not depend on any axioms
+Erdos287.LongPower.testB0640 : Erdos287.LongPower.test (271 * (6 * 521517872041 ^ 194) / 100)
+    (271 * (6 * 492390361847 ^ 195) / 100) Erdos287.LongPower.rowsB0640 =
+  Bool.true
+'Erdos287.LongPower.testB0640' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0656 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0656' does not depend on any axioms
+Erdos287.LongPower.testB0656 : Erdos287.LongPower.test (271 * (6 * 492390361847 ^ 195) / 100)
+    (271 * (6 * 533873877703 ^ 195) / 100) Erdos287.LongPower.rowsB0656 =
+  Bool.true
+'Erdos287.LongPower.testB0656' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0672 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0672' does not depend on any axioms
+Erdos287.LongPower.testB0672 : Erdos287.LongPower.test (271 * (6 * 533873877703 ^ 195) / 100)
+    (271 * (6 * 504143938777 ^ 196) / 100) Erdos287.LongPower.rowsB0672 =
+  Bool.true
+'Erdos287.LongPower.testB0672' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0688 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0688' does not depend on any axioms
+Erdos287.LongPower.testB0688 : Erdos287.LongPower.test (271 * (6 * 504143938777 ^ 196) / 100)
+    (271 * (6 * 476346631483 ^ 197) / 100) Erdos287.LongPower.rowsB0688 =
+  Bool.true
+'Erdos287.LongPower.testB0688' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0704 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0704' does not depend on any axioms
+Erdos287.LongPower.testB0704 : Erdos287.LongPower.test (271 * (6 * 476346631483 ^ 197) / 100)
+    (271 * (6 * 516054393557 ^ 197) / 100) Erdos287.LongPower.rowsB0704 =
+  Bool.true
+'Erdos287.LongPower.testB0704' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0720 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0720' does not depend on any axioms
+Erdos287.LongPower.testB0720 : Erdos287.LongPower.test (271 * (6 * 516054393557 ^ 197) / 100)
+    (271 * (6 * 425993315171 ^ 199) / 100) Erdos287.LongPower.rowsB0720 =
+  Bool.true
+'Erdos287.LongPower.testB0720' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0736 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0736' does not depend on any axioms
+Erdos287.LongPower.testB0736 : Erdos287.LongPower.test (271 * (6 * 425993315171 ^ 199) / 100)
+    (271 * (6 * 461132520677 ^ 199) / 100) Erdos287.LongPower.rowsB0736 =
+  Bool.true
+'Erdos287.LongPower.testB0736' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0752 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0752' does not depend on any axioms
+Erdos287.LongPower.testB0752 : Erdos287.LongPower.test (271 * (6 * 461132520677 ^ 199) / 100)
+    (271 * (6 * 499170152773 ^ 199) / 100) Erdos287.LongPower.rowsB0752 =
+  Bool.true
+'Erdos287.LongPower.testB0752' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0768 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0768' does not depend on any axioms
+Erdos287.LongPower.testB0768 : Erdos287.LongPower.test (271 * (6 * 499170152773 ^ 199) / 100)
+    (271 * (6 * 540345519947 ^ 199) / 100) Erdos287.LongPower.rowsB0768 =
+  Bool.true
+'Erdos287.LongPower.testB0768' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0784 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0784' does not depend on any axioms
+Erdos287.LongPower.testB0784 : Erdos287.LongPower.test (271 * (6 * 540345519947 ^ 199) / 100)
+    (271 * (6 * 510809487557 ^ 200) / 100) Erdos287.LongPower.rowsB0784 =
+  Bool.true
+'Erdos287.LongPower.testB0784' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0800 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0800' does not depend on any axioms
+Erdos287.LongPower.testB0800 : Erdos287.LongPower.test (271 * (6 * 510809487557 ^ 200) / 100)
+    (271 * (6 * 483158042113 ^ 201) / 100) Erdos287.LongPower.rowsB0800 =
+  Bool.true
+'Erdos287.LongPower.testB0800' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0816 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0816' does not depend on any axioms
+Erdos287.LongPower.testB0816 : Erdos287.LongPower.test (271 * (6 * 483158042113 ^ 201) / 100)
+    (271 * (6 * 522600331091 ^ 201) / 100) Erdos287.LongPower.rowsB0816 =
+  Bool.true
+'Erdos287.LongPower.testB0816' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0832 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0832' does not depend on any axioms
+Erdos287.LongPower.testB0832 : Erdos287.LongPower.test (271 * (6 * 522600331091 ^ 201) / 100)
+    (271 * (6 * 494390857861 ^ 202) / 100) Erdos287.LongPower.rowsB0832 =
+  Bool.true
+'Erdos287.LongPower.testB0832' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0848 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0848' does not depend on any axioms
+Erdos287.LongPower.testB0848 : Erdos287.LongPower.test (271 * (6 * 494390857861 ^ 202) / 100)
+    (271 * (6 * 534542461031 ^ 202) / 100) Erdos287.LongPower.rowsB0848 =
+  Bool.true
+'Erdos287.LongPower.testB0848' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0864 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0864' does not depend on any axioms
+Erdos287.LongPower.testB0864 : Erdos287.LongPower.test (271 * (6 * 534542461031 ^ 202) / 100)
+    (271 * (6 * 505770572341 ^ 203) / 100) Erdos287.LongPower.rowsB0864 =
+  Bool.true
+'Erdos287.LongPower.testB0864' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0880 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0880' does not depend on any axioms
+Erdos287.LongPower.testB0880 : Erdos287.LongPower.test (271 * (6 * 505770572341 ^ 203) / 100)
+    (271 * (6 * 419936886851 ^ 205) / 100) Erdos287.LongPower.rowsB0880 =
+  Bool.true
+'Erdos287.LongPower.testB0880' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0896 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0896' does not depend on any axioms
+Erdos287.LongPower.testB0896 : Erdos287.LongPower.test (271 * (6 * 419936886851 ^ 205) / 100)
+    (271 * (6 * 453523137763 ^ 205) / 100) Erdos287.LongPower.rowsB0896 =
+  Bool.true
+'Erdos287.LongPower.testB0896' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0912 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0912' does not depend on any axioms
+Erdos287.LongPower.testB0912 : Erdos287.LongPower.test (271 * (6 * 453523137763 ^ 205) / 100)
+    (271 * (6 * 489795570983 ^ 205) / 100) Erdos287.LongPower.rowsB0912 =
+  Bool.true
+'Erdos287.LongPower.testB0912' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0928 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0928' does not depend on any axioms
+Erdos287.LongPower.testB0928 : Erdos287.LongPower.test (271 * (6 * 489795570983 ^ 205) / 100)
+    (271 * (6 * 528969011993 ^ 205) / 100) Erdos287.LongPower.rowsB0928 =
+  Bool.true
+'Erdos287.LongPower.testB0928' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0944 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0944' does not depend on any axioms
+Erdos287.LongPower.testB0944 : Erdos287.LongPower.test (271 * (6 * 528969011993 ^ 205) / 100)
+    (271 * (6 * 500926028111 ^ 206) / 100) Erdos287.LongPower.rowsB0944 =
+  Bool.true
+'Erdos287.LongPower.testB0944' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0960 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0960' does not depend on any axioms
+Erdos287.LongPower.testB0960 : Erdos287.LongPower.test (271 * (6 * 500926028111 ^ 206) / 100)
+    (271 * (6 * 540787615301 ^ 206) / 100) Erdos287.LongPower.rowsB0960 =
+  Bool.true
+'Erdos287.LongPower.testB0960' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0976 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0976' does not depend on any axioms
+Erdos287.LongPower.testB0976 : Erdos287.LongPower.test (271 * (6 * 540787615301 ^ 206) / 100)
+    (271 * (6 * 512198134171 ^ 207) / 100) Erdos287.LongPower.rowsB0976 =
+  Bool.true
+'Erdos287.LongPower.testB0976' depends on axioms: [propext]
+Erdos287.LongPower.rowsB0992 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB0992' does not depend on any axioms
+Erdos287.LongPower.testB0992 : Erdos287.LongPower.test (271 * (6 * 512198134171 ^ 207) / 100)
+    (271 * (6 * 485373508309 ^ 208) / 100) Erdos287.LongPower.rowsB0992 =
+  Bool.true
+'Erdos287.LongPower.testB0992' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1008 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1008' does not depend on any axioms
+Erdos287.LongPower.testB1008 : Erdos287.LongPower.test (271 * (6 * 485373508309 ^ 208) / 100)
+    (271 * (6 * 523611948023 ^ 208) / 100) Erdos287.LongPower.rowsB1008 =
+  Bool.true
+'Erdos287.LongPower.testB1008' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1024 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1024' does not depend on any axioms
+Erdos287.LongPower.testB1024 : Erdos287.LongPower.test (271 * (6 * 523611948023 ^ 208) / 100)
+    (271 * (6 * 496264919197 ^ 209) / 100) Erdos287.LongPower.rowsB1024 =
+  Bool.true
+'Erdos287.LongPower.testB1024' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1040 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1040' does not depend on any axioms
+Erdos287.LongPower.testB1040 : Erdos287.LongPower.test (271 * (6 * 496264919197 ^ 209) / 100)
+    (271 * (6 * 535167121921 ^ 209) / 100) Erdos287.LongPower.rowsB1040 =
+  Bool.true
+'Erdos287.LongPower.testB1040' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1056 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1056' does not depend on any axioms
+Erdos287.LongPower.testB1056 : Erdos287.LongPower.test (271 * (6 * 535167121921 ^ 209) / 100)
+    (271 * (6 * 446461657511 ^ 211) / 100) Erdos287.LongPower.rowsB1056 =
+  Bool.true
+'Erdos287.LongPower.testB1056' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1072 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1072' does not depend on any axioms
+Erdos287.LongPower.testB1072 : Erdos287.LongPower.test (271 * (6 * 446461657511 ^ 211) / 100)
+    (271 * (6 * 481115516927 ^ 211) / 100) Erdos287.LongPower.rowsB1072 =
+  Bool.true
+'Erdos287.LongPower.testB1072' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1088 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1088' does not depend on any axioms
+Erdos287.LongPower.testB1088 : Erdos287.LongPower.test (271 * (6 * 481115516927 ^ 211) / 100)
+    (271 * (6 * 518459116607 ^ 211) / 100) Erdos287.LongPower.rowsB1088 =
+  Bool.true
+'Erdos287.LongPower.testB1088' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1104 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1104' does not depend on any axioms
+Erdos287.LongPower.testB1104 : Erdos287.LongPower.test (271 * (6 * 518459116607 ^ 211) / 100)
+    (271 * (6 * 491777352337 ^ 212) / 100) Erdos287.LongPower.rowsB1104 =
+  Bool.true
+'Erdos287.LongPower.testB1104' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1120 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1120' does not depend on any axioms
+Erdos287.LongPower.testB1120 : Erdos287.LongPower.test (271 * (6 * 491777352337 ^ 212) / 100)
+    (271 * (6 * 529761734399 ^ 212) / 100) Erdos287.LongPower.rowsB1120 =
+  Bool.true
+'Erdos287.LongPower.testB1120' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1136 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1136' does not depend on any axioms
+Erdos287.LongPower.testB1136 : Erdos287.LongPower.test (271 * (6 * 529761734399 ^ 212) / 100)
+    (271 * (6 * 502571966917 ^ 213) / 100) Erdos287.LongPower.rowsB1136 =
+  Bool.true
+'Erdos287.LongPower.testB1136' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1152 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1152' does not depend on any axioms
+Erdos287.LongPower.testB1152 : Erdos287.LongPower.test (271 * (6 * 502571966917 ^ 213) / 100)
+    (271 * (6 * 541201111813 ^ 213) / 100) Erdos287.LongPower.rowsB1152 =
+  Bool.true
+'Erdos287.LongPower.testB1152' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1168 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1168' does not depend on any axioms
+Erdos287.LongPower.testB1168 : Erdos287.LongPower.test (271 * (6 * 541201111813 ^ 213) / 100)
+    (271 * (6 * 513499413989 ^ 214) / 100) Erdos287.LongPower.rowsB1168 =
+  Bool.true
+'Erdos287.LongPower.testB1168' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1184 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1184' does not depend on any axioms
+Erdos287.LongPower.testB1184 : Erdos287.LongPower.test (271 * (6 * 513499413989 ^ 214) / 100)
+    (271 * (6 * 487453894801 ^ 215) / 100) Erdos287.LongPower.rowsB1184 =
+  Bool.true
+'Erdos287.LongPower.testB1184' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1200 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1200' does not depend on any axioms
+Erdos287.LongPower.testB1200 : Erdos287.LongPower.test (271 * (6 * 487453894801 ^ 215) / 100)
+    (271 * (6 * 524559480407 ^ 215) / 100) Erdos287.LongPower.rowsB1200 =
+  Bool.true
+'Erdos287.LongPower.testB1200' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1216 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1216' does not depend on any axioms
+Erdos287.LongPower.testB1216 : Erdos287.LongPower.test (271 * (6 * 524559480407 ^ 215) / 100)
+    (271 * (6 * 439891684153 ^ 217) / 100) Erdos287.LongPower.rowsB1216 =
+  Bool.true
+'Erdos287.LongPower.testB1216' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1232 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1232' does not depend on any axioms
+Erdos287.LongPower.testB1232 : Erdos287.LongPower.test (271 * (6 * 439891684153 ^ 217) / 100)
+    (271 * (6 * 473056767691 ^ 217) / 100) Erdos287.LongPower.rowsB1232 =
+  Bool.true
+'Erdos287.LongPower.testB1232' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1248 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1248' does not depend on any axioms
+Erdos287.LongPower.testB1248 : Erdos287.LongPower.test (271 * (6 * 473056767691 ^ 217) / 100)
+    (271 * (6 * 508722342151 ^ 217) / 100) Erdos287.LongPower.rowsB1248 =
+  Bool.true
+'Erdos287.LongPower.testB1248' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1264 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1264' does not depend on any axioms
+Erdos287.LongPower.testB1264 : Erdos287.LongPower.test (271 * (6 * 508722342151 ^ 217) / 100)
+    (271 * (6 * 483285530969 ^ 218) / 100) Erdos287.LongPower.rowsB1264 =
+  Bool.true
+'Erdos287.LongPower.testB1264' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1280 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1280' does not depend on any axioms
+Erdos287.LongPower.testB1280 : Erdos287.LongPower.test (271 * (6 * 483285530969 ^ 218) / 100)
+    (271 * (6 * 519549360131 ^ 218) / 100) Erdos287.LongPower.rowsB1280 =
+  Bool.true
+'Erdos287.LongPower.testB1280' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1296 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1296' does not depend on any axioms
+Erdos287.LongPower.testB1296 : Erdos287.LongPower.test (271 * (6 * 519549360131 ^ 218) / 100)
+    (271 * (6 * 493639505537 ^ 219) / 100) Erdos287.LongPower.rowsB1296 =
+  Bool.true
+'Erdos287.LongPower.testB1296' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1312 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1312' does not depend on any axioms
+Erdos287.LongPower.testB1312 : Erdos287.LongPower.test (271 * (6 * 493639505537 ^ 219) / 100)
+    (271 * (6 * 530504771893 ^ 219) / 100) Erdos287.LongPower.rowsB1312 =
+  Bool.true
+'Erdos287.LongPower.testB1312' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1328 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1328' does not depend on any axioms
+Erdos287.LongPower.testB1328 : Erdos287.LongPower.test (271 * (6 * 530504771893 ^ 219) / 100)
+    (271 * (6 * 504118160137 ^ 220) / 100) Erdos287.LongPower.rowsB1328 =
+  Bool.true
+'Erdos287.LongPower.testB1328' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1344 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1344' does not depend on any axioms
+Erdos287.LongPower.testB1344 : Erdos287.LongPower.test (271 * (6 * 504118160137 ^ 220) / 100)
+    (271 * (6 * 541588500121 ^ 220) / 100) Erdos287.LongPower.rowsB1344 =
+  Bool.true
+'Erdos287.LongPower.testB1344' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1360 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1360' does not depend on any axioms
+Erdos287.LongPower.testB1360 : Erdos287.LongPower.test (271 * (6 * 541588500121 ^ 220) / 100)
+    (271 * (6 * 514721154061 ^ 221) / 100) Erdos287.LongPower.rowsB1360 =
+  Bool.true
+'Erdos287.LongPower.testB1360' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1376 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1376' does not depend on any axioms
+Erdos287.LongPower.testB1376 : Erdos287.LongPower.test (271 * (6 * 514721154061 ^ 221) / 100)
+    (271 * (6 * 433764203497 ^ 223) / 100) Erdos287.LongPower.rowsB1376 =
+  Bool.true
+'Erdos287.LongPower.testB1376' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1392 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1392' does not depend on any axioms
+Erdos287.LongPower.testB1392 : Erdos287.LongPower.test (271 * (6 * 433764203497 ^ 223) / 100)
+    (271 * (6 * 465555696413 ^ 223) / 100) Erdos287.LongPower.rowsB1392 =
+  Bool.true
+'Erdos287.LongPower.testB1392' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1408 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1408' does not depend on any axioms
+Erdos287.LongPower.testB1408 : Erdos287.LongPower.test (271 * (6 * 465555696413 ^ 223) / 100)
+    (271 * (6 * 499677935741 ^ 223) / 100) Erdos287.LongPower.rowsB1408 =
+  Bool.true
+'Erdos287.LongPower.testB1408' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1424 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1424' does not depend on any axioms
+Erdos287.LongPower.testB1424 : Erdos287.LongPower.test (271 * (6 * 499677935741 ^ 223) / 100)
+    (271 * (6 * 536300489737 ^ 223) / 100) Erdos287.LongPower.rowsB1424 =
+  Bool.true
+'Erdos287.LongPower.testB1424' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1440 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1440' does not depend on any axioms
+Erdos287.LongPower.testB1440 : Erdos287.LongPower.test (271 * (6 * 536300489737 ^ 223) / 100)
+    (271 * (6 * 510065485927 ^ 224) / 100) Erdos287.LongPower.rowsB1440 =
+  Bool.true
+'Erdos287.LongPower.testB1440' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1456 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1456' does not depend on any axioms
+Erdos287.LongPower.testB1456 : Erdos287.LongPower.test (271 * (6 * 510065485927 ^ 224) / 100)
+    (271 * (6 * 485330012863 ^ 225) / 100) Erdos287.LongPower.rowsB1456 =
+  Bool.true
+'Erdos287.LongPower.testB1456' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1472 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1472' does not depend on any axioms
+Erdos287.LongPower.testB1472 : Erdos287.LongPower.test (271 * (6 * 485330012863 ^ 225) / 100)
+    (271 * (6 * 520573774537 ^ 225) / 100) Erdos287.LongPower.rowsB1472 =
+  Bool.true
+'Erdos287.LongPower.testB1472' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1488 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1488' does not depend on any axioms
+Erdos287.LongPower.testB1488 : Erdos287.LongPower.test (271 * (6 * 520573774537 ^ 225) / 100)
+    (271 * (6 * 495392863681 ^ 226) / 100) Erdos287.LongPower.rowsB1488 =
+  Bool.true
+'Erdos287.LongPower.testB1488' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1504 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1504' does not depend on any axioms
+Erdos287.LongPower.testB1504 : Erdos287.LongPower.test (271 * (6 * 495392863681 ^ 226) / 100)
+    (271 * (6 * 531202780091 ^ 226) / 100) Erdos287.LongPower.rowsB1504 =
+  Bool.true
+'Erdos287.LongPower.testB1504' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1520 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1520' does not depend on any axioms
+Erdos287.LongPower.testB1520 : Erdos287.LongPower.test (271 * (6 * 531202780091 ^ 226) / 100)
+    (271 * (6 * 505573295401 ^ 227) / 100) Erdos287.LongPower.rowsB1520 =
+  Bool.true
+'Erdos287.LongPower.testB1520' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1536 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1536' does not depend on any axioms
+Erdos287.LongPower.testB1536 : Erdos287.LongPower.test (271 * (6 * 505573295401 ^ 227) / 100)
+    (271 * (6 * 541952292857 ^ 227) / 100) Erdos287.LongPower.rowsB1536 =
+  Bool.true
+'Erdos287.LongPower.testB1536' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1552 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1552' does not depend on any axioms
+Erdos287.LongPower.testB1552 : Erdos287.LongPower.test (271 * (6 * 541952292857 ^ 227) / 100)
+    (271 * (6 * 458558024161 ^ 229) / 100) Erdos287.LongPower.rowsB1552 =
+  Bool.true
+'Erdos287.LongPower.testB1552' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1568 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1568' does not depend on any axioms
+Erdos287.LongPower.testB1568 : Erdos287.LongPower.test (271 * (6 * 458558024161 ^ 229) / 100)
+    (271 * (6 * 491255862187 ^ 229) / 100) Erdos287.LongPower.rowsB1568 =
+  Bool.true
+'Erdos287.LongPower.testB1568' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1584 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1584' does not depend on any axioms
+Erdos287.LongPower.testB1584 : Erdos287.LongPower.test (271 * (6 * 491255862187 ^ 229) / 100)
+    (271 * (6 * 526285042967 ^ 229) / 100) Erdos287.LongPower.rowsB1584 =
+  Bool.true
+'Erdos287.LongPower.testB1584' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1600 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1600' does not depend on any axioms
+Erdos287.LongPower.testB1600 : Erdos287.LongPower.test (271 * (6 * 526285042967 ^ 229) / 100)
+    (271 * (6 * 501236300801 ^ 230) / 100) Erdos287.LongPower.rowsB1600 =
+  Bool.true
+'Erdos287.LongPower.testB1600' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1616 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1616' does not depend on any axioms
+Erdos287.LongPower.testB1616 : Erdos287.LongPower.test (271 * (6 * 501236300801 ^ 230) / 100)
+    (271 * (6 * 536816409211 ^ 230) / 100) Erdos287.LongPower.rowsB1616 =
+  Bool.true
+'Erdos287.LongPower.testB1616' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1632 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1632' does not depend on any axioms
+Erdos287.LongPower.testB1632 : Erdos287.LongPower.test (271 * (6 * 536816409211 ^ 230) / 100)
+    (271 * (6 * 511330391641 ^ 231) / 100) Erdos287.LongPower.rowsB1632 =
+  Bool.true
+'Erdos287.LongPower.testB1632' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1648 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1648' does not depend on any axioms
+Erdos287.LongPower.testB1648 : Erdos287.LongPower.test (271 * (6 * 511330391641 ^ 231) / 100)
+    (271 * (6 * 487258839667 ^ 232) / 100) Erdos287.LongPower.rowsB1648 =
+  Bool.true
+'Erdos287.LongPower.testB1648' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1664 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1664' does not depend on any axioms
+Erdos287.LongPower.testB1664 : Erdos287.LongPower.test (271 * (6 * 487258839667 ^ 232) / 100)
+    (271 * (6 * 521538369347 ^ 232) / 100) Erdos287.LongPower.rowsB1664 =
+  Bool.true
+'Erdos287.LongPower.testB1664' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1680 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1680' does not depend on any axioms
+Erdos287.LongPower.testB1680 : Erdos287.LongPower.test (271 * (6 * 521538369347 ^ 232) / 100)
+    (271 * (6 * 497046815627 ^ 233) / 100) Erdos287.LongPower.rowsB1680 =
+  Bool.true
+'Erdos287.LongPower.testB1680' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1696 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1696' does not depend on any axioms
+Erdos287.LongPower.testB1696 : Erdos287.LongPower.test (271 * (6 * 497046815627 ^ 233) / 100)
+    (271 * (6 * 531859624033 ^ 233) / 100) Erdos287.LongPower.rowsB1696 =
+  Bool.true
+'Erdos287.LongPower.testB1696' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1712 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1712' does not depend on any axioms
+Erdos287.LongPower.testB1712 : Erdos287.LongPower.test (271 * (6 * 531859624033 ^ 233) / 100)
+    (271 * (6 * 452014850471 ^ 235) / 100) Erdos287.LongPower.rowsB1712 =
+  Bool.true
+'Erdos287.LongPower.testB1712' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1728 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1728' does not depend on any axioms
+Erdos287.LongPower.testB1728 : Erdos287.LongPower.test (271 * (6 * 452014850471 ^ 235) / 100)
+    (271 * (6 * 483395145487 ^ 235) / 100) Erdos287.LongPower.rowsB1728 =
+  Bool.true
+'Erdos287.LongPower.testB1728' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1744 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1744' does not depend on any axioms
+Erdos287.LongPower.testB1744 : Erdos287.LongPower.test (271 * (6 * 483395145487 ^ 235) / 100)
+    (271 * (6 * 516953992727 ^ 235) / 100) Erdos287.LongPower.rowsB1744 =
+  Bool.true
+'Erdos287.LongPower.testB1744' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1760 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1760' does not depend on any axioms
+Erdos287.LongPower.testB1760 : Erdos287.LongPower.test (271 * (6 * 516953992727 ^ 235) / 100)
+    (271 * (6 * 492997408993 ^ 236) / 100) Erdos287.LongPower.rowsB1760 =
+  Bool.true
+'Erdos287.LongPower.testB1760' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1776 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1776' does not depend on any axioms
+Erdos287.LongPower.testB1776 : Erdos287.LongPower.test (271 * (6 * 492997408993 ^ 236) / 100)
+    (271 * (6 * 527072832017 ^ 236) / 100) Erdos287.LongPower.rowsB1776 =
+  Bool.true
+'Erdos287.LongPower.testB1776' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1792 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1792' does not depend on any axioms
+Erdos287.LongPower.testB1792 : Erdos287.LongPower.test (271 * (6 * 527072832017 ^ 236) / 100)
+    (271 * (6 * 502707095873 ^ 237) / 100) Erdos287.LongPower.rowsB1792 =
+  Bool.true
+'Erdos287.LongPower.testB1792' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1808 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1808' does not depend on any axioms
+Erdos287.LongPower.testB1808 : Erdos287.LongPower.test (271 * (6 * 502707095873 ^ 237) / 100)
+    (271 * (6 * 537302259283 ^ 237) / 100) Erdos287.LongPower.rowsB1808 =
+  Bool.true
+'Erdos287.LongPower.testB1808' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1824 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1824' does not depend on any axioms
+Erdos287.LongPower.testB1824 : Erdos287.LongPower.test (271 * (6 * 537302259283 ^ 237) / 100)
+    (271 * (6 * 512523924559 ^ 238) / 100) Erdos287.LongPower.rowsB1824 =
+  Bool.true
+'Erdos287.LongPower.testB1824' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1840 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1840' does not depend on any axioms
+Erdos287.LongPower.testB1840 : Erdos287.LongPower.test (271 * (6 * 512523924559 ^ 238) / 100)
+    (271 * (6 * 489081543913 ^ 239) / 100) Erdos287.LongPower.rowsB1840 =
+  Bool.true
+'Erdos287.LongPower.testB1840' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1856 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1856' does not depend on any axioms
+Erdos287.LongPower.testB1856 : Erdos287.LongPower.test (271 * (6 * 489081543913 ^ 239) / 100)
+    (271 * (6 * 522447951367 ^ 239) / 100) Erdos287.LongPower.rowsB1856 =
+  Bool.true
+'Erdos287.LongPower.testB1856' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1872 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1872' does not depend on any axioms
+Erdos287.LongPower.testB1872 : Erdos287.LongPower.test (271 * (6 * 522447951367 ^ 239) / 100)
+    (271 * (6 * 445883768021 ^ 241) / 100) Erdos287.LongPower.rowsB1872 =
+  Bool.true
+'Erdos287.LongPower.testB1872' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1888 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1888' does not depend on any axioms
+Erdos287.LongPower.testB1888 : Erdos287.LongPower.test (271 * (6 * 445883768021 ^ 241) / 100)
+    (271 * (6 * 476042386073 ^ 241) / 100) Erdos287.LongPower.rowsB1888 =
+  Bool.true
+'Erdos287.LongPower.testB1888' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1904 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1904' does not depend on any axioms
+Erdos287.LongPower.testB1904 : Erdos287.LongPower.test (271 * (6 * 476042386073 ^ 241) / 100)
+    (271 * (6 * 508240670033 ^ 241) / 100) Erdos287.LongPower.rowsB1904 =
+  Bool.true
+'Erdos287.LongPower.testB1904' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1920 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1920' does not depend on any axioms
+Erdos287.LongPower.testB1920 : Erdos287.LongPower.test (271 * (6 * 508240670033 ^ 241) / 100)
+    (271 * (6 * 542617051063 ^ 241) / 100) Erdos287.LongPower.rowsB1920 =
+  Bool.true
+'Erdos287.LongPower.testB1920' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1936 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1936' does not depend on any axioms
+Erdos287.LongPower.testB1936 : Erdos287.LongPower.test (271 * (6 * 542617051063 ^ 241) / 100)
+    (271 * (6 * 517976716801 ^ 242) / 100) Erdos287.LongPower.rowsB1936 =
+  Bool.true
+'Erdos287.LongPower.testB1936' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1952 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1952' does not depend on any axioms
+Erdos287.LongPower.testB1952 : Erdos287.LongPower.test (271 * (6 * 517976716801 ^ 242) / 100)
+    (271 * (6 * 494644440793 ^ 243) / 100) Erdos287.LongPower.rowsB1952 =
+  Bool.true
+'Erdos287.LongPower.testB1952' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1968 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1968' does not depend on any axioms
+Erdos287.LongPower.testB1968 : Erdos287.LongPower.test (271 * (6 * 494644440793 ^ 243) / 100)
+    (271 * (6 * 527816373523 ^ 243) / 100) Erdos287.LongPower.rowsB1968 =
+  Bool.true
+'Erdos287.LongPower.testB1968' depends on axioms: [propext]
+Erdos287.LongPower.rowsB1984 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB1984' does not depend on any axioms
+Erdos287.LongPower.testB1984 : Erdos287.LongPower.test (271 * (6 * 527816373523 ^ 243) / 100)
+    (271 * (6 * 504097419901 ^ 244) / 100) Erdos287.LongPower.rowsB1984 =
+  Bool.true
+'Erdos287.LongPower.testB1984' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2000 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2000' does not depend on any axioms
+Erdos287.LongPower.testB2000 : Erdos287.LongPower.test (271 * (6 * 504097419901 ^ 244) / 100)
+    (271 * (6 * 537760331077 ^ 244) / 100) Erdos287.LongPower.rowsB2000 =
+  Bool.true
+'Erdos287.LongPower.testB2000' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2016 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2016' does not depend on any axioms
+Erdos287.LongPower.testB2016 : Erdos287.LongPower.test (271 * (6 * 537760331077 ^ 244) / 100)
+    (271 * (6 * 513651802043 ^ 245) / 100) Erdos287.LongPower.rowsB2016 =
+  Bool.true
+'Erdos287.LongPower.testB2016' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2032 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2032' does not depend on any axioms
+Erdos287.LongPower.testB2032 : Erdos287.LongPower.test (271 * (6 * 513651802043 ^ 245) / 100)
+    (271 * (6 * 440127968263 ^ 247) / 100) Erdos287.LongPower.rowsB2032 =
+  Bool.true
+'Erdos287.LongPower.testB2032' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2048 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2048' does not depend on any axioms
+Erdos287.LongPower.testB2048 : Erdos287.LongPower.test (271 * (6 * 440127968263 ^ 247) / 100)
+    (271 * (6 * 469150748357 ^ 247) / 100) Erdos287.LongPower.rowsB2048 =
+  Bool.true
+'Erdos287.LongPower.testB2048' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2064 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2064' does not depend on any axioms
+Erdos287.LongPower.testB2064 : Erdos287.LongPower.test (271 * (6 * 469150748357 ^ 247) / 100)
+    (271 * (6 * 500087349233 ^ 247) / 100) Erdos287.LongPower.rowsB2064 =
+  Bool.true
+'Erdos287.LongPower.testB2064' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2080 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2080' does not depend on any axioms
+Erdos287.LongPower.testB2080 : Erdos287.LongPower.test (271 * (6 * 500087349233 ^ 247) / 100)
+    (271 * (6 * 533063931713 ^ 247) / 100) Erdos287.LongPower.rowsB2080 =
+  Bool.true
+'Erdos287.LongPower.testB2080' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2096 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2096' does not depend on any axioms
+Erdos287.LongPower.testB2096 : Erdos287.LongPower.test (271 * (6 * 533063931713 ^ 247) / 100)
+    (271 * (6 * 509466266479 ^ 248) / 100) Erdos287.LongPower.rowsB2096 =
+  Bool.true
+'Erdos287.LongPower.testB2096' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2112 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2112' does not depend on any axioms
+Erdos287.LongPower.testB2112 : Erdos287.LongPower.test (271 * (6 * 509466266479 ^ 248) / 100)
+    (271 * (6 * 542921575373 ^ 248) / 100) Erdos287.LongPower.rowsB2112 =
+  Bool.true
+'Erdos287.LongPower.testB2112' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2128 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2128' does not depend on any axioms
+Erdos287.LongPower.testB2128 : Erdos287.LongPower.test (271 * (6 * 542921575373 ^ 248) / 100)
+    (271 * (6 * 518943775591 ^ 249) / 100) Erdos287.LongPower.rowsB2128 =
+  Bool.true
+'Erdos287.LongPower.testB2128' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2144 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2144' does not depend on any axioms
+Erdos287.LongPower.testB2144 : Erdos287.LongPower.test (271 * (6 * 518943775591 ^ 249) / 100)
+    (271 * (6 * 496204107341 ^ 250) / 100) Erdos287.LongPower.rowsB2144 =
+  Bool.true
+'Erdos287.LongPower.testB2144' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2160 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2160' does not depend on any axioms
+Erdos287.LongPower.testB2160 : Erdos287.LongPower.test (271 * (6 * 496204107341 ^ 250) / 100)
+    (271 * (6 * 528519569441 ^ 250) / 100) Erdos287.LongPower.rowsB2160 =
+  Bool.true
+'Erdos287.LongPower.testB2160' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2176 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2176' does not depend on any axioms
+Erdos287.LongPower.testB2176 : Erdos287.LongPower.test (271 * (6 * 528519569441 ^ 250) / 100)
+    (271 * (6 * 505413803113 ^ 251) / 100) Erdos287.LongPower.rowsB2176 =
+  Bool.true
+'Erdos287.LongPower.testB2176' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2192 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2192' does not depend on any axioms
+Erdos287.LongPower.testB2192 : Erdos287.LongPower.test (271 * (6 * 505413803113 ^ 251) / 100)
+    (271 * (6 * 538193662907 ^ 251) / 100) Erdos287.LongPower.rowsB2192 =
+  Bool.true
+'Erdos287.LongPower.testB2192' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2208 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2208' does not depend on any axioms
+Erdos287.LongPower.testB2208 : Erdos287.LongPower.test (271 * (6 * 538193662907 ^ 251) / 100)
+    (271 * (6 * 462678813383 ^ 253) / 100) Erdos287.LongPower.rowsB2208 =
+  Bool.true
+'Erdos287.LongPower.testB2208' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2224 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2224' does not depend on any axioms
+Erdos287.LongPower.testB2224 : Erdos287.LongPower.test (271 * (6 * 462678813383 ^ 253) / 100)
+    (271 * (6 * 492442269713 ^ 253) / 100) Erdos287.LongPower.rowsB2224 =
+  Bool.true
+'Erdos287.LongPower.testB2224' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2240 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2240' does not depend on any axioms
+Erdos287.LongPower.testB2240 : Erdos287.LongPower.test (271 * (6 * 492442269713 ^ 253) / 100)
+    (271 * (6 * 524120374627 ^ 253) / 100) Erdos287.LongPower.rowsB2240 =
+  Bool.true
+'Erdos287.LongPower.testB2240' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2256 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2256' does not depend on any axioms
+Erdos287.LongPower.testB2256 : Erdos287.LongPower.test (271 * (6 * 524120374627 ^ 253) / 100)
+    (271 * (6 * 501488100389 ^ 254) / 100) Erdos287.LongPower.rowsB2256 =
+  Bool.true
+'Erdos287.LongPower.testB2256' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2272 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2272' does not depend on any axioms
+Erdos287.LongPower.testB2272 : Erdos287.LongPower.test (271 * (6 * 501488100389 ^ 254) / 100)
+    (271 * (6 * 533617128371 ^ 254) / 100) Erdos287.LongPower.rowsB2272 =
+  Bool.true
+'Erdos287.LongPower.testB2272' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2288 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2288' does not depend on any axioms
+Erdos287.LongPower.testB2288 : Erdos287.LongPower.test (271 * (6 * 533617128371 ^ 254) / 100)
+    (271 * (6 * 510627258041 ^ 255) / 100) Erdos287.LongPower.rowsB2288 =
+  Bool.true
+'Erdos287.LongPower.testB2288' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2304 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2304' does not depend on any axioms
+Erdos287.LongPower.testB2304 : Erdos287.LongPower.test (271 * (6 * 510627258041 ^ 255) / 100)
+    (271 * (6 * 543209309887 ^ 255) / 100) Erdos287.LongPower.rowsB2304 =
+  Bool.true
+'Erdos287.LongPower.testB2304' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2320 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2320' does not depend on any axioms
+Erdos287.LongPower.testB2320 : Erdos287.LongPower.test (271 * (6 * 543209309887 ^ 255) / 100)
+    (271 * (6 * 519859624849 ^ 256) / 100) Erdos287.LongPower.rowsB2320 =
+  Bool.true
+'Erdos287.LongPower.testB2320' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2336 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2336' does not depend on any axioms
+Erdos287.LongPower.testB2336 : Erdos287.LongPower.test (271 * (6 * 519859624849 ^ 256) / 100)
+    (271 * (6 * 497683451087 ^ 257) / 100) Erdos287.LongPower.rowsB2336 =
+  Bool.true
+'Erdos287.LongPower.testB2336' depends on axioms: [propext]
+Erdos287.LongPower.rowsB2352 : List Erdos287.LongPower.Entry
+'Erdos287.LongPower.rowsB2352' does not depend on any axioms
+Erdos287.LongPower.testB2352 : Erdos287.LongPower.test (271 * (6 * 497683451087 ^ 257) / 100) (4 * 10 ^ 3011)
+    Erdos287.LongPower.rowsB2352 =
+  Bool.true
+'Erdos287.LongPower.testB2352' depends on axioms: [propext]
+Erdos287.LongPower.chain : Erdos287.Power.Span (224 * 10 ^ 1998) (4 * 10 ^ 3011)
+'Erdos287.LongPower.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287.LongPower.of_span : Erdos287.Power.Span (224 * 10 ^ 1998) (4 * 10 ^ 3011) →
+  ∀ {A : Finset ℕ} (h : Erdos287.IsExceptionalSet A), 17292 * 10 ^ 3007 < A.card ∧ 4 * 10 ^ 3011 < A.max' ⋯
+'Erdos287.LongPower.of_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.LongPower.max_or_arity : ∀ {k : ℕ} (n : Fin k → ℕ) (hk : 2 ≤ k),
+  StrictMono n →
+    1 < n ⟨0, ⋯⟩ →
+      ∑ i, 1 / ↑(n i) = 1 →
+        (∀ {M : ℕ}, Erdos287GapTheory.Exceptional k M → 17292 * 10 ^ 3007 < k ∧ 4 * 10 ^ 3011 < M) →
+          k ≤ 17292 * 10 ^ 3007 ∨ n ⟨k - 1, ⋯⟩ ≤ 4 * 10 ^ 3011 → ∃ i, 3 ≤ n ⟨↑i + 1, ⋯⟩ - n ⟨↑i, ⋯⟩
+'Erdos287.LongPower.max_or_arity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.LongPower.dyadic : ∀ {k M : ℕ}, 17292 * 10 ^ 3007 < k ∧ 4 * 10 ^ 3011 < M → 2 ^ 10003 < k ∧ 2 ^ 10004 < M
+'Erdos287.LongPower.dyadic' depends on axioms: [propext]
+@Erdos287.LongPower.cutoff : ∀ {A : Finset ℕ} (h : Erdos287.IsExceptionalSet A),
+  17292 * 10 ^ 3007 < A.card ∧ 4 * 10 ^ 3011 < A.max' ⋯
+'Erdos287.LongPower.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.LongPower.ordered : ∀ {k M : ℕ}, Erdos287GapTheory.Exceptional k M → 17292 * 10 ^ 3007 < k ∧ 4 * 10 ^ 3011 < M
+'Erdos287.LongPower.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.LongPower.ordered_binary : ∀ {k M : ℕ}, Erdos287GapTheory.Exceptional k M → 2 ^ 10003 < k ∧ 2 ^ 10004 < M
+'Erdos287.LongPower.ordered_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.LongPower.gap : ∀ {k : ℕ} (n : Fin k → ℕ) (hk : 2 ≤ k),
+  StrictMono n →
+    1 < n ⟨0, ⋯⟩ →
+      ∑ i, 1 / ↑(n i) = 1 → k ≤ 17292 * 10 ^ 3007 ∨ n ⟨k - 1, ⋯⟩ ≤ 4 * 10 ^ 3011 → ∃ i, 3 ≤ n ⟨↑i + 1, ⋯⟩ - n ⟨↑i, ⋯⟩
+'Erdos287.LongPower.gap' depends on axioms: [propext, Classical.choice, Quot.sound]

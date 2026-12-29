@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "upstream": "5c8d4de04cfcc78f4fe458a526186930c3f3a6ef",
+  "upstream_pin": "61b6ed1f86da0be049efdd86e3d9a8cf57eb4eca84725d233975574084f215f9",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "root_before": "8cd0e3f09dbcb913635f373ee53af0c852c11ad40de20931c03b76f4fa727042",
+  "root_current": "20ddd623c8972ee2806c6f13a1a0e85ae91cbcc9e4403c8de27037356fa303d0",
+  "matching_generated_bridge_sources": 161,
+  "match_types": [
+    "BridgeTypes.txt",
+    "Port3011Types.txt",
+    "QuantityTypes.txt"
+  ],
+  "matching_quantity_audit": "96a58e2db4b543adcbb6356df62463d84c2552a66ca37000b19294b5e427f4a1",
+  "fresh_kernel_modules": {
+    "bridge": [
+      "Common",
+      "Application"
+    ],
+    "ladder": [
+      "LongSound",
+      "LongChain",
+      "LongCuts",
+      "Application3011"
+    ],
+    "quantity": 21
+  },
+  "validated_prior_kernel_records_only": {
+    "bridge": 159,
+    "ladder": 149
+  },
+  "upstream_axiom_reports_matched": 7,
+  "existing_deprecation_warnings": {
+    "Erdos287_Prime_Certificate": 3,
+    "Erdos287.PowerSound": 3,
+    "Erdos287.PowerIterated": 3
+  }
+}

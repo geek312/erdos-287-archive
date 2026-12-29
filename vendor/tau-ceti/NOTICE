@@ -1,0 +1,6 @@
+Selected source declarations from The Tau Ceti Project, copyright 2026 The Tau Ceti contributors.
+Upstream: https://github.com/TauCetiProject/TauCeti/tree/578ec6f4ee089b3f3a840a0f1940626568d49f9c
+Licensed under the Apache License, Version 2.0. See LICENSE.
+This copy retains the lemmas used by Vaughan's rational-approximation estimate
+and the Ramanujan-sum divisor formula used for the shifted major arcs.
+Imports, source organization and proofs are adapted to the project's pinned Lean and Mathlib.

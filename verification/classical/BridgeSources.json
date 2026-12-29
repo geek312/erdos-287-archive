@@ -1,0 +1,960 @@
+{
+  "revision": "5c8d4de04cfcc78f4fe458a526186930c3f3a6ef",
+  "pin": "61b6ed1f86da0be049efdd86e3d9a8cf57eb4eca84725d233975574084f215f9",
+  "inputs": {
+    "verification/classical/Application.lean": "72e0400690836c9b3052e710f5b0053695f2ca6e4307702845be4a782e56180a",
+    "verification/classical/Common.lean": "7c96fcf1dfe52e4f1a1372d2178e304a9e180b7099926e32833e3cd1780d9c5a",
+    "Erdos287.lean": "8cd0e3f09dbcb913635f373ee53af0c852c11ad40de20931c03b76f4fa727042",
+    "Erdos287/Scheme9PrimePowerChain.lean": "aaf0dd9380da4a9390da178ef9b11ac71ae2e51e03b639e20c7f0b89a772763c",
+    "Erdos287/PowerRange.lean": "567736ee729da1676078d2903139b71c8ca0535c1a6105012c73dab25c97bc89",
+    "Erdos287/PowerSound.lean": "0ee946f70227558d3f847c21c3d51c25c4baeab3dd5ea535e05a02c75179bd3a",
+    "Erdos287/PowerTest.lean": "810fe72be3b653d7c2a5710af32c1d616d56ab78ce2f014415245e1391b2c9c6",
+    "Erdos287_Prime_Certificate.lean": "c89136b49ef98d7c69db47667e82daa770168d224b3c04aaeadf7a4add92af6a",
+    "Erdos287/Scheme3EnvelopeAndPrimePowers.lean": "89b1f9646dd0cd3d04909f644d2389c58b74c630a045b963a584cb2599d9f28b",
+    "Erdos287/SharedBasic.lean": "8a0b51f3f28ed5081d750a306434e3dac58a4d2b606976a7756da09dfcc049b1",
+    "erdos287-gap-theory/Erdos287GapTheory/Combinatorics/Arithmetic.lean": "a0af5cee66af25f77cf6542f4a362eacda32e14b1e2da0467ccee973aeb155c2",
+    "Erdos287/Scheme1Constellation.lean": "028a6cbce6f0ca6fc088f39900f45564b78cd2c4bb764fea70adb92a923c6dbf",
+    "Erdos287/Scheme2ParityLock.lean": "c9924544c3a9caf77fc4c5d26c6cd55d616b50f3d5836f874b38e83be8f77f48",
+    "Erdos287/Scheme9Integration.lean": "5ff0d767576e9ce205284d1d0cdd1f32bb68d782080e8ac1e179fb911dfe25f3",
+    "Erdos287PrimeTheory/ArityEnvelope.lean": "f128d9ff2c41966dc80e9ea5a0510e5e5743307c47a700f8241af9b68e0bd14e",
+    "Erdos287PrimeTheory/Erdos287UpTo2e200.lean": "5f696088fa538aaecc98ee38638fa16c73a62cc3f5002c19fd34128f40c4d461",
+    "Erdos287PrimeTheory/SmallDenominators.lean": "b785fd9918d801c3fffd67c9c1f2e62e6639f73a94b5709a6e92dd4a63242b7e",
+    "erdos287-gap-theory/Erdos287GapTheory/Combinatorics/Intervals.lean": "54b0b2cd9a8393cc4e60778fd12dc7dbdc9bd8717611db621caf40757bdc6e56",
+    "erdos287-gap-theory/Erdos287GapTheory/Combinatorics/Basic.lean": "ce8e48be3991641045d742d64f105fd56320248ef66f1351669af420947fbc6f",
+    "Erdos287PrimeTheory/DenominatorTransfer.lean": "39455a7488809f9fddf7212f797708d0675df1004ef6e284b643bb5548468096",
+    "erdos287-gap-theory/Erdos287GapTheory/FiniteReduction.lean": "027dfb1bc63758c1c2153a992747eddea39881507f0372728e6392236937e924",
+    "erdos287-gap-theory/Erdos287GapTheory/Combinatorics/MultiplierExclusion.lean": "69b669571e8ec51dc752df4977dbbb5ce4d2b832524c465e299bfa3765a5ac4a",
+    "Erdos287PrimeTheory/ProthExtension.lean": "c53e3409c52299da8e67609979f2fd3d77368a4e6386555853bcd7cbb22da4bf",
+    "Erdos287/PowerRows/R0000.lean": "3d1981fae022c2916e13c8a0e7962c9d0ca5d707f591c59cf4e804b98bc9c39e",
+    "Erdos287/PowerRows/R0048.lean": "04430b23aab7c5bf4cd373ac404ea541f0f694063b26f615df9272c9995ac7a5",
+    "Erdos287/PowerRows/R0096.lean": "455aa216d063e3fd1997f71e6cf609a4539c6cef7ebbeaa6bdb39aeeb9325b43",
+    "Erdos287/PowerRows/R0144.lean": "4c9ad6cd14190ac411ce7617be0eab660d28e79f46ce6683cf1cd39b1f033511",
+    "Erdos287/PowerRows/R0192.lean": "859968b3816d9065f0f3f841d5a0de29009908c34410f2415ad308b430cafb56",
+    "Erdos287/PowerRows/R0240.lean": "8ccdfb562aec89bb3eb7bc36d13e674de8f619533ccac383d6700d3cb845343c",
+    "Erdos287/PowerRows/R0288.lean": "be4caed610edbfb007172132279cb62e186562b6a0abe0ac996ecdc183cde194",
+    "Erdos287/PowerRows/R0336.lean": "b69838526245cb29fbf13c9ff55a80eb9fe05dcc5d4a2de3250453fe0461ca9d",
+    "Erdos287/PowerRows/R0384.lean": "6794acdb7241b73dfd1b00deb05c25a5d8277b9f992a6e5089ec4fd5b6912aeb",
+    "Erdos287/PowerRows/R0432.lean": "8c2025b8b99d654b5da6d38165b4c6a109c02779f7abdc98010570c887cfce85",
+    "Erdos287/PowerRows/R0480.lean": "ca1123d7d2a37ab1f5135d0caa93e0b7f4a74815cb54b6238049adb9e54096fe",
+    "Erdos287/PowerRows/R0528.lean": "5e3283cdde9331e7331aeb3b6d20d25f5b15e711a2a8b115231135b873f92f00",
+    "Erdos287/PowerRows/R0576.lean": "a432b273f319c499d9e6f75e71e40150c7119f3aa51c51d3db1dae2dc990c226",
+    "Erdos287/PowerRows/R0624.lean": "8f25993b80ebe13d19090981be7df68a58a872df2be81ce0e3f4cc7867e0274a",
+    "Erdos287/PowerRows/R0672.lean": "83ef98e10c7cc7f42e73676b7a9f1e71c8245eb94231b67c9e4a8b242fc03780",
+    "Erdos287/PowerRows/R0720.lean": "00b65dee36617c7bbea05f9650c5dd899ac98f35776e0c5d3370fd82fca3ac0a",
+    "Erdos287/PowerRows/R0768.lean": "066de88793075f738e86a1c978081a80df8e494b03020bf233303876ef0ab357",
+    "Erdos287/PowerRows/R0816.lean": "a7e1115fa2a10e7a7d4ce80275e2fe3777f2f9fba1cd82e18737829a4f2d22f8",
+    "Erdos287/PowerRows/R0864.lean": "4ed212bec02b8ce0fc1ded6fdb7de73cd058183c7a58e5245683c5a520cd9723",
+    "Erdos287/PowerRows/R0912.lean": "7760ff801414bc72050aaeaff204ffb4e7d17fcf040664e6da0360ea746cdb95",
+    "Erdos287/PowerRows/R0960.lean": "f9d92efd23eede8f33af106f3dae17f2178497a741a379270e9c40f3d05ef048",
+    "Erdos287/PowerRows/R1008.lean": "17ce43dbd46a4c14b9a0d105309835e3c8e332a30e9eebd316eb4d94086549e6",
+    "Erdos287/PowerRows/R1056.lean": "41687d024e300a9fe14b9ca1405c94f5087697f0253fa523364f1279fbf29ecf",
+    "Erdos287/PowerRows/R1104.lean": "cd0bf915dc1b3ff8c0304cf679da48813a9aba044070424169b489560c3cfba8",
+    "Erdos287/PowerRows/R1152.lean": "b4ccf426e270e9d938445cd402cfb5d3e82391b9f6aff847a7f495cac7ca4195",
+    "Erdos287/PowerRows/R1200.lean": "b298b6262cc96204baeb4b40877bd8b77efec2414dea9d2fb23314e7c7eac652",
+    "Erdos287/PowerRows/R1248.lean": "09b50d64c89995acd3dbfcd9e82e5ab99886ef2b1206b186afa914c759f9e3a8",
+    "Erdos287/PowerRows/R1296.lean": "c71b99ed24997598acd4b7134df5d7120e22afebde4821fd4835b73e17b7af94",
+    "Erdos287/PowerRows/R1344.lean": "07419ca8444ac827ac2b3218f975d66c54d5f17eff4b55bea8aa6c27e64f1e5e",
+    "Erdos287/PowerRows/R1392.lean": "97958825585ac29fb314022129c837a73ef56d8affd778f3aaff22877936216a",
+    "Erdos287/PowerRows/R1440.lean": "8e8ddba456eae96d2b3236023d5b7c1b8a2f5a0bee2e69255cc8c29737358f38",
+    "Erdos287/PowerRows/R1488.lean": "43c23511c0dfc7ca035275ef76b9d2c7081ebbb229da381f7a5513cd56603b64",
+    "Erdos287/PowerRows/R1536.lean": "612f250ad453f5b94a52152c12d95e98020b53b42f6fde24b43c3f6d8913b4d8",
+    "Erdos287/PowerRows/R1584.lean": "8af7c103bc7269928deb12e139d5c0683563478878a5009d5f451b61c0e03827",
+    "Erdos287/PowerRows/R1632.lean": "e1a3482c924cf2ded1a2914315fe61625ba6ba7ab3d4f0f4896ea12688677264",
+    "Erdos287/PowerRows/R1680.lean": "40bda2e40692cadc891961524abbbee23c9a4e20b97c83ddfd4268aef8854ac2",
+    "Erdos287/PowerRows/R1728.lean": "831b1e4c52939772d590399376cf714d6a6ca253de4215cd58d1b269d88650a1",
+    "Erdos287/PowerRows/R1776.lean": "e080cf15e22fd6dc06d74747e654dd09e34fe116dc6882c7ac1355602b6d6c08",
+    "Erdos287/PowerRows/R1824.lean": "60ecb29df4cd48f6b49ede441a342cca3d75e23e9589b12a19cab5f95a386ad7",
+    "Erdos287/PowerRows/R1872.lean": "5e89a1b709df36cf736e55ea98b2f9ad13eb6fdcf7c0ef965477db70846ad696",
+    "Erdos287/PowerRows/R1920.lean": "9e63c599baabe782596d6cd7aa903de4e15954f954fa26fe23063b7029c28819",
+    "Erdos287/PowerRows/R1968.lean": "a94cc299414016bed68c357bfb6975fc66b5d0fb3375f67824b02da07f1cf7b1",
+    "Erdos287/PowerRows/R2016.lean": "5fb6149010bcf9fd5ec5a9892e674d300d7c60cee72ef594a2b9589e41dbb1d8",
+    "Erdos287/PowerRows/R2064.lean": "67132dc48c3ed445a3880b166ac668818e6b9a825f59b27de3cae7eedcde6ead",
+    "Erdos287/PowerRows/R2112.lean": "1ad868dc3288732479e436ba77d462ef711850e61626c807b3051b12969b7838",
+    "Erdos287/PowerRows/R2160.lean": "526d1bedf999d2941c3a0a4826ccbca20a914421155e83eee0382319f2a59982",
+    "Erdos287/PowerRows/R2208.lean": "60c0b6564b4ce076c3e0903b9e51f210ab06bb7c0f3da54fda40a240d3931650",
+    "Erdos287/PowerRows/R2256.lean": "ac40644f66cbfb665f252302fe30af35bfa674bd2fba6d28d1a41d43cd0493e3",
+    "Erdos287/PowerRows/R2304.lean": "b51f4b64a7b416845aef5c7dc689e352cae0c20a33b98bbf9b5e6246485ba70f",
+    "Erdos287/PowerRows/R2352.lean": "2bc8385e0433ef645afd9fd71302d0e57cfd9c1e37eeedbd10809e84fa6c2c18",
+    "Erdos287/PowerRows/R2400.lean": "6fc065832f642601163b6ba0c75e3beacf707c933f270555936157f89c90e5f5",
+    "Erdos287/PowerRows/R2448.lean": "b4f5e107b8948264ef9b2498f0b8d7f5c5e547f6d8947d818b26a7bfdbbabe80",
+    "Erdos287/PowerRows/R2496.lean": "596c5172728e22a02dbeb6ed40aa1a4e4529df453b5ddc18ef58c7182562ec91",
+    "Erdos287/PowerRows/R2544.lean": "fccacd95054cb66cf5e97f9944f6fda170750a49c6fd22162306c470f4a85f80",
+    "Erdos287/PowerRows/R2592.lean": "3adbd861a7cc5c82e9377b8d805c8bc32770b267fff94354e7c84da77d17e29e",
+    "Erdos287/PowerRows/R2640.lean": "e4e928f5a31960df2bc495f6bbc779db3ac798ed41bb4c8129ea4e00f0e82d41",
+    "Erdos287/PowerRows/R2688.lean": "de2e3c23860eb35519b434423b67b812f6317e786c2c1b530ecc8b9e5c5ca6ec",
+    "Erdos287/PowerRows/R2736.lean": "94d87d17b0625bd6305b18871ebe8a3f488fd269fc73a720ba17ccfe3e330da8",
+    "Erdos287/PowerRows/R2784.lean": "42d5226e7133b52669df65e97de0304e64d5c55a9b5e2ed6051f4440f6b2bb51",
+    "Erdos287/PowerRows/R2832.lean": "a525f2f8a239cba15d773b95ecde5bc0e7d0e6c17c8ec1c552f8ff51a85894b2",
+    "Erdos287/PowerRows/R2880.lean": "c1556e4dac7327b30f026edd471d612e504fa21d352aeeb2a0695730f28910f1",
+    "Erdos287/PowerRows/R2928.lean": "e61d20e194be7548112ceb9dcd42ac54acce98d3e96f20f78aaaf4730e4becf5",
+    "Erdos287/PowerRows/R2976.lean": "a935a13804d88f13740bff6703bee8d92f9696b3e471bb1c8aa2cd6c34157c3e",
+    "Erdos287/PowerRows/R3024.lean": "7cfe8b436e69b83f82b83d7f88e9852145fd21ba98d8044c80f1558563a984ba",
+    "Erdos287/PowerRows/R3072.lean": "35566945aafeeff72ca279fc9c1a7aef4615706ed1ece11ed28b7a6089a15b1d",
+    "Erdos287/PowerRows/R3120.lean": "0538b877081146e9da04b39e80d1fb7f6dceab38abb1edea38124493a72cccaf",
+    "Erdos287/PowerRows/R3168.lean": "6715f0eda630e6ad878dace49418ba10d6875e1c01f3e0da28ec0cf3607f3fbd",
+    "Erdos287/PowerRows/R3216.lean": "d0009e97b47b6eac1660faad21260ecb855dbdca2abc6fcdc28dedb2b5762d49",
+    "Erdos287/PowerRows/R3264.lean": "319df4f127d7749ea0fa5fe66cfb660120db340e57999881dbe19145b77fc8b6",
+    "Erdos287/PowerRows/R3312.lean": "1e0473f8ecfdb1df149dceb679c71a34e13fdf53b03964a42a152196787e8894",
+    "Erdos287/PowerRows/R3360.lean": "39cd05f8f7b1f412cddf51f140cabf6dca7ffe606518e432e31ede62e153feb3",
+    "Erdos287/PowerRows/R3408.lean": "6d0ba4f1484bd7d15b9389b5997079f445999924ba85a603366de0e515513154",
+    "Erdos287/PowerRows/R3456.lean": "ad4c48eb7954196dcb4bc535f52cd4e68fc911d97eeacb904d4e57ff460d2ad8",
+    "Erdos287/PowerRows/R3504.lean": "25a97048f0d36d845c612c2c8b8d789a21b3d7ea0a6eb6c50c760cca4ee2839b",
+    "Erdos287/PowerRows/R3552.lean": "9971743601631d61e83e127e511abe9815e514fa4a354def4991769e176bab64",
+    "Erdos287/PowerRows/R3600.lean": "1e2ddc71080dbc41399b7413e6eb8b0b0a9e3b967b4416d45bb4be5d58a60f2f",
+    "Erdos287/PowerRows/R3648.lean": "ebf60314f1af2057145df943d5fdabd54d2106e1713c45cd7a8879d834de93b7",
+    "Erdos287/PowerRows/R3696.lean": "ba1b6332ba752363ee6477278c97cabf791676eb0f2904032f9b78730eaa00c3",
+    "Erdos287/PowerRows/R3744.lean": "4c121e5b9ad32d3827c53c3d73719718733e186195c2a816de9695897ee414cc",
+    "Erdos287/PowerRows/R3792.lean": "9685ecb81242e79352428a46f40ddbb339d6ed9bd01358a0cbd0afa1034082b7",
+    "Erdos287/PowerRows/R3840.lean": "128e116d83fc981f22b456d1b732c547740876d6baa750efe75f36a15e0ab811",
+    "Erdos287/PowerRows/R3888.lean": "579aac0218031be92073048c43c71ccf075cef32c3a17add13638efb1a9cf53d",
+    "Erdos287/PowerLeaf/P00.lean": "b0f7898a96aae71a18f2f588d92698b3e1295d96fa2e0311020a5ec671087a7d",
+    "Erdos287/PowerLeaf/P01.lean": "319158a928b73d3e6080c8d0a5c90e692575f3a9136a3ad5aedf917149f5082f",
+    "Erdos287/PowerLeaf/P02.lean": "8b842a4cdacf65aabac1174a8ef8f4af23d1cdbfddd76c6d1bb30d46a55be0fd",
+    "Erdos287/PowerLeaf/P03.lean": "7954cc58a274069fa0c77ca2b2398071db30d47649a68a857ee454cdcab7bfca",
+    "Erdos287/PowerLeaf/P04.lean": "e3adffaf0e9289ba6260b87224a79ea636da9b425b44b2c4e7865d82d85221db",
+    "Erdos287/PowerLeaf/P05.lean": "7f36a609a1d0e945ef5d61d91e27893b21d2733314f5808c410c96e61cdc20f8",
+    "Erdos287/PowerLeaf/P06.lean": "a89025220c28ba0e90d5c09720b9dd8edc2eda4c20ff77243fe31353e7296ab1",
+    "Erdos287/PowerLeaf/P07.lean": "45eb2b1488c5b6171d273e41681a686b9bbff6dcae82cbd3154a18857fec7a15",
+    "Erdos287/PowerLeaf/P08.lean": "f232352b3ce9668f322def9ddcacc0f1053afabd99238ca23dc1b75c10213a37",
+    "Erdos287/PowerLeaf/P09.lean": "c1363d2881a4a45eb42f11fbf7fa4cf0b283c65ad8469dc954ad0720f822a57b",
+    "Erdos287/PowerLeaf/P10.lean": "c0dd44fecc96952365e6cf52498d7dde48a50db5959348bac9ca89d6dbb5ea92",
+    "Erdos287/PowerLeaf/P11.lean": "7bc787433ac956382596768b26442889392722183d84e43b2d2b7a1100af3587",
+    "Erdos287/PowerLeaf/P12.lean": "c7e25fc6e9c29b4c6863e4bcafd09983ba92bf8d40b162e6d8e94caa20d0c0e0",
+    "Erdos287/PowerLeaf/P13.lean": "b13488fb641c92e301bda240b2a6dd9f28347a6b0162679f9af8528f586ed6ab",
+    "Erdos287/PowerLeaf/P14.lean": "d27b0d5ed9179c56be99558702435a8ce9ffac0e670132b2e175d9b9d6d2dcd0",
+    "Erdos287/PowerLeaf/P15.lean": "d56f09e95eb5f4a701fc4c0f7bc9a208eb3d0340b528b2c9413c0d892bf54a82",
+    "Erdos287/PowerLeaf/P16.lean": "cce29454570e4e389b9e7c2d616c0b6d74c5b23498c2cfec28777defcd3b3bf4",
+    "Erdos287/PowerLeaf/P17.lean": "6874a4fb2ed5902857438b155e2bdea44e1b7149062b0da97ce0cea25bfc37a7",
+    "Erdos287/PowerLeaf/P18.lean": "2bf89a6f4976bb836a103f21ad645db300c3a1926374f3b07449f68a405898aa",
+    "Erdos287/PowerLeaf/P19.lean": "2d4e8ecb2bc412711c551039c48d0a277e16b82ed63b09fed90c2bb0ba6a1957",
+    "Erdos287/PowerLeaf/P20.lean": "d0d42a19f0ecf79603d6272c270eec4bfb49af03f5903d2480dedc9d8d7f4806",
+    "Erdos287/PowerLeaf/P21.lean": "60a476d6c0f37c4891eb62c76587e63c5c2ab2e34630f5fc09218bf26e2cf1b1",
+    "Erdos287/PowerLeaf/P22.lean": "03d7b94748ed4caffe4618105bc9a9c0657761aa6fa9dc75d74296a1a10319b7",
+    "Erdos287/PowerLeaf/P23.lean": "991cf239a69388a8cb2350e4c48856c4d992d8b238b350e80294ae572afb6beb",
+    "Erdos287/PowerLeaf/P24.lean": "cdd7a8c87b73224525cb0439786e710801645deec4c859128e89f04e2f8ebade",
+    "Erdos287/PowerLeaf/P25.lean": "5efa3c2bd9dabba0ca03c0b39449bb3bfbe8fd6fa7011941778249fd364be7e4",
+    "Erdos287/PowerLeaf/P26.lean": "eb9a329b0a46c8de9471809702caeaff72334cd90ca00269927e5ba2bde0217b",
+    "Erdos287/PowerLeaf/P27.lean": "b5418894bb4444e18d7b13d6f131e75a104a123f044912199bda3e403ba547e9",
+    "Erdos287/PowerLeaf/P28.lean": "e559660eb47248945792b48d224b28b023ff7d2fce0c6cd50fb532f185671911",
+    "Erdos287/PowerLeaf/P29.lean": "9c3eaefa5dd5f9196d6c9f6d618729e97da6d3f60af5e15f11770d6665dcb0d1",
+    "Erdos287/PowerLeaf/P30.lean": "c838a17a43c5a39f6d3ff4523a45ffc55b9f44366132424c236a35434b261bc4",
+    "Erdos287/PowerLeaf/P31.lean": "90190341b43cbaa54dd36813d5156e78837c0f515963eff4d260698434503dd3",
+    "Erdos287/PowerLeaf/P32.lean": "18f7d1084ac654e1f84db9b2b7f8f303786fd7b64a2fcdd8edc6d5a9eb1f61a3",
+    "Erdos287/PowerLeaf/P33.lean": "3bd0635c0d2474b1d0ba952fc035b54e6a84056b8ee5309f034f4f1b138d4bf6",
+    "Erdos287/PowerLeaf/P34.lean": "4568f6fc29484a3d0e475597d4b22e1583b05f4e7b4c4e31f67d3a8d4d13edce",
+    "Erdos287/PowerIterated.lean": "6a514adeb5ac6037653a2c198e7a107bdb2cb54bfb488717044f04d99d40add8",
+    "Erdos287/PowerLeaf/P35.lean": "fa4458561c817181b489544994aaa0270db435990a40e07b899dadf682261698",
+    "Erdos287/PowerLeaf/P36.lean": "1ee123cac2716a964725f6219ce965ddeb915d8fad53700c81e38770039717c4",
+    "Erdos287/PowerLeaf/P37.lean": "117a8d27deeb10f9cba267a7a75d20285ec5f11892dd244b45872f1bbe12e2dd",
+    "Erdos287/PowerLeaf/P38.lean": "abccbb2228ac58ea0c85d98806536a9ecc5cc26abf5fb03e68ee3ff2e2ed66d3",
+    "Erdos287/PowerLeaf/P39.lean": "47061339bfcb0f7d3ef27bd409dd336a67a19eb053243d7332fe3b50233a97be",
+    "Erdos287/PowerLeaf/P40.lean": "67789d686e5e57b2980d4a2dfe821ce4aec9a0594b54cb7fa8ec74a00139001f",
+    "Erdos287/PowerLeaf/P41.lean": "d4c864b614dc479cfa13871002c125cd7b4d4e4459a05b510afb34f1e894675f",
+    "Erdos287/PowerLeaf/P42.lean": "2b7527228884dde2a41aa0c96e387dacb3234eac369894402c57ce20327098b0",
+    "Erdos287/PowerLeaf/P43.lean": "42de3abdf8924afb549a17680c5575791550a345b215d1356a59efead675074b",
+    "Erdos287/PowerLeaf/P44.lean": "959a69d446b3808f373075d25214fcd5cc76dcba2187fca76c0086144e8e19b8",
+    "Erdos287/PowerLeaf/P45.lean": "519f0546d3a26a2abea21e8cae4fd4d0b05e41c908ce5b8c5c23cf90cedcd82a",
+    "Erdos287/PowerLeaf/P46.lean": "d1cc918681e064fff93fbdd3bbe7869b6af0b8c4d556cdd14912631d35528937",
+    "Erdos287/PowerLeaf/P47.lean": "210cbacc4a94935d5626dc094109bb3922d2e39fc439b87a1be59380f2b5effa",
+    "Erdos287/PowerRows/R3936.lean": "c6fe3458985ac815973860a33b725a16dc3df1d861c5bb2359d340ecc1afbcb9",
+    "Erdos287/PowerRows/R3984.lean": "cd5d687f81accec783e4d3223d8b23eb3d6240dc6e69bc7111faac216fbc2f93",
+    "Erdos287/PowerRows/R4032.lean": "968ee3651fce3b55a0a090563dab5a17a6822bfdb78ae6de2b2eb2176981eaa5",
+    "Erdos287/PowerRows/R4080.lean": "547fcac721cab8c62aa664583de20a0dc20a7f780fda1ed0a45156a60da2d9a6",
+    "Erdos287/PowerRows/R4128.lean": "56314f5444149646ad6419db1cfaef42841cd12e1ca9cc51e02eb7615f28c248",
+    "Erdos287/Scheme9Terminal.lean": "e7a8ec6f1d3cd951495559830326c02ef8701eaba89f3b6738fe55313a5873e2",
+    "Erdos287/Scheme9GRHIsolatedScales.lean": "9df0483196915aa613a16c4deda1535411e3302464f1fe34558e94c08b83c92f"
+  },
+  "generated": {
+    "Erdos287_Prime_Certificate": "c89136b49ef98d7c69db47667e82daa770168d224b3c04aaeadf7a4add92af6a",
+    "Erdos287.PowerTest": "a22e6b531037c4d74a52e0da984d04e780ddd78b9805027e4818960cfc21dcb8",
+    "Erdos287.PowerSound": "0b57e1c67fefdb41802d6e033b280d03b2a6a57ae049d4303f1107ea75faa4a2",
+    "Erdos287GapTheory.Combinatorics.Arithmetic": "b9efecd471f0c3784071489071970e77354e48f9b2873bcbd4375edee77f8891",
+    "Erdos287.SharedBasic": "d0cb04f3c1389eac830bdd9f200025693e05b42dbcbf5c8c6cfcf57cdefb11a9",
+    "Erdos287.Scheme1Constellation": "f4e26171fee13b9a2f220238cc382728a20ef0e86d954ed8de1c6c07ee5b55cd",
+    "Erdos287.Scheme2ParityLock": "1916fd0a110495f57d00d151c1edb1a100db44f8d09d1618d3994fb933e68460",
+    "Erdos287.Scheme3EnvelopeAndPrimePowers": "c5ad496aaedd430fdc28d138e1bbe1b17a978c4cf62c1f96c01bd6733b09d62a",
+    "Erdos287.PowerRange": "e711bdf9bbb5aea492bc9e0a6fa7fab8440d27872f67531657e0d27609c5b71b",
+    "Erdos287GapTheory.Combinatorics.Basic": "dc58fc11b182e74ac484460b2ef99671e98729c5f6d5a789052c8e0e666bef4a",
+    "Erdos287GapTheory.Combinatorics.Intervals": "3dfab9c8fc9c8ae1a4b6e5203eb9a6dd02df2c6e66883b79f7ea6bcda1810a95",
+    "Erdos287PrimeTheory.SmallDenominators": "f6d0360b91bba22cf25763b05901803c8f3fbc005d3da55a42f7996749bdf8bc",
+    "Erdos287PrimeTheory.DenominatorTransfer": "eba8de1d4c1ff2bafd4e187e65de579aeb6a4b5bd616779d000d0a8beb42d509",
+    "Erdos287PrimeTheory.Erdos287UpTo2e200": "ff2eedb7fa714e38675d605905bd22a593bd5bbd2d55afbd940aa407067ed64c",
+    "Erdos287GapTheory.Combinatorics.MultiplierExclusion": "02b1e673bb36b419f327f8e0ad943ecefe2dc5c225084561812543eee69f0b51",
+    "Erdos287GapTheory.FiniteReduction": "3daaffe9d14d62207db380e11a80dc6cfce659ea7b6b0f765faa61660912c01b",
+    "Erdos287PrimeTheory.ArityEnvelope": "f235912e639430136e163a1fc3aa3c80542cb2d73f2032a8ad5a881322f975a3",
+    "Erdos287PrimeTheory.ProthExtension": "7fe508846bed87454ff62994753eb5c1bf77b0a339368c804f1618f3f6efa779",
+    "Erdos287.Scheme9Integration": "1eb490c6cfdb486e961474245a49476f5c0f5251913ae9892bf6b59bd7820fa7",
+    "Erdos287.PowerRows.R0000": "462224056e8f1a25976c0db7564508b70a011044e4e7cef3fff24cafe2faf09a",
+    "Erdos287.PowerRows.R0048": "d2023a4683031360282a23f64c92be9188cf43bd20db97a05749ba1924fb7433",
+    "Erdos287.PowerRows.R0096": "6641b9e5382266de7fe064bd93735af6f70f78889119cfdb6ac93f48e2d3521a",
+    "Erdos287.PowerRows.R0144": "e8e73291aab7995bf505527afc358435e7750d1884da89c9e6e04450f3bb0281",
+    "Erdos287.PowerRows.R0192": "33c7b7b812dd59bd3800a15aca4619bafc5990626574c1e12017c2982d5e5cfd",
+    "Erdos287.PowerRows.R0240": "bd0bb412a993a83917525d30bf3bfe6853c2f260e165a8d6ad7c2338031b39f6",
+    "Erdos287.PowerRows.R0288": "82135ea014ef8a47af36351b2eb8ae35e7ad57b95e1938a7cf76f705131ee089",
+    "Erdos287.PowerRows.R0336": "7be8fb5a79fe5c2f1f454c3cd83738e6f84c6484b69803bd50fc9d131fb42cf4",
+    "Erdos287.PowerRows.R0384": "6d7ac7ad1a63b6b4c8d70da896d25613117d86b75191e63691f0a30ec24b2941",
+    "Erdos287.PowerRows.R0432": "86fd1ee1fb727ec41082d9044d7e38d6284fa80dce9969e771fed231afc226fa",
+    "Erdos287.PowerRows.R0480": "946e1482b8c511645805ac9fcfa64dac95207b36d6506e4c213bb5e5b0008411",
+    "Erdos287.PowerRows.R0528": "1401f537d14491b47cb4212c816a148a4b9713cf36c98ae99c4c6a92f20ac6fb",
+    "Erdos287.PowerRows.R0576": "122ee7814962cf0b7e9e98eed097c93e2136d0bf18e4dfcd859e4c085c2fcce2",
+    "Erdos287.PowerRows.R0624": "90be6cd1f43a09057c143ef66b29764d31055273fc9b0f3aef2bd82732408f1c",
+    "Erdos287.PowerRows.R0672": "2895ee39df4072d9173de39a0234d8cc5a522a78e8d7f52aee4bf114171dc201",
+    "Erdos287.PowerRows.R0720": "0ead85761590db90c8a7222359831b74e17303af05b324aa74e7ea249f52efd9",
+    "Erdos287.PowerRows.R0768": "c26126bc761cdb377addd1048710abd4b27be98a591187804a98f569c430b6c0",
+    "Erdos287.PowerRows.R0816": "6be12386a32d1529d68e0304354a591f8d6ed063aa548e412ba22b3d0100dcad",
+    "Erdos287.PowerRows.R0864": "71e3352cf05f8de78e41ee90697b81e8f6074d6acac3b028dfc59283c32880f2",
+    "Erdos287.PowerRows.R0912": "0f9b8beeb7b336d47f6c5704dcd93a81e83e566e9a2df472714697926e0a89f6",
+    "Erdos287.PowerRows.R0960": "25aa9c08dd3067e64cf8ad59fab81718fc7584934639b2478c99cac8f4a14fd4",
+    "Erdos287.PowerRows.R1008": "0f58ebe704b85769736a98391cec50eed7863c9657a4cd639a53e9fd2caca78b",
+    "Erdos287.PowerRows.R1056": "8646df3f1a91246f2d2126e6969567b3705748c64e65ff74fab3fb17c4c9e15a",
+    "Erdos287.PowerRows.R1104": "9058a38fa3c6112e3dc46392952e7dd2eff3e9d591231db758083af85666207d",
+    "Erdos287.PowerRows.R1152": "fcc1dff025ddf2f17d742f64fc21af6cf36af51d18a6e29241dc73eba79742a6",
+    "Erdos287.PowerRows.R1200": "51d09b14a7bc758b79e20a136e12b5c0464e2a213b5591fde1c3b7af1846f643",
+    "Erdos287.PowerRows.R1248": "c5253421d8e4fe7e02ef194e340a6641719b66a4348f618616ff975ea4dfc129",
+    "Erdos287.PowerRows.R1296": "e861bbd619c73abf6e9dfb1da0b498b9ad5205889b01321cd2631aa78f8627f7",
+    "Erdos287.PowerRows.R1344": "325ded36f171f7198c04056074bb8e362b44142063869f59e1cfbd94cfc622d6",
+    "Erdos287.PowerRows.R1392": "d630e0876f586fee1ffc409d04ba4b5303ab2a5cf88207259010b10be8eb18df",
+    "Erdos287.PowerRows.R1440": "781c173c32c2bbf5f158abf3eca4be9fad256915e3b982c7ae60aa3fbcb0866a",
+    "Erdos287.PowerRows.R1488": "2f423b776399be633ff50ae055fa25d761880059918d8f19f9e24b50ac40b4f0",
+    "Erdos287.PowerRows.R1536": "15eeab5c20fb70bc900cda4630d5131555b978b82e34fe52f96becd9bd67237a",
+    "Erdos287.PowerRows.R1584": "fe9c3c3f8624e3831c0e5fd5e26c3f5dffd23b3e9b06e6c53d58b2296ead2981",
+    "Erdos287.PowerRows.R1632": "d60468a2a2d51abbae1cc30f39343543966ce68a84568fe7715590a944ac6378",
+    "Erdos287.PowerRows.R1680": "6b2eb2ad1ace9570eab3f55492d45a8fb7250ad2fcf4217356df857db5430615",
+    "Erdos287.PowerRows.R1728": "a6a1cf1a5c22693bffbf7de25479365332958919be1cfbaa68e91e99964a6388",
+    "Erdos287.PowerRows.R1776": "9ec9768d3ca02e3aa32a6959320025dc798ba80d01907103330c6a7f173846dc",
+    "Erdos287.PowerRows.R1824": "aa9333710bd4a71092766f8b23a22d6709906dbd4a8e495b8c6c14afcab24559",
+    "Erdos287.PowerRows.R1872": "0e32b73161b0a119810591034fee052cebc45f663cd921e2f4050efcf17b11da",
+    "Erdos287.PowerRows.R1920": "4909dcd3de2f16f265acc95298011758e7acd11459da5f88780b2b63ddb74fa2",
+    "Erdos287.PowerRows.R1968": "d297ebfb80f591a6c1e83798a008a760c4023834a33d03baa69be6a7a876bdf1",
+    "Erdos287.PowerRows.R2016": "abcf286687343efa933c0d9aef101b3d35296f57b1abad8a0b67c7a402a97db1",
+    "Erdos287.PowerRows.R2064": "9e23dd0d34459ab3d7c2e6d29574f7c96d66b92280f3b84fa215bb916a04dcd6",
+    "Erdos287.PowerRows.R2112": "10dee5176c64c8ee54ce586d0cd7296ebd4d2fff5e79bb6118ba08486912f0a0",
+    "Erdos287.PowerRows.R2160": "9fa834f938ecff121ea0d17dec7d24976f4d45ef00ba9d15f6e61adc78dd7ec1",
+    "Erdos287.PowerRows.R2208": "eba7a3561b99ed4ecb45de70495844de0f5bbb1e34882dd6dd2174026f9270ec",
+    "Erdos287.PowerRows.R2256": "2b586dff632ce9896cef5983fd0e3db1990e3bcc74ca9c3a02e530f46e821a8f",
+    "Erdos287.PowerRows.R2304": "7f990719628aab3f5c4c9c0ac9e0d86c19e1b700590033b9e61e65b2a28f9c92",
+    "Erdos287.PowerRows.R2352": "fdfa562612e0df100ca4d6ecb421def0cc2cc71dd2325d3814cba2cd59d1f512",
+    "Erdos287.PowerRows.R2400": "7636ac1773b9ebd47c01afae3df1d31f13dbd4ff8c5a65f8f77442d749b7c4c6",
+    "Erdos287.PowerRows.R2448": "8b9045d44ed258b73772524d5f0e0e0603ff89c791bd4cf57ef27df709c7c6b5",
+    "Erdos287.PowerRows.R2496": "abc0793ad7e174df348996467bc8a6c6c0a317ba2c78494d9c02bc4bac004dfa",
+    "Erdos287.PowerRows.R2544": "0d49872ba72da8d197a5468f8222cd060a4bfee6bea190e9775497857a0ba3ad",
+    "Erdos287.PowerRows.R2592": "1af4baa5e2eee2f96c461f64509bbcfaf7d68bba6c63eb207fc28f11b8868158",
+    "Erdos287.PowerRows.R2640": "bb2f6eb023ae59e662253d8c05c622031f0c9361bbf87ab84c951974c0eefeb6",
+    "Erdos287.PowerRows.R2688": "b4539a53e437157aa2c3955122dbac1d4c2860a21dc62a676103633609648d78",
+    "Erdos287.PowerRows.R2736": "a5cf30511c23478c3dc846d06cca5e4d3a3439a71fbc89e25ac4013abc7c3396",
+    "Erdos287.PowerRows.R2784": "bea99dbc12e8d299794b2512a48708c651f5ea569ad8825e8a2debf96bbd6b51",
+    "Erdos287.PowerRows.R2832": "4531755fb317d907315e5ed14ad799423f4cb2eecdea9f9b1d85ddfebeac8e57",
+    "Erdos287.PowerRows.R2880": "95422ef5d40a790ae187257c8171aec08b40d2d4fd5c924e5965bfe9b82be6e7",
+    "Erdos287.PowerRows.R2928": "376a11a6b3c285bf12dc3fb73d1d8e709b9b739a735a364956d94e3ac82090e0",
+    "Erdos287.PowerRows.R2976": "77a2d04a1ef65a48bd8b77e818b3ad99774d0a562c6bde729cb75bddea7b0c15",
+    "Erdos287.PowerRows.R3024": "875cfc2805bf271f545145c47733991f5b02e000d768a11de6193a3166fc21f6",
+    "Erdos287.PowerRows.R3072": "134778d9391c995f72f42fae78bc8f6efe6b52741ff805d9f5e32fe9605542b7",
+    "Erdos287.PowerRows.R3120": "4a2ffe265f0375b0c4b506e707a9a35f8551cc4b4d06c721048b8c9e8ebcd511",
+    "Erdos287.PowerRows.R3168": "e32aeda558e8b29e96ff062ea9cd2a0026d3b2d1be61361f2f75c29bdf737047",
+    "Erdos287.PowerRows.R3216": "8abcdfb77abead47a779eb41a57d85c0fad83e8230ec5f8d52dfb5dbf0c94baf",
+    "Erdos287.PowerRows.R3264": "7460f6722b88a687d9518c9aaecfb2cd47ca13200e634384ac34ecc3079434eb",
+    "Erdos287.PowerRows.R3312": "4c08981349631b528f650d685e0d69c0cff231b587a2cb32b45cc57155ab6804",
+    "Erdos287.PowerRows.R3360": "f40c11b5445a28cdce732c78273849ea1ffca59edd51faaaab44f8a20ed59c81",
+    "Erdos287.PowerRows.R3408": "88cc03801f9dd128b0bdbe84d18f5111650d6db8b3578bb862da95c824d4a452",
+    "Erdos287.PowerRows.R3456": "a1d2bf864b644056cd4bc26160a37519547a471330927ac782d9fac462f10415",
+    "Erdos287.PowerRows.R3504": "47a5eea397900d4522fedf1c0792490d952fff0d2c6076c5e87d4a4a6826629f",
+    "Erdos287.PowerRows.R3552": "5af38750254065cdd9734edbc491cd85968d02a634659ce865b55debf7cab9b3",
+    "Erdos287.PowerRows.R3600": "7c3334b6374d02908aa7c8963435b4dd152a56d69da7be1e1782b2207fbd24f7",
+    "Erdos287.PowerRows.R3648": "e063a29096b24d89afea5be184b5333ed28bb00372a8a4e40974cc104551e8a3",
+    "Erdos287.PowerRows.R3696": "e2cf0a139df63211ff654ae585bade7110feee1c78caec154ed12f2af3654d4c",
+    "Erdos287.PowerRows.R3744": "814aa9450f2bcf2d5b14e10d422a0093892bbf491bf3bf84765d71e18e5ba77d",
+    "Erdos287.PowerRows.R3792": "e033e027ced49dbe484cdb6afdaa396884a08d4d4f0935e00651c4ba8c81c2ca",
+    "Erdos287.PowerRows.R3840": "513098c544b6dcb33a5ad704330b5f752d042c45d7423ee4e2b70bc8a54dd91d",
+    "Erdos287.PowerLeaf.P00": "5629e820356c9f9ab11f8c0ffed32c04b68872cad504a48766e584ebe2e451c8",
+    "Erdos287.PowerLeaf.P01": "578a3d940dd6f79db584d67422047df405d244e86c2a0955e43615e3fb14409a",
+    "Erdos287.PowerLeaf.P02": "088b820d3cd9ffec6c99788cfb7f67e428ce01e0ea9cc1c1e024c3c95563614b",
+    "Erdos287.PowerLeaf.P03": "33f062da6e802b8dd6c8d5608c90f4109e1f2e2e2b7d32d7f8fe2d65b5fe76b9",
+    "Erdos287.PowerLeaf.P04": "9edcecc1aedf38a231c44df1ff498551bd3ab7fccf908e460ba28ff26f6822f3",
+    "Erdos287.PowerLeaf.P05": "8afd3619cdf4396becea36d391d06ca0470a3df2f605ad32af0fc42957fda285",
+    "Erdos287.PowerLeaf.P06": "bdb266856057fabbafac67078b726cf246ac82db6b9ed164cc5eba5eb8ffc6c4",
+    "Erdos287.PowerLeaf.P07": "e63cde4e8344919db8df252098757827251cde23e0155c8398a5ac663ec85501",
+    "Erdos287.PowerLeaf.P08": "f081479a749ed0e10be3291a2bb1a071b1aca0cd2d189ae0132a346920ed3711",
+    "Erdos287.PowerLeaf.P09": "d7941c0954849f869ba7e05c47fce19b0c44975b4d5ee8881e958715a3e36c02",
+    "Erdos287.PowerLeaf.P10": "35e80d85ca4278c7b21be20ef952f624e4b00402153b370d1a9798f48ea7b4b6",
+    "Erdos287.PowerLeaf.P11": "f83626a121e0d2cd13ce07a28c7e296d0ef78b02c7b95ea9f250e0527ed0a46d",
+    "Erdos287.PowerLeaf.P12": "06da39b2eda2af738a43abdaf5625d9a0feeb183c09a84f5f06732c991a609ee",
+    "Erdos287.PowerLeaf.P13": "287da9b0b3cdbaa6392f347f697be4c6bf4619b8d92b279ab49e120f0ed66b37",
+    "Erdos287.PowerLeaf.P14": "b5d4363b57f7e2c449c012c5fc8cca6ed1c1333e611a66f4e41907af2a5ebec5",
+    "Erdos287.PowerLeaf.P15": "3b66e7f3ea712c5472d51bb07c5117777e056fd0375501d0f8cdb6f753a49221",
+    "Erdos287.PowerLeaf.P16": "0946a6fc074f3106e040ba25f0cb9641b943d8eb806ab90e36a0f2edd48bcd5d",
+    "Erdos287.PowerLeaf.P17": "60c252fc8eb358e426c51236d47883f629ae903cad17700692673c45e11f2768",
+    "Erdos287.PowerLeaf.P18": "17bcb81ffe1c8bc9e3231b8868284c8cccb80760a669aa2c0dc1096fe15f145d",
+    "Erdos287.PowerLeaf.P19": "b96296da2ecfec438a0ce34a003bb15d3ed8ff6055981f392186c8c59d48a410",
+    "Erdos287.PowerLeaf.P20": "e50561002f952fced6adbe77ee26aca86a8b54c050dd80395e9c9afa51758e3e",
+    "Erdos287.PowerLeaf.P21": "9a0fdb59ba809fd05b497d8ca746f7acd8e875b988d64902ffe0f426280c2195",
+    "Erdos287.PowerLeaf.P22": "eae83abb4902941d2ea9251a80bf189d7dbca1e244fa45f1fadde409ef91a596",
+    "Erdos287.PowerLeaf.P23": "abe2c96c49ff710192e275f6c21b5bda2ef7fc5d342fa9f35143115929d31e4d",
+    "Erdos287.PowerLeaf.P24": "0eea84f7af7e3e426d99254a1b6098f88db623ca4d4bd94651c7eacfa05e39cb",
+    "Erdos287.PowerLeaf.P25": "bf437fc8bcf57d9bf13e0501d56cc71d2dbf0fe6065a329034c42ede463d7537",
+    "Erdos287.PowerLeaf.P26": "d638562ce927acd3a56b5b9b7ddb8ce0de1df660939c96329f6c4aa3a5f2171d",
+    "Erdos287.PowerLeaf.P27": "816b282aaf8c7889d675fd9878d6d09126d566eb31d7a1a0abf615ff360eee7a",
+    "Erdos287.PowerLeaf.P28": "a10d2d27997262c8efe4fa5976f7c8141ef930254aab6c2e38c82f5e43efd124",
+    "Erdos287.PowerLeaf.P29": "296c94a6f9a6f37cc2f7b662d32f2284d70980b035a83c126daa8a44b85f5e0b",
+    "Erdos287.PowerLeaf.P30": "cdba5a5112386551b4732107159b2713e1c3b71d1ae1d75877930960e57211a9",
+    "Erdos287.PowerLeaf.P31": "62261b1972acc9716f546c04d954f0f8165787526354ce8adaf0c3af1120556d",
+    "Erdos287.PowerLeaf.P32": "34d3762d4c87238dd3ffbed3882a927134c9ab06ebd665450a9e11da5ccf1444",
+    "Erdos287.PowerLeaf.P33": "b0a7f297c36c4d5f9af50df620182645f98d58a2562bb4eaebcf7f9570ab87f1",
+    "Erdos287.PowerIterated": "dcede381ec881c48b123ad9f19c596c870f2df952604532149899e362cfee707",
+    "Erdos287.PowerLeaf.P34": "4eaa53e513a0e9dc7d463aa1eadda34344030919793596cf25336f8513cfd5e6",
+    "Erdos287.PowerLeaf.P35": "1583e47a0b0d9f89e18c7e681b90f8ceb170c7988b201a397bea7c1de09a5865",
+    "Erdos287.PowerLeaf.P36": "826c0eaf87499cc377c39c73dad896815e0046010a627fb7816cf93162c4648e",
+    "Erdos287.PowerLeaf.P37": "86f9466391be116c4ff0f072e21b1df091d4acec462453a19b97368f55b7aaa8",
+    "Erdos287.PowerLeaf.P38": "2253c26450afbf2072295ff418ade20e04c8e46171c49d3818f6b0c4bdf6e6d3",
+    "Erdos287.PowerLeaf.P39": "0e63c3d32a08bf90322be313c42e3b4923d958d53d55f9c214b6c33f93b2e4f9",
+    "Erdos287.PowerLeaf.P40": "bd2da7cdaf630a60919a3b553c332866acee9a0637c7d84e412cdad183df585f",
+    "Erdos287.PowerLeaf.P41": "1cdda77df403ef325ea0119960bba41f4804f112ca55069256b296ae6cbf31e3",
+    "Erdos287.PowerLeaf.P42": "705a5663f0916bf91c0f2321e25bd432d3f806a8e7033ee77ee45908931a797a",
+    "Erdos287.PowerLeaf.P43": "f215b9bff4adc28fd262b0ee570d9d7f2ac94704b6115ff87b08a9f65ade6606",
+    "Erdos287.PowerLeaf.P44": "9a8460cd04711d8067bf6fc78f782c0ac13b66ed5021efd4d8d2f70be1740469",
+    "Erdos287.PowerLeaf.P45": "1674982b34d05fdcefb7152b89aa4020ceb2865ac0603074b505f1f59029c6fd",
+    "Erdos287.PowerLeaf.P46": "b0bd665c542ef3985d39c8584c978e43b1c4fc7c238bd18ee055704f5452bd62",
+    "Erdos287.PowerLeaf.P47": "d5a9950c83b5c062957c3899b99637a8d6485ec872785c240b2e537f1af92c9d",
+    "Erdos287.PowerRows.R3888": "31cc80390bb556c39fd557ed31f99295b7529b5ce3c3047bafd510afa5531e93",
+    "Erdos287.PowerRows.R3936": "3c9f42d17c6dc80871cc36844b67fa13de70d33e12b31c6891fc9768dddc1f72",
+    "Erdos287.PowerRows.R3984": "c6bd9c0c2d05d543ebf1acd0f5d9a88b810fd149eda5445fecdd130936d27a0e",
+    "Erdos287.PowerRows.R4032": "e383da67136beaa10367b75c59f89f45f168601ebcee9278fd2d709437b27aeb",
+    "Erdos287.PowerRows.R4080": "651d8788a7c219926a0c6c05fde3f78cb25dfcba231d71bd5dd1f81eed49797f",
+    "Erdos287.PowerRows.R4128": "0f4d0cbdd6b259fbe9b8e2d3008fa02197ea08e76d3c755332e6df3275bcad5b",
+    "Erdos287.Scheme9PrimePowerChain": "b786c3b26f9272a34e820c586bb0941b8b218b362aabe1dab703f05a0e4b5f7a",
+    "Quadratic": "e70ccb68eeb78076f86c3fb06667a28705f3f1948bb0ee9523df9d37f49278a7",
+    "Erdos287.Scheme9Terminal": "39904f9ccd9e46456115e26898404590c27c144dc0a63fc0ef3fb4e51aeedb61",
+    "Local": "25887ded61336c536080645984cb5aeed11bfa84fdf2979f129b8eff3cb683d8",
+    "Common": "7c96fcf1dfe52e4f1a1372d2178e304a9e180b7099926e32833e3cd1780d9c5a",
+    "Application": "72e0400690836c9b3052e710f5b0053695f2ca6e4307702845be4a782e56180a"
+  },
+  "dependencies": {
+    "Erdos287_Prime_Certificate": [],
+    "Erdos287.PowerTest": [
+      "Erdos287_Prime_Certificate"
+    ],
+    "Erdos287.PowerSound": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287GapTheory.Combinatorics.Arithmetic": [],
+    "Erdos287.SharedBasic": [
+      "Erdos287GapTheory.Combinatorics.Arithmetic"
+    ],
+    "Erdos287.Scheme1Constellation": [
+      "Erdos287.SharedBasic"
+    ],
+    "Erdos287.Scheme2ParityLock": [
+      "Erdos287.SharedBasic"
+    ],
+    "Erdos287.Scheme3EnvelopeAndPrimePowers": [
+      "Erdos287.SharedBasic",
+      "Erdos287.Scheme1Constellation",
+      "Erdos287.Scheme2ParityLock"
+    ],
+    "Erdos287.PowerRange": [
+      "Erdos287.PowerSound",
+      "Erdos287.Scheme3EnvelopeAndPrimePowers"
+    ],
+    "Erdos287GapTheory.Combinatorics.Basic": [],
+    "Erdos287GapTheory.Combinatorics.Intervals": [
+      "Erdos287GapTheory.Combinatorics.Basic"
+    ],
+    "Erdos287PrimeTheory.SmallDenominators": [
+      "Erdos287GapTheory.Combinatorics.Arithmetic",
+      "Erdos287GapTheory.Combinatorics.Intervals"
+    ],
+    "Erdos287PrimeTheory.DenominatorTransfer": [
+      "Erdos287_Prime_Certificate",
+      "Erdos287GapTheory.Combinatorics.Arithmetic",
+      "Erdos287GapTheory.Combinatorics.Intervals"
+    ],
+    "Erdos287PrimeTheory.Erdos287UpTo2e200": [
+      "Erdos287PrimeTheory.SmallDenominators",
+      "Erdos287PrimeTheory.DenominatorTransfer"
+    ],
+    "Erdos287GapTheory.Combinatorics.MultiplierExclusion": [
+      "Erdos287GapTheory.Combinatorics.Arithmetic",
+      "Erdos287GapTheory.Combinatorics.Intervals"
+    ],
+    "Erdos287GapTheory.FiniteReduction": [
+      "Erdos287GapTheory.Combinatorics.MultiplierExclusion"
+    ],
+    "Erdos287PrimeTheory.ArityEnvelope": [
+      "Erdos287PrimeTheory.Erdos287UpTo2e200",
+      "Erdos287GapTheory.FiniteReduction"
+    ],
+    "Erdos287PrimeTheory.ProthExtension": [
+      "Erdos287_Prime_Certificate"
+    ],
+    "Erdos287.Scheme9Integration": [
+      "Erdos287.Scheme2ParityLock",
+      "Erdos287PrimeTheory.ArityEnvelope",
+      "Erdos287PrimeTheory.ProthExtension"
+    ],
+    "Erdos287.PowerRows.R0000": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0048": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0096": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0144": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0192": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0240": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0288": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0336": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0384": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0432": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0480": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0528": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0576": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0624": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0672": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0720": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0768": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0816": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0864": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0912": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R0960": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1008": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1056": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1104": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1152": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1200": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1248": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1296": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1344": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1392": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1440": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1488": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1536": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1584": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1632": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1680": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1728": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1776": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1824": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1872": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1920": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R1968": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2016": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2064": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2112": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2160": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2208": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2256": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2304": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2352": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2400": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2448": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2496": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2544": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2592": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2640": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2688": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2736": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2784": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2832": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2880": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2928": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R2976": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3024": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3072": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3120": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3168": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3216": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3264": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3312": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3360": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3408": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3456": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3504": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3552": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3600": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3648": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3696": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3744": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3792": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3840": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P00": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P01": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P02": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P03": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P04": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P05": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P06": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P07": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P08": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P09": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P10": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P11": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P12": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P13": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P14": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P15": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P16": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P17": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P18": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P19": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P20": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P21": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P22": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P23": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P24": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P25": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P26": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P27": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P28": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P29": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P30": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P31": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P32": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P33": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerIterated": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P34": [
+      "Erdos287.PowerIterated"
+    ],
+    "Erdos287.PowerLeaf.P35": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P36": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P37": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P38": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P39": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P40": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P41": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P42": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P43": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P44": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P45": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P46": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerLeaf.P47": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3888": [
+      "Erdos287.PowerLeaf.P00",
+      "Erdos287.PowerLeaf.P01",
+      "Erdos287.PowerLeaf.P02",
+      "Erdos287.PowerLeaf.P03",
+      "Erdos287.PowerLeaf.P04",
+      "Erdos287.PowerLeaf.P05",
+      "Erdos287.PowerLeaf.P06",
+      "Erdos287.PowerLeaf.P07",
+      "Erdos287.PowerLeaf.P08",
+      "Erdos287.PowerLeaf.P09",
+      "Erdos287.PowerLeaf.P10",
+      "Erdos287.PowerLeaf.P11",
+      "Erdos287.PowerLeaf.P12",
+      "Erdos287.PowerLeaf.P13",
+      "Erdos287.PowerLeaf.P14",
+      "Erdos287.PowerLeaf.P15",
+      "Erdos287.PowerLeaf.P16",
+      "Erdos287.PowerLeaf.P17",
+      "Erdos287.PowerLeaf.P18",
+      "Erdos287.PowerLeaf.P19",
+      "Erdos287.PowerLeaf.P20",
+      "Erdos287.PowerLeaf.P21",
+      "Erdos287.PowerLeaf.P22",
+      "Erdos287.PowerLeaf.P23",
+      "Erdos287.PowerLeaf.P24",
+      "Erdos287.PowerLeaf.P25",
+      "Erdos287.PowerLeaf.P26",
+      "Erdos287.PowerLeaf.P27",
+      "Erdos287.PowerLeaf.P28",
+      "Erdos287.PowerLeaf.P29",
+      "Erdos287.PowerLeaf.P30",
+      "Erdos287.PowerLeaf.P31",
+      "Erdos287.PowerLeaf.P32",
+      "Erdos287.PowerLeaf.P33",
+      "Erdos287.PowerLeaf.P34",
+      "Erdos287.PowerLeaf.P35",
+      "Erdos287.PowerLeaf.P36",
+      "Erdos287.PowerLeaf.P37",
+      "Erdos287.PowerLeaf.P38",
+      "Erdos287.PowerLeaf.P39",
+      "Erdos287.PowerLeaf.P40",
+      "Erdos287.PowerLeaf.P41",
+      "Erdos287.PowerLeaf.P42",
+      "Erdos287.PowerLeaf.P43",
+      "Erdos287.PowerLeaf.P44",
+      "Erdos287.PowerLeaf.P45",
+      "Erdos287.PowerLeaf.P46",
+      "Erdos287.PowerLeaf.P47",
+      "Erdos287.PowerRange"
+    ],
+    "Erdos287.PowerRows.R3936": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R3984": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R4032": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R4080": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.PowerRows.R4128": [
+      "Erdos287.PowerTest"
+    ],
+    "Erdos287.Scheme9PrimePowerChain": [
+      "Erdos287.PowerRange",
+      "Erdos287.Scheme9Integration",
+      "Erdos287.PowerRows.R0000",
+      "Erdos287.PowerRows.R0048",
+      "Erdos287.PowerRows.R0096",
+      "Erdos287.PowerRows.R0144",
+      "Erdos287.PowerRows.R0192",
+      "Erdos287.PowerRows.R0240",
+      "Erdos287.PowerRows.R0288",
+      "Erdos287.PowerRows.R0336",
+      "Erdos287.PowerRows.R0384",
+      "Erdos287.PowerRows.R0432",
+      "Erdos287.PowerRows.R0480",
+      "Erdos287.PowerRows.R0528",
+      "Erdos287.PowerRows.R0576",
+      "Erdos287.PowerRows.R0624",
+      "Erdos287.PowerRows.R0672",
+      "Erdos287.PowerRows.R0720",
+      "Erdos287.PowerRows.R0768",
+      "Erdos287.PowerRows.R0816",
+      "Erdos287.PowerRows.R0864",
+      "Erdos287.PowerRows.R0912",
+      "Erdos287.PowerRows.R0960",
+      "Erdos287.PowerRows.R1008",
+      "Erdos287.PowerRows.R1056",
+      "Erdos287.PowerRows.R1104",
+      "Erdos287.PowerRows.R1152",
+      "Erdos287.PowerRows.R1200",
+      "Erdos287.PowerRows.R1248",
+      "Erdos287.PowerRows.R1296",
+      "Erdos287.PowerRows.R1344",
+      "Erdos287.PowerRows.R1392",
+      "Erdos287.PowerRows.R1440",
+      "Erdos287.PowerRows.R1488",
+      "Erdos287.PowerRows.R1536",
+      "Erdos287.PowerRows.R1584",
+      "Erdos287.PowerRows.R1632",
+      "Erdos287.PowerRows.R1680",
+      "Erdos287.PowerRows.R1728",
+      "Erdos287.PowerRows.R1776",
+      "Erdos287.PowerRows.R1824",
+      "Erdos287.PowerRows.R1872",
+      "Erdos287.PowerRows.R1920",
+      "Erdos287.PowerRows.R1968",
+      "Erdos287.PowerRows.R2016",
+      "Erdos287.PowerRows.R2064",
+      "Erdos287.PowerRows.R2112",
+      "Erdos287.PowerRows.R2160",
+      "Erdos287.PowerRows.R2208",
+      "Erdos287.PowerRows.R2256",
+      "Erdos287.PowerRows.R2304",
+      "Erdos287.PowerRows.R2352",
+      "Erdos287.PowerRows.R2400",
+      "Erdos287.PowerRows.R2448",
+      "Erdos287.PowerRows.R2496",
+      "Erdos287.PowerRows.R2544",
+      "Erdos287.PowerRows.R2592",
+      "Erdos287.PowerRows.R2640",
+      "Erdos287.PowerRows.R2688",
+      "Erdos287.PowerRows.R2736",
+      "Erdos287.PowerRows.R2784",
+      "Erdos287.PowerRows.R2832",
+      "Erdos287.PowerRows.R2880",
+      "Erdos287.PowerRows.R2928",
+      "Erdos287.PowerRows.R2976",
+      "Erdos287.PowerRows.R3024",
+      "Erdos287.PowerRows.R3072",
+      "Erdos287.PowerRows.R3120",
+      "Erdos287.PowerRows.R3168",
+      "Erdos287.PowerRows.R3216",
+      "Erdos287.PowerRows.R3264",
+      "Erdos287.PowerRows.R3312",
+      "Erdos287.PowerRows.R3360",
+      "Erdos287.PowerRows.R3408",
+      "Erdos287.PowerRows.R3456",
+      "Erdos287.PowerRows.R3504",
+      "Erdos287.PowerRows.R3552",
+      "Erdos287.PowerRows.R3600",
+      "Erdos287.PowerRows.R3648",
+      "Erdos287.PowerRows.R3696",
+      "Erdos287.PowerRows.R3744",
+      "Erdos287.PowerRows.R3792",
+      "Erdos287.PowerRows.R3840",
+      "Erdos287.PowerRows.R3888",
+      "Erdos287.PowerRows.R3936",
+      "Erdos287.PowerRows.R3984",
+      "Erdos287.PowerRows.R4032",
+      "Erdos287.PowerRows.R4080",
+      "Erdos287.PowerRows.R4128"
+    ],
+    "Quadratic": [
+      "Erdos287.Scheme3EnvelopeAndPrimePowers"
+    ],
+    "Erdos287.Scheme9Terminal": [
+      "Erdos287.PowerRange",
+      "Erdos287.PowerRows.R4128",
+      "Quadratic"
+    ],
+    "Local": [
+      "Erdos287.Scheme9PrimePowerChain",
+      "Erdos287.Scheme9Terminal"
+    ],
+    "Common": [
+      "Local"
+    ],
+    "Application": [
+      "Common"
+    ]
+  },
+  "adjustments": {}
+}

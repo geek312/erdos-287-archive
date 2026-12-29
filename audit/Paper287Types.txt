@@ -1,0 +1,111 @@
+'Paper287.domain_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.domain_walls : ∀ {A : Finset Nat} (h : Erdos287.IsExceptionalSet A),
+  have L :=
+    @HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (@Finset.min' Nat Nat.instLinearOrder A ⋯)
+      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)));
+  have M := @Finset.max' Nat Nat.instLinearOrder A ⋯;
+  have B :=
+    @SDiff.sdiff (Finset Nat) (@Finset.instSDiff Nat instDecidableEqNat)
+      (@Finset.Ioc Nat Nat.instPreorder Nat.instLocallyFiniteOrder L M) A;
+  have W := Erdos287.Scheme2.unitStepFinset A;
+  And
+    (@Eq Rat
+      (@HAdd.hAdd Rat Rat Rat (@instHAdd Rat Rat.instAdd)
+        (∑ n ∈ W,
+          @HDiv.hDiv Rat Rat Rat (@instHDiv Rat Rat.instDiv) (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1)))
+            (@Nat.cast Rat Rat.instNatCast n))
+        (∑ n ∈ B,
+          @HDiv.hDiv Rat Rat Rat (@instHDiv Rat Rat.instDiv) (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1)))
+            (@HSub.hSub Rat Rat Rat (@instHSub Rat Rat.instSub) (@Nat.cast Rat Rat.instNatCast n)
+              (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1))))))
+      (@HSub.hSub Rat Rat Rat (@instHSub Rat Rat.instSub) (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1)))
+        (@HDiv.hDiv Rat Rat Rat (@instHDiv Rat Rat.instDiv) (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1)))
+          (@Nat.cast Rat Rat.instNatCast M))))
+    (@Eq Rat
+      (@HAdd.hAdd Rat Rat Rat (@instHAdd Rat Rat.instAdd)
+        (∑ n ∈ W,
+          @HDiv.hDiv Rat Rat Rat (@instHDiv Rat Rat.instDiv) (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1)))
+            (@Nat.cast Rat Rat.instNatCast n))
+        (∑ n ∈ B,
+          @HDiv.hDiv Rat Rat Rat (@instHDiv Rat Rat.instDiv) (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1)))
+            (@HMul.hMul Rat Rat Rat (@instHMul Rat Rat.instMul) (@Nat.cast Rat Rat.instNatCast n)
+              (@HSub.hSub Rat Rat Rat (@instHSub Rat Rat.instSub) (@Nat.cast Rat Rat.instNatCast n)
+                (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1)))))))
+      (@HSub.hSub Rat Rat Rat (@instHSub Rat Rat.instSub)
+        (@HSub.hSub Rat Rat Rat (@instHSub Rat Rat.instSub) (@OfNat.ofNat Rat (nat_lit 2) (@Rat.instOfNat (nat_lit 2)))
+          (∑ n ∈ @Finset.Ioc Nat Nat.instPreorder Nat.instLocallyFiniteOrder L M,
+            @HDiv.hDiv Rat Rat Rat (@instHDiv Rat Rat.instDiv)
+              (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1))) (@Nat.cast Rat Rat.instNatCast n)))
+        (@HDiv.hDiv Rat Rat Rat (@instHDiv Rat Rat.instDiv) (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1)))
+          (@Nat.cast Rat Rat.instNatCast M))))
+'Paper287.free_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.free_bits : ∀ {L M : Nat} {B U : Finset Nat},
+  @LT.lt Nat instLTNat
+      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) L (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      M →
+    @HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) L (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ∉ B →
+      M ∉ B →
+        (∀ (n : Nat),
+            @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) B n →
+              @HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ∉
+                B) →
+          (∀ (n : Nat),
+              @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) U
+                  n →
+                And
+                  (@LT.lt Nat instLTNat
+                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) L
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    n)
+                  (And (@LT.lt Nat instLTNat n M)
+                    (And (@Odd Nat Nat.instSemiring n)
+                      (And
+                        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) n
+                            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ∉
+                          B)
+                        (And (n ∉ B)
+                          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ∉
+                            B)))))) →
+            have S :=
+              @SDiff.sdiff (Finset Nat) (@Finset.instSDiff Nat instDecidableEqNat)
+                (@Finset.Ioc Nat Nat.instPreorder Nat.instLocallyFiniteOrder L M) B;
+            have A := @SDiff.sdiff (Finset Nat) (@Finset.instSDiff Nat instDecidableEqNat) S U;
+            And
+              (@Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) A
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) L
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (And
+                (@Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) A
+                  M)
+                (And
+                  (∀ (n : Nat),
+                    @LE.le Nat instLENat
+                        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) L
+                          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                        n →
+                      @LT.lt Nat instLTNat n M →
+                        Or
+                          (@Membership.mem Nat (Finset Nat)
+                            (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) A n)
+                          (@Membership.mem Nat (Finset Nat)
+                            (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat)) A
+                            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) n
+                              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+                  (Iff
+                    (@Eq Rat
+                      (∑ n ∈ A,
+                        @HDiv.hDiv Rat Rat Rat (@instHDiv Rat Rat.instDiv)
+                          (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1))) (@Nat.cast Rat Rat.instNatCast n))
+                      (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1))))
+                    (@Eq Rat
+                      (∑ n ∈ U,
+                        @HDiv.hDiv Rat Rat Rat (@instHDiv Rat Rat.instDiv)
+                          (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1))) (@Nat.cast Rat Rat.instNatCast n))
+                      (@HSub.hSub Rat Rat Rat (@instHSub Rat Rat.instSub)
+                        (∑ n ∈ S,
+                          @HDiv.hDiv Rat Rat Rat (@instHDiv Rat Rat.instDiv)
+                            (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1)))
+                            (@Nat.cast Rat Rat.instNatCast n))
+                        (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1))))))))

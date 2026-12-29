@@ -1,0 +1,88 @@
+29 December 2026. Selected verification output, in run order within each group.
+
+Lean 4.33.1  |  initial build and historical checks
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0df444a360eaa60ab8c11dca51a86af692955474
+Build completed successfully (8711 jobs).
+'Paper287.domain_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper287.free_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Paper287.Finite
+DIRECT_OK
+Tue 29 Dec 2026 10:47:40 AM UTC
+Build completed successfully (10091 jobs).
+Build completed successfully (10082 jobs).
+PASS generation 2362 2362 149
+PASS signatures Scheme17Exports 85
+PASS signatures Scheme14Exports 28
+PASS signatures Scheme19Exports 289
+PASS signatures Scheme18Exports 141
+PASS signatures EbadiExports 174
+PASS signatures Scheme15Exports 33
+PASS signatures Scheme16Exports 41
+PASS signatures Scheme20Exports 131
+PASS signatures Paper287Audit 2
+PASS signatures Scheme21_22Exports 200
+PASS signatures LongCutsAudit 4
+PASS signatures Scheme23Exports 93
+PASS signatures Scheme24Audit 113
+PASS kernel verification.Scheme13GroupGram
+PASS kernel Paper287.Finite
+PASS kernel Erdos287.Scheme24CrtBound
+PASS kernel Erdos287.Scheme3EnvelopeAndPrimePowers
+PASS kernel Erdos287PrimeTheory.Scheme24UnconditionalMain
+PASS kernel Erdos287.Scheme2ParityLock
+PASS kernel verification.ladder.LongChain
+PASS kernel verification.ladder.LongCuts
+PASS kernel Erdos287.Scheme17MITM10e9
+PASS 13 inventories, 1334 entries, 9 module replays
+replaying Erdos287.Scheme17MITM10e9
+
+Final source  |  rebuild, direct audit and numerical checks
+✔ [8709/8711] Built Paper287.Finite (9.1s)
+✔ [8710/8711] Built Paper287 (8.6s)
+Build completed successfully (8711 jobs).
+'Paper287.domain_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper287.free_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Paper287.Finite
+PASS Table 1. Dimer quadrature, 8 x 6 entries.
+PASS Table 2. Sieve quadrature, 6 x 7 entries and two costs.
+PASS Section 5.4. Four unfiltered lists, 4 x 8 entries and two first-row observations.
+PASS Equation (A.3) and both sign brackets.
+PASS Table 3. Five rounded sizes and both symbolic size entries at M = 10^3012.
+PASS dimer
+PASS linear_sieve
+PASS phase
+PASS sieve_bounds
+PASS 8 dimer rows, 6 linear-sieve rows, 4 toy examples, 5 signs
+PASS generation 2362 2362 149
+
+Independent interval checks
+PASS 8 windows, 40 prime occurrences, 16 individual patterns, 974870716 distinct maxima in [25129285,1000000000].
+PASS 3 windows, 4 negative rows, 9 positive patterns, 187 distinct labels across all stages without p = 2q - 1.
+
+Lean 4.35.0  |  dependency and overlap checks
+PASS external source pin 5c8d4de04cfcc78f4fe458a526186930c3f3a6ef 4546
+PASS lower certificate preparation 161 161
+PASS 161 generated sources identical, historical root difference restricted to unused text ['Erdos287.lean']
+PASS mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+PASS cached bridge objects and all git dependency pins
+PASS 153 ladder source transformations and cached object hashes
+PASS row overlaps only, not primality 4172
+PASS row overlaps only, not primality 2362
+PASS ledger 6534
+
+Lean 4.35.0  |  selected kernel checks
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Bridge287.Common
+replaying Bridge287.Common
+Bridge287.Application
+replaying Bridge287.Application
+Ladder287.LongSound
+replaying Ladder287.LongSound
+Ladder287.LongChain
+replaying Ladder287.LongChain
+Ladder287.LongCuts
+replaying Ladder287.LongCuts
+Ladder287.Application3011
+replaying Ladder287.Application3011
+PASS exact type and axiom reports

@@ -1,0 +1,95 @@
+'Erdos287.LongPower.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.LongPower.cutoff : ∀ {A : Finset Nat} (h : Erdos287.IsExceptionalSet A),
+  And
+    (@LT.lt Nat instLTNat
+      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+        (@OfNat.ofNat Nat (nat_lit 17292) (instOfNatNat (nat_lit 17292)))
+        (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+          (@OfNat.ofNat Nat (nat_lit 10) (instOfNatNat (nat_lit 10)))
+          (@OfNat.ofNat Nat (nat_lit 3007) (instOfNatNat (nat_lit 3007)))))
+      (@Finset.card Nat A))
+    (@LT.lt Nat instLTNat
+      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+          (@OfNat.ofNat Nat (nat_lit 10) (instOfNatNat (nat_lit 10)))
+          (@OfNat.ofNat Nat (nat_lit 3011) (instOfNatNat (nat_lit 3011)))))
+      (@Finset.max' Nat Nat.instLinearOrder A ⋯))
+'Erdos287.LongPower.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.LongPower.ordered : ∀ {k M : Nat},
+  Erdos287GapTheory.Exceptional k M →
+    And
+      (@LT.lt Nat instLTNat
+        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+          (@OfNat.ofNat Nat (nat_lit 17292) (instOfNatNat (nat_lit 17292)))
+          (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+            (@OfNat.ofNat Nat (nat_lit 10) (instOfNatNat (nat_lit 10)))
+            (@OfNat.ofNat Nat (nat_lit 3007) (instOfNatNat (nat_lit 3007)))))
+        k)
+      (@LT.lt Nat instLTNat
+        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+            (@OfNat.ofNat Nat (nat_lit 10) (instOfNatNat (nat_lit 10)))
+            (@OfNat.ofNat Nat (nat_lit 3011) (instOfNatNat (nat_lit 3011)))))
+        M)
+'Erdos287.LongPower.ordered_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.LongPower.ordered_binary : ∀ {k M : Nat},
+  Erdos287GapTheory.Exceptional k M →
+    And
+      (@LT.lt Nat instLTNat
+        (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@OfNat.ofNat Nat (nat_lit 10003) (instOfNatNat (nat_lit 10003))))
+        k)
+      (@LT.lt Nat instLTNat
+        (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@OfNat.ofNat Nat (nat_lit 10004) (instOfNatNat (nat_lit 10004))))
+        M)
+'Erdos287.LongPower.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.LongPower.gap : ∀ {k : Nat} (n : Fin k → Nat)
+  (hk : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k),
+  @StrictMono (Fin k) Nat (@PartialOrder.toPreorder (Fin k) (@Fin.instPartialOrder k)) Nat.instPreorder n →
+    @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+        (n (@Fin.mk k (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) ⋯)) →
+      @Eq Rat
+          (∑ i,
+            @HDiv.hDiv Rat Rat Rat (@instHDiv Rat Rat.instDiv)
+              (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1))) (@Nat.cast Rat Rat.instNatCast (n i)))
+          (@OfNat.ofNat Rat (nat_lit 1) (@Rat.instOfNat (nat_lit 1))) →
+        Or
+            (@LE.le Nat instLENat k
+              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                (@OfNat.ofNat Nat (nat_lit 17292) (instOfNatNat (nat_lit 17292)))
+                (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+                  (@OfNat.ofNat Nat (nat_lit 10) (instOfNatNat (nat_lit 10)))
+                  (@OfNat.ofNat Nat (nat_lit 3007) (instOfNatNat (nat_lit 3007))))))
+            (@LE.le Nat instLENat
+              (n
+                (@Fin.mk k
+                  (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) k
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  ⋯))
+              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+                (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+                  (@OfNat.ofNat Nat (nat_lit 10) (instOfNatNat (nat_lit 10)))
+                  (@OfNat.ofNat Nat (nat_lit 3011) (instOfNatNat (nat_lit 3011)))))) →
+          ∃ i,
+            @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+                (n
+                  (@Fin.mk k
+                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                      (@Fin.val
+                        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) k
+                          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                        i)
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    ⋯))
+                (n
+                  (@Fin.mk k
+                    (@Fin.val
+                      (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) k
+                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      i)
+                    ⋯)))

@@ -1,0 +1,13 @@
+# Source attribution and license scope
+
+The root [MIT license](LICENSE) applies to original software and accompanying documentation released by the project contributors to the extent they hold the rights. Earlier third-party code, including copied portions in adapted files, keeps its upstream license and credits. The [Apache 2.0 license](LICENSES/Apache-2.0.txt) accompanies the sources below. Retain all file headers and notices with redistributions. The research manuscript, its illustrations and the external papers are outside this software release.
+
+| Material | Source and modifications |
+| --- | --- |
+| [Chen and Rosser sieve files](vendor/chen-rosser/UPSTREAM.md) | [Chen theorem companion](https://github.com/lixiang90/chen_theorem/tree/11dcca8fc3ab340358503278c46d72aef072a6e7/formal), excerpts, ported imports and adapted analytic inputs. See the [license](vendor/chen-rosser/ChenTheorem/Lemma9/LinearSieve/LICENSE) and [notice](vendor/chen-rosser/ChenTheorem/Lemma9/LinearSieve/NOTICE). |
+| [Tau Ceti](vendor/tau-ceti/NOTICE) | © 2026 The Tau Ceti contributors. [Source](https://github.com/TauCetiProject/TauCeti/tree/578ec6f4ee089b3f3a840a0f1940626568d49f9c). Selected declarations reorganized and ported. [License](vendor/tau-ceti/LICENSE). |
+| [Left to Solve notices](Erdos287PrimeTheory/Vendor/NOTICE) | © 2026 Guillaume Baud and the Left to Solve contributors. [Lean sources](https://github.com/lefttosolve2/open-math-agents), selected proof excerpts with registry packaging removed and imports adapted. Preserve contributor names and [license](Erdos287PrimeTheory/Vendor/LICENSE). |
+| [Gap theory statement](erdos287-gap-theory/Erdos287GapTheory/Combinatorics/Basic.lean) | © 2026 The Formal Conjectures Authors. Adapted from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/tree/d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af). |
+| [Distribution donors](erdos287-gap-theory/Erdos287GapTheory/Distribution/Donor) | Selections and adaptations credited in the source headers, including [Left to Solve PR 206560](https://github.com/lefttosolve2/open-math-agents/pull/206560), [OpenAI math](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6) and PrimeNumberTheoremAnd. See the individual files for provenance and changes. |
+
+Lean, Mathlib and dependencies referenced in the Lake manifest are obtained separately under their respective terms. The independent [Peng checkout](https://github.com/Galuisss/erdos-287-lean/tree/5c8d4de04cfcc78f4fe458a526186930c3f3a6ef) required by the classical bridge is external. Its authors retain their rights. Upstream code and external results are credited without implying endorsement.

@@ -1,0 +1,2 @@
+PASS 8 windows, 40 prime occurrences, 16 individual patterns, 974870716 distinct maxima in [25129285,1000000000].
+PASS 3 windows, 4 negative rows, 9 positive patterns, 187 distinct labels across all stages without p = 2q - 1.

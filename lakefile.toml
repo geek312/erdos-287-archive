@@ -1,0 +1,40 @@
+name = "erdos287_prime_theory"
+version = "0.1.0"
+defaultTargets = ["Paper287", "Erdos287PrimeTheory", "Erdos287"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "Erdos287_Prime_Certificate"
+
+[[lean_lib]]
+name = "Erdos287"
+weakLeanArgs = ["-j2", "-s65536"]
+
+[[lean_lib]]
+name = "Erdos287PrimeTheory"
+weakLeanArgs = ["-s65536"]
+
+[[lean_lib]]
+name = "Erdos287GapTheory"
+srcDir = "erdos287-gap-theory"
+moreLeanArgs = ["-s65536"]
+
+[[lean_lib]]
+name = "ChenTheorem"
+srcDir = "vendor/chen-rosser"
+
+[[lean_lib]]
+name = "TauCeti"
+srcDir = "vendor/tau-ceti"
+
+[[lean_lib]]
+name = "verification"
+weakLeanArgs = ["-j2","-s65536"]
+
+[[lean_lib]]
+name = "Paper287"
+weakLeanArgs = ["-j2", "-s65536"]

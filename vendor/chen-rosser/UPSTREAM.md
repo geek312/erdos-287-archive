@@ -1,0 +1,13 @@
+# Analytic Rosser sieve dependency
+
+The files in `ChenTheorem/Lemma9/LinearSieve` come from the formal companion to the Chen theorem, revision `11dcca8fc3ab340358503278c46d72aef072a6e7`. The upstream project used Lean and Mathlib 4.32.2. The upstream license and notice are preserved in that directory. [Pinned source](https://github.com/lixiang90/chen_theorem/tree/11dcca8fc3ab340358503278c46d72aef072a6e7/formal/ChenTheorem/Lemma9/LinearSieve)
+
+The local entry point is `CalibratedRosserBounds.lean`. It bounds the finite polynomials from `Rosser.lean`. The lower estimate is uniform on compact subintervals of ((2,4]) and the upper estimate on compact subintervals of ((1,3]).
+
+The local `DensityInterval.lean` derives the dimension-one estimate from the campaign's elementary interval Mertens inequality. `DensityQuantitative.lean` passes that estimate to the recursive density-product ratio. This replaces the upstream import of Chen's prime-sequence normalization pipeline. The three files in `ChenTheorem/Erdos287Inputs` are the campaign's `PrimeBand.lean`, `RosserMertens.lean`, and `RosserProduct.lean`, with imports adjusted for this package.
+
+`BuchstabLaplace.lean` supplies the strict positivity hypothesis required by Mathlib 4.33.1. The companion files `RosserWeights.lean` and `RosserSieve.lean` give the finite coefficients and their comparison with the sifted count. They share the upstream revision above.
+
+For the ordinary Chen divisor loss, `SecondInterval` supplies the second interval of the upper sieve function. `ProfileContinuity` retains the bound and continuity lemma used on the prime-divisor band. `PrimeAbelAbsolute`, `UpperPrimeWeight`, `LogPowerSubstitution`, `UpperPrimeSumLimit`, and `MidPrimeSumLimit` prove the limiting integral for the weighted prime sum. The excerpt in `ChenTheorem/Lemma8/PrimeReciprocal.lean` uses the same upstream revision and obtains the prime harmonic limit directly from the campaign's `RoughNormalization` theorem. The uniform cutoff lemma formerly in Lemma 8 is included in `UpperPrimeSumLimit`. [Upstream Abel summation](https://github.com/lixiang90/chen_theorem/blob/11dcca8fc3ab340358503278c46d72aef072a6e7/formal/ChenTheorem/Lemma8/PrimeReciprocal.lean)
+
+For the switched divisor mass, `ChenTheorem/Lemma8/PrimePairAbel.lean` contains the remaining two-stage prime-pair summation from the same revision of `PrimeReciprocal.lean`. The definitions of `chenPairs` and `equation24Integral` are from `Defs.lean` and `Main/NumericalBounds.lean` in that revision. [Upstream pair sum and integral](https://github.com/lixiang90/chen_theorem/tree/11dcca8fc3ab340358503278c46d72aef072a6e7/formal/ChenTheorem)

@@ -1,0 +1,191 @@
+import Erdos287
+import Erdos287PrimeTheory
+
+set_option pp.fullNames true
+set_option pp.explicit true
+#print axioms Erdos287.subcluster_gap
+#check @Erdos287.subcluster_gap
+#print axioms Erdos287.subcluster_L_gap_dvd
+#check @Erdos287.subcluster_L_gap_dvd
+#print axioms Erdos287.subcluster_L_gap_le
+#check @Erdos287.subcluster_L_gap_le
+#print axioms Erdos287.subcluster_log_L_gap_le
+#check @Erdos287.subcluster_log_L_gap_le
+#print axioms Erdos287.subcluster_Z_le
+#check @Erdos287.subcluster_Z_le
+#print axioms Erdos287.subcluster_log_Z_le
+#check @Erdos287.subcluster_log_Z_le
+#print axioms Erdos287.trimmed_quad_Lgap_bound
+#check @Erdos287.trimmed_quad_Lgap_bound
+#print axioms Erdos287.trimmed_quad_Z_bound
+#check @Erdos287.trimmed_quad_Z_bound
+#print axioms Erdos287.trimmed_homogeneous_forces_Lgap_and_Z
+#check @Erdos287.trimmed_homogeneous_forces_Lgap_and_Z
+#print axioms Erdos287.windowCluster_gap_le_max
+#check @Erdos287.windowCluster_gap_le_max
+#print axioms Erdos287.windowCluster_gap_ge_min
+#check @Erdos287.windowCluster_gap_ge_min
+#print axioms Erdos287.windowCluster_hatch_B_le_two_osc
+#check @Erdos287.windowCluster_hatch_B_le_two_osc
+#print axioms Erdos287.antidiag_osc_sum_le
+#check @Erdos287.antidiag_osc_sum_le
+#print axioms Erdos287.antidiag_subcluster_exists_osc_le
+#check @Erdos287.antidiag_subcluster_exists_osc_le
+#print axioms Erdos287.antidiag_subcluster_hatch_B_le
+#check @Erdos287.antidiag_subcluster_hatch_B_le
+#print axioms Erdos287.hatch_B_closed_of_log_hmax
+#check @Erdos287.hatch_B_closed_of_log_hmax
+#print axioms Erdos287.hatch_AB_master_Lgap_bound
+#check @Erdos287.hatch_AB_master_Lgap_bound
+#print axioms Erdos287.sum_stride_diff_le
+#check @Erdos287.sum_stride_diff_le
+#print axioms Erdos287.amgm_stride_gcd_X_le
+#check @Erdos287.amgm_stride_gcd_X_le
+#print axioms Erdos287.amgm_stride_gcd_X_log_lt
+#check @Erdos287.amgm_stride_gcd_X_log_lt
+#print axioms Erdos287.amgm_stride_gcd_Y_log_lt
+#check @Erdos287.amgm_stride_gcd_Y_log_lt
+#print axioms Erdos287.row_pair_gcd_le_budget
+#check @Erdos287.row_pair_gcd_le_budget
+#print axioms Erdos287.gap_log_sum_le_deg_sq
+#check @Erdos287.gap_log_sum_le_deg_sq
+#print axioms Erdos287.path_adj_pairs_ge
+#check @Erdos287.path_adj_pairs_ge
+#print axioms Erdos287.pair_gcd_X_lt_upper_gap
+#check @Erdos287.pair_gcd_X_lt_upper_gap
+#print axioms Erdos287.upper_rect_gapLogSum_gt_gcd_X
+#check @Erdos287.upper_rect_gapLogSum_gt_gcd_X
+#print axioms Erdos287.popoviciu_sum_sq_diff_le
+#check @Erdos287.popoviciu_sum_sq_diff_le
+#print axioms Erdos287.vandermonde_popoviciu_gcd_X_bound
+#check @Erdos287.vandermonde_popoviciu_gcd_X_bound
+#print axioms Erdos287.quad_pair_le_two_a
+#check @Erdos287.quad_pair_le_two_a
+#print axioms Erdos287.quad_form_le_two_m_a
+#check @Erdos287.quad_form_le_two_m_a
+#print axioms Erdos287.gapLogSum_sub_pairGcd_le_sum_log_X
+#check @Erdos287.gapLogSum_sub_pairGcd_le_sum_log_X
+#print axioms Erdos287.quad_Xmean_bound
+#check @Erdos287.quad_Xmean_bound
+#print axioms Erdos287.homogeneous_gap_forces_Xmean
+#check @Erdos287.homogeneous_gap_forces_Xmean
+#print axioms Erdos287.log_det_quotK_nonneg
+#check @Erdos287.log_det_quotK_nonneg
+#print axioms Erdos287PrimeTheory.omegaWeight_nonneg
+#check @Erdos287PrimeTheory.omegaWeight_nonneg
+#print axioms Erdos287PrimeTheory.omegaWeight_one
+#check @Erdos287PrimeTheory.omegaWeight_one
+#print axioms Erdos287PrimeTheory.omegaWeight_eq_three_omega_of_squarefree
+#check @Erdos287PrimeTheory.omegaWeight_eq_three_omega_of_squarefree
+#print axioms Erdos287PrimeTheory.omegaWeight_le_four_omega
+#check @Erdos287PrimeTheory.omegaWeight_le_four_omega
+#print axioms Erdos287PrimeTheory.tau_eq_prod_primeFactors
+#check @Erdos287PrimeTheory.tau_eq_prod_primeFactors
+#print axioms Erdos287PrimeTheory.omegaWeight_le_tau_sq
+#check @Erdos287PrimeTheory.omegaWeight_le_tau_sq
+#print axioms Erdos287PrimeTheory.smoothCapOmega_nonneg
+#check @Erdos287PrimeTheory.smoothCapOmega_nonneg
+#print axioms Erdos287PrimeTheory.smoothCapOmega_le_smoothCap
+#check @Erdos287PrimeTheory.smoothCapOmega_le_smoothCap
+#print axioms Erdos287PrimeTheory.smoothHarmonicOmegaWeight_le_smooth
+#check @Erdos287PrimeTheory.smoothHarmonicOmegaWeight_le_smooth
+#print axioms Erdos287PrimeTheory.smallMu_sq_abs_le_cubefreeTwoOmega
+#check @Erdos287PrimeTheory.smallMu_sq_abs_le_cubefreeTwoOmega
+#print axioms Erdos287PrimeTheory.cubefreeTwoOmega_mul_of_coprime
+#check @Erdos287PrimeTheory.cubefreeTwoOmega_mul_of_coprime
+#print axioms Erdos287PrimeTheory.cubefreeTwoOmega_prime_pow
+#check @Erdos287PrimeTheory.cubefreeTwoOmega_prime_pow
+#print axioms Erdos287PrimeTheory.sum_cubefreeTwoOmega_prime_pow
+#check @Erdos287PrimeTheory.sum_cubefreeTwoOmega_prime_pow
+#print axioms Erdos287PrimeTheory.sum_cubefreeTwoOmega_eq_omegaWeight
+#check @Erdos287PrimeTheory.sum_cubefreeTwoOmega_eq_omegaWeight
+#print axioms Erdos287PrimeTheory.convPart_abs_le_omegaWeight
+#check @Erdos287PrimeTheory.convPart_abs_le_omegaWeight
+#print axioms Erdos287PrimeTheory.convPart_abs_le_three_omega_of_squarefree
+#check @Erdos287PrimeTheory.convPart_abs_le_three_omega_of_squarefree
+#print axioms Erdos287PrimeTheory.shortPart_abs_le_three_omega_of_squarefree
+#check @Erdos287PrimeTheory.shortPart_abs_le_three_omega_of_squarefree
+#print axioms Erdos287PrimeTheory.convPart_abs_le_four_omega
+#check @Erdos287PrimeTheory.convPart_abs_le_four_omega
+#print axioms Erdos287PrimeTheory.convPart_abs_le_smoothCapOmega
+#check @Erdos287PrimeTheory.convPart_abs_le_smoothCapOmega
+#print axioms Erdos287PrimeTheory.shortPart_abs_le_smoothCapOmega
+#check @Erdos287PrimeTheory.shortPart_abs_le_smoothCapOmega
+#print axioms Erdos287PrimeTheory.convPart_sq_eq_neg_sq
+#check @Erdos287PrimeTheory.convPart_sq_eq_neg_sq
+#print axioms Erdos287PrimeTheory.harmonic_sum_le_one_add_log
+#check @Erdos287PrimeTheory.harmonic_sum_le_one_add_log
+#print axioms Erdos287PrimeTheory.convPart_eq_double_sum_pos
+#check @Erdos287PrimeTheory.convPart_eq_double_sum_pos
+#print axioms Erdos287PrimeTheory.convPart_harmonic_le_log_cubed
+#check @Erdos287PrimeTheory.convPart_harmonic_le_log_cubed
+#print axioms Erdos287PrimeTheory.smooth_harmonic_omega_bound
+#check @Erdos287PrimeTheory.smooth_harmonic_omega_bound
+#print axioms Erdos287PrimeTheory.eulerFactorU_nonneg
+#check @Erdos287PrimeTheory.eulerFactorU_nonneg
+#print axioms Erdos287PrimeTheory.omegaWeight_smoothPart_mul_of_coprime
+#check @Erdos287PrimeTheory.omegaWeight_smoothPart_mul_of_coprime
+#print axioms Erdos287PrimeTheory.inv_sq_tail_le
+#check @Erdos287PrimeTheory.inv_sq_tail_le
+#print axioms Erdos287PrimeTheory.tau_le_two_sqrt
+#check @Erdos287PrimeTheory.tau_le_two_sqrt
+#print axioms Erdos287PrimeTheory.inv_rpow_three_halves_tail_le
+#check @Erdos287PrimeTheory.inv_rpow_three_halves_tail_le
+#print axioms Erdos287PrimeTheory.tau_pow_inv_sq_tail_of_rpow
+#check @Erdos287PrimeTheory.tau_pow_inv_sq_tail_of_rpow
+#print axioms Erdos287PrimeTheory.tau_pow_inv_sq_tail_eventual
+#check @Erdos287PrimeTheory.tau_pow_inv_sq_tail_eventual
+#print axioms Erdos287PrimeTheory.e_tail_sq_hits_le
+#check @Erdos287PrimeTheory.e_tail_sq_hits_le
+#print axioms Erdos287PrimeTheory.convPart_open
+#check @Erdos287PrimeTheory.convPart_open
+#print axioms Erdos287PrimeTheory.convTypeI_eq_mainE_add_tailE
+#check @Erdos287PrimeTheory.convTypeI_eq_mainE_add_tailE
+#print axioms Erdos287PrimeTheory.convTailE_abs_le
+#check @Erdos287PrimeTheory.convTailE_abs_le
+#print axioms Erdos287PrimeTheory.convTailE_bound_log_cut
+#check @Erdos287PrimeTheory.convTailE_bound_log_cut
+#print axioms Erdos287PrimeTheory.ceilingExp_of_delta
+#check @Erdos287PrimeTheory.ceilingExp_of_delta
+#print axioms Erdos287PrimeTheory.eta_matches_s19
+#check @Erdos287PrimeTheory.eta_matches_s19
+#print axioms Erdos287PrimeTheory.small_discrepancy_negligible_eta
+#check @Erdos287PrimeTheory.small_discrepancy_negligible_eta
+#print axioms Erdos287PrimeTheory.cover_eta
+#check @Erdos287PrimeTheory.cover_eta
+#print axioms Erdos287PrimeTheory.far_square_eta
+#check @Erdos287PrimeTheory.far_square_eta
+#print axioms Erdos287PrimeTheory.typeI_level_eta
+#check @Erdos287PrimeTheory.typeI_level_eta
+#print axioms Erdos287PrimeTheory.small_level_eta
+#check @Erdos287PrimeTheory.small_level_eta
+#print axioms Erdos287PrimeTheory.actual_tail_zero_eta
+#check @Erdos287PrimeTheory.actual_tail_zero_eta
+#print axioms Erdos287PrimeTheory.cutUEta_eq_one_of_lt_pow
+#check @Erdos287PrimeTheory.cutUEta_eq_one_of_lt_pow
+#print axioms Erdos287PrimeTheory.low_typeI_level_at_delta
+#check @Erdos287PrimeTheory.low_typeI_level_at_delta
+#print axioms Erdos287PrimeTheory.full_to_scheme9_wf
+#check @Erdos287PrimeTheory.full_to_scheme9_wf
+#print axioms Erdos287PrimeTheory.wellFactorable_restrictCoprime
+#check @Erdos287PrimeTheory.wellFactorable_restrictCoprime
+#print axioms Erdos287PrimeTheory.wellFactorable_mul_moebius_squarefree
+#check @Erdos287PrimeTheory.wellFactorable_mul_moebius_squarefree
+#print axioms Erdos287PrimeTheory.supported_shiftCoprime_mulMoebius
+#check @Erdos287PrimeTheory.supported_shiftCoprime_mulMoebius
+#print axioms Erdos287PrimeTheory.oneBounded_shiftCoprime_mulMoebius
+#check @Erdos287PrimeTheory.oneBounded_shiftCoprime_mulMoebius
+#print axioms Erdos287PrimeTheory.moebius_mul_eq_sum_gcd
+#check @Erdos287PrimeTheory.moebius_mul_eq_sum_gcd
+#print axioms Erdos287PrimeTheory.mul_moebius_eq_sum_d
+#check @Erdos287PrimeTheory.mul_moebius_eq_sum_d
+#print axioms Erdos287PrimeTheory.wellFactorable_mul_moebius
+#check @Erdos287PrimeTheory.wellFactorable_mul_moebius
+#print axioms Erdos287PrimeTheory.e_div_wf_split
+#check @Erdos287PrimeTheory.e_div_wf_split
+#print axioms Erdos287PrimeTheory.convMainE_eq_main_add_err
+#check @Erdos287PrimeTheory.convMainE_eq_main_add_err
+#print axioms Erdos287PrimeTheory.typeI_high_negligible_of_wf_4_7
+#check @Erdos287PrimeTheory.typeI_high_negligible_of_wf_4_7
+#print axioms Erdos287PrimeTheory.wf_bridge_prime_finiteness
+#check @Erdos287PrimeTheory.wf_bridge_prime_finiteness

@@ -1,0 +1,100 @@
+def Erdos287.max_gap : (k : ℕ) → (Fin k → ℕ) → ℕ :=
+fun k s => Finset.univ.sup fun i => s ⟨↑i + 1, ⋯⟩ - s ⟨↑i, ⋯⟩
+def Erdos287.OriginalStatement : Prop :=
+∀ (k : ℕ) (hk : 2 ≤ k) (s : Fin k → ℕ), StrictMono s → 1 < s ⟨0, ⋯⟩ → ∑ i, 1 / ↑(s i) = 1 → 3 ≤ Erdos287.max_gap k s
+def Erdos287.StatementFrom : ℕ → Prop :=
+fun M₀ =>
+  ∀ (k : ℕ) (hk : 2 ≤ k) (s : Fin k → ℕ),
+    StrictMono s → 1 < s ⟨0, ⋯⟩ → ∑ i, 1 / ↑(s i) = 1 → M₀ ≤ s ⟨k - 1, ⋯⟩ → 3 ≤ Erdos287.max_gap k s
+def Erdos287.ClassicalDI.M0 : ℕ :=
+2 ^ 2 ^ (4096 * Erdos287.ClassicalDI.sieveDimension ^ 10)
+def Erdos287.ClassicalDI.sieveDimension : ℕ :=
+Erdos287.ClassicalDI.groupCount * Erdos287.ClassicalDI.blockSize
+def Erdos287.ClassicalDI.groupCount : ℕ :=
+145
+def Erdos287.ClassicalDI.blockSize : ℕ :=
+↑(Erdos287.ClassicalDI.symbolicTwoPower 400000000000)
+structure Erdos287.IsExceptionalSet (A : Finset ℕ) : Prop
+number of parameters: 1
+fields:
+  Erdos287.IsExceptionalSet.nonempty : A.Nonempty
+  Erdos287.IsExceptionalSet.two_le : ∀ a ∈ A, 2 ≤ a
+  Erdos287.IsExceptionalSet.sum_inv_eq_one : ∑ a ∈ A, 1 / ↑a = 1
+  Erdos287.IsExceptionalSet.gap_le_two : ∀ (m : ℕ), A.min' ⋯ ≤ m → m < A.max' ⋯ → m ∈ A ∨ m + 1 ∈ A
+constructor:
+  Erdos287.IsExceptionalSet.mk {A : Finset ℕ} (nonempty : A.Nonempty) (two_le : ∀ a ∈ A, 2 ≤ a)
+    (sum_inv_eq_one : ∑ a ∈ A, 1 / ↑a = 1)
+    (gap_le_two : ∀ (m : ℕ), A.min' nonempty ≤ m → m < A.max' nonempty → m ∈ A ∨ m + 1 ∈ A) :
+    Erdos287.IsExceptionalSet A
+def Erdos287GapTheory.Exceptional : ℕ → ℕ → Prop :=
+fun k M =>
+  ∃ (hk : 2 ≤ k),
+    ∃ s, StrictMono s ∧ 1 < s ⟨0, ⋯⟩ ∧ ∑ i, 1 / ↑(s i) = 1 ∧ s ⟨k - 1, ⋯⟩ = M ∧ Erdos287GapTheory.max_gap k s ≤ 2
+def Erdos287.FiniteCriterion.candidate : Finset ℕ → Prop :=
+fun A =>
+  Erdos287.FiniteCriterion.minCard < A.card ∧
+    (∃ y ∈ A, Erdos287.FiniteCriterion.minMax < y) ∧
+      (∀ i ∈ A, 2 ≤ i) ∧ ∑ i ∈ A, 1 / ↑i = 1 ∧ ∀ i ∈ A, ∀ j ∈ A, ∀ n ∈ Finset.Ico i j, n ∈ A ∨ n + 1 ∈ A
+def Erdos287.FiniteCriterion.survivors : ℕ → Finset (Finset ℕ) :=
+fun N => Finset.filter Erdos287.FiniteCriterion.candidate (Finset.Ico 2 N).powerset
+Erdos287.erdos_287_large : Erdos287.ClassicalDI.TailStatement
+'Erdos287.erdos_287_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287.ClassicalDI.erdos_287_large : ∀ (k : ℕ) (hk : 2 ≤ k) (s : Fin k → ℕ),
+  StrictMono s → 1 < s ⟨0, ⋯⟩ → ∑ i, 1 / ↑(s i) = 1 → Erdos287.ClassicalDI.M0 ≤ s ⟨k - 1, ⋯⟩ → 3 ≤ Erdos287.max_gap k s
+'Erdos287.ClassicalDI.erdos_287_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287.ClassicalDI.blockSize_eq : Erdos287.ClassicalDI.blockSize = 2 ^ 400000000000
+'Erdos287.ClassicalDI.blockSize_eq' depends on axioms: [propext]
+@Erdos287.IsExceptionalSet.certified_cutoffs_2000 : ∀ {A : Finset ℕ} (h : Erdos287.IsExceptionalSet A),
+  971 * 10 ^ 1997 < A.card ∧ 2247099760 * 10 ^ 1991 < A.max' ⋯
+'Erdos287.IsExceptionalSet.certified_cutoffs_2000' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.ordered_cutoffs_2000 : ∀ {k M : ℕ},
+  Erdos287GapTheory.Exceptional k M → 971 * 10 ^ 1997 < k ∧ 2247099760 * 10 ^ 1991 < M
+'Erdos287.ordered_cutoffs_2000' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287.FiniteCriterion.minCard : ℕ
+'Erdos287.FiniteCriterion.minCard' depends on axioms: [propext]
+Erdos287.FiniteCriterion.minMax : ℕ
+'Erdos287.FiniteCriterion.minMax' depends on axioms: [propext]
+Erdos287.FiniteCriterion.candidate : Finset ℕ → Prop
+'Erdos287.FiniteCriterion.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287.FiniteCriterion.candidateDecidable : (A : Finset ℕ) → Decidable (Erdos287.FiniteCriterion.candidate A)
+'Erdos287.FiniteCriterion.candidateDecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287.FiniteCriterion.survivors : ℕ → Finset (Finset ℕ)
+'Erdos287.FiniteCriterion.survivors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.FiniteCriterion.candidate_iff : ∀ {A : Finset ℕ},
+  Erdos287.FiniteCriterion.candidate A ↔ Erdos287.IsExceptionalSet A
+'Erdos287.FiniteCriterion.candidate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.FiniteCriterion.above : ∀ {N M k : ℕ}, Erdos287.StatementFrom N → Erdos287GapTheory.Exceptional k M → M < N
+'Erdos287.FiniteCriterion.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.FiniteCriterion.bounds : ∀ {N M k : ℕ},
+  Erdos287.StatementFrom N →
+    Erdos287GapTheory.Exceptional k M →
+      Erdos287.FiniteCriterion.minCard < k ∧ Erdos287.FiniteCriterion.minMax < M ∧ M < N ∧ k ≤ M
+'Erdos287.FiniteCriterion.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.FiniteCriterion.present : ∀ {N : ℕ} {A : Finset ℕ},
+  Erdos287.StatementFrom N → (A ∈ Erdos287.FiniteCriterion.survivors N ↔ Erdos287.IsExceptionalSet A)
+'Erdos287.FiniteCriterion.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287.FiniteCriterion.original_iff : Erdos287.OriginalStatement ↔ ∀ (A : Finset ℕ), ¬Erdos287.IsExceptionalSet A
+'Erdos287.FiniteCriterion.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.FiniteCriterion.criterion : ∀ {N : ℕ},
+  Erdos287.StatementFrom N → (Erdos287.OriginalStatement ↔ Erdos287.FiniteCriterion.survivors N = ∅)
+'Erdos287.FiniteCriterion.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.FiniteCriterion.finiteness : ∀ {N : ℕ},
+  Erdos287.StatementFrom N →
+    {M | Erdos287.ExceptionalMax M}.Finite ∧
+      {k | Erdos287.ExceptionalArity k}.Finite ∧ {n | ∃ S, Erdos287.IsExceptionalSet S ∧ n ∈ S}.Finite
+'Erdos287.FiniteCriterion.finiteness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287.FiniteCriterion.certified_M0 : Erdos287.ClassicalDI.M0 = 2 ^ 2 ^ (4096 * (145 * 2 ^ 400000000000) ^ 10)
+'Erdos287.FiniteCriterion.certified_M0' depends on axioms: [propext]
+@Erdos287.FiniteCriterion.certified_interval : ∀ {k M : ℕ},
+  Erdos287GapTheory.Exceptional k M →
+    971 * 10 ^ 1997 < k ∧ 2247099760 * 10 ^ 1991 < M ∧ M < Erdos287.ClassicalDI.M0 ∧ k ≤ M
+'Erdos287.FiniteCriterion.certified_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287.FiniteCriterion.certified_finite : {M | Erdos287.ExceptionalMax M}.Finite ∧
+  {k | Erdos287.ExceptionalArity k}.Finite ∧ {n | ∃ S, Erdos287.IsExceptionalSet S ∧ n ∈ S}.Finite
+'Erdos287.FiniteCriterion.certified_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287.FiniteCriterion.certified_membership : ∀ (A : Finset ℕ),
+  A ∈ Erdos287.FiniteCriterion.survivors Erdos287.ClassicalDI.M0 ↔ Erdos287.IsExceptionalSet A
+'Erdos287.FiniteCriterion.certified_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287.FiniteCriterion.certified_iff : Erdos287.OriginalStatement ↔
+  Erdos287.FiniteCriterion.survivors Erdos287.ClassicalDI.M0 = ∅
+'Erdos287.FiniteCriterion.certified_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

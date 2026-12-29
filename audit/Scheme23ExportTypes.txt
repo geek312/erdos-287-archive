@@ -1,0 +1,2316 @@
+'Erdos287.Scheme23EscapeHatches.subcluster_gap' depends on axioms: [propext]
+@Erdos287.Scheme23EscapeHatches.subcluster_gap : ∀ {m m' : Nat} (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m)
+  (f g : Fin m' → Fin m)
+  (hf :
+    @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+      (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) f)
+  (hg :
+    @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+      (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) g)
+  (i j : Fin m'),
+  @Eq Nat
+    (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m'
+      (@Erdos287.Scheme23EscapeHatches.subcluster m m' C f g hf hg) i j)
+    (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C (f i) (g j))
+'Erdos287.Scheme23EscapeHatches.subcluster_L_gap_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.subcluster_L_gap_dvd : ∀ {m m' : Nat}
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m) (f g : Fin m' → Fin m)
+  (hf :
+    @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+      (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) f)
+  (hg :
+    @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+      (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) g),
+  @Dvd.dvd Nat Nat.instDvd
+    (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.L_gap m'
+      (@Erdos287.Scheme23EscapeHatches.subcluster m m' C f g hf hg))
+    (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.L_gap m C)
+'Erdos287.Scheme23EscapeHatches.subcluster_L_gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.subcluster_L_gap_le : ∀ {m m' : Nat}
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m) (f g : Fin m' → Fin m)
+  (hf :
+    @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+      (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) f)
+  (hg :
+    @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+      (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) g),
+  @LE.le Nat instLENat
+    (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.L_gap m'
+      (@Erdos287.Scheme23EscapeHatches.subcluster m m' C f g hf hg))
+    (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.L_gap m C)
+'Erdos287.Scheme23EscapeHatches.subcluster_log_L_gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.subcluster_log_L_gap_le : ∀ {m m' : Nat}
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m) (f g : Fin m' → Fin m)
+  (hf :
+    @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+      (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) f)
+  (hg :
+    @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+      (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) g),
+  @LE.le Real Real.instLE
+    (Real.log
+      (@Nat.cast Real Real.instNatCast
+        (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.L_gap m'
+          (@Erdos287.Scheme23EscapeHatches.subcluster m m' C f g hf hg))))
+    (Real.log (@Nat.cast Real Real.instNatCast (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.L_gap m C)))
+'Erdos287.Scheme23EscapeHatches.subcluster_Z_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.subcluster_Z_le : ∀ {m m' : Nat}
+  (hm : @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) m)
+  (hm' : @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) m')
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m) (f g : Fin m' → Fin m)
+  (hf :
+    @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+      (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) f)
+  (hg :
+    @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+      (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) g),
+  @LE.le Nat instLENat
+    (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.Y m'
+      (@Erdos287.Scheme23EscapeHatches.subcluster m m' C f g hf hg)
+      (@Fin.mk m'
+        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m' (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        ⋯))
+    (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.Y m C
+      (@Fin.mk m
+        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        ⋯))
+'Erdos287.Scheme23EscapeHatches.subcluster_log_Z_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.subcluster_log_Z_le : ∀ {m m' : Nat}
+  (hm : @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) m)
+  (hm' : @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) m')
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m) (f g : Fin m' → Fin m)
+  (hf :
+    @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+      (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) f)
+  (hg :
+    @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+      (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) g),
+  @LE.le Real Real.instLE
+    (Real.log
+      (@Nat.cast Real Real.instNatCast
+        (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.Y m'
+          (@Erdos287.Scheme23EscapeHatches.subcluster m m' C f g hf hg)
+          (@Fin.mk m'
+            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m'
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            ⋯))))
+    (Real.log
+      (@Nat.cast Real Real.instNatCast
+        (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.Y m C
+          (@Fin.mk m
+            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            ⋯))))
+'Erdos287.Scheme23EscapeHatches.trimmed_quad_Lgap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.trimmed_quad_Lgap_bound : ∀ {m m' : Nat},
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m' →
+    ∀ (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m) (f g : Fin m' → Fin m)
+      (hf :
+        @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+          (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) f)
+      (hg :
+        @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+          (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) g),
+      have C' := @Erdos287.Scheme23EscapeHatches.subcluster m m' C f g hf hg;
+      @LE.le Real Real.instLE
+        (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+              (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Nat.cast Real Real.instNatCast m')
+                (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))))
+            (@Erdos287.Scheme22AdditiveConflict.gapLogSum m' C'))
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+              (@Nat.cast Real Real.instNatCast m'))
+            (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+              (@Erdos287.Scheme22AdditiveConflict.pairGcdXSum m' C')
+              (@Erdos287.Scheme22AdditiveConflict.pairGcdYSum m' C'))))
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+          (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+            (@Nat.cast Real Real.instNatCast m') (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (Real.log (@Nat.cast Real Real.instNatCast (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.L_gap m C))))
+'Erdos287.Scheme23EscapeHatches.trimmed_quad_Z_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.trimmed_quad_Z_bound : ∀ {m m' : Nat}
+  (hm : @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) m),
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m' →
+    ∀ (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m) (f g : Fin m' → Fin m)
+      (hf :
+        @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+          (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) f)
+      (hg :
+        @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+          (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) g),
+      have C' := @Erdos287.Scheme23EscapeHatches.subcluster m m' C f g hf hg;
+      @LE.le Real Real.instLE
+        (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Nat.cast Real Real.instNatCast m')
+              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+            (@Erdos287.Scheme22AdditiveConflict.gapLogSum m' C'))
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@Nat.cast Real Real.instNatCast m')
+            (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+              (@Erdos287.Scheme22AdditiveConflict.pairGcdXSum m' C')
+              (@Erdos287.Scheme22AdditiveConflict.pairGcdYSum m' C'))))
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+          (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+            (@Nat.cast Real Real.instNatCast m') (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (Real.log
+            (@Nat.cast Real Real.instNatCast
+              (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.Y m C
+                (@Fin.mk m
+                  (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  ⋯)))))
+'Erdos287.Scheme23EscapeHatches.trimmed_homogeneous_forces_Lgap_and_Z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287.Scheme23EscapeHatches.trimmed_homogeneous_forces_Lgap_and_Z : ∀ {m m' : Nat}
+  (hm : @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) m),
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m' →
+    ∀ (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m) (f g : Fin m' → Fin m)
+      (hf :
+        @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+          (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) f)
+      (hg :
+        @StrictMono (Fin m') (Fin m) (@PartialOrder.toPreorder (Fin m') (@Fin.instPartialOrder m'))
+          (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) g)
+      {Δ : Real},
+      @LE.le Real Real.instLE
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)) Δ)
+          (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+            (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                (@Erdos287.Scheme22AdditiveConflict.gapLogSum m'
+                  (@Erdos287.Scheme23EscapeHatches.subcluster m m' C f g hf hg)))
+              (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                (@Nat.cast Real Real.instNatCast m') (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                  (@Erdos287.Scheme22AdditiveConflict.pairGcdXSum m'
+                    (@Erdos287.Scheme23EscapeHatches.subcluster m m' C f g hf hg))
+                  (@Erdos287.Scheme22AdditiveConflict.pairGcdYSum m'
+                    (@Erdos287.Scheme23EscapeHatches.subcluster m m' C f g hf hg))))
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@Nat.cast Real Real.instNatCast m')
+                (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Nat.cast Real Real.instNatCast m')
+                  (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))))) →
+        And
+          (@LE.le Real Real.instLE
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+                (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Nat.cast Real Real.instNatCast m')
+                  (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))))
+              Δ)
+            (Real.log (@Nat.cast Real Real.instNatCast (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.L_gap m C))))
+          (@LE.le Real Real.instLE
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Nat.cast Real Real.instNatCast m')
+                (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+              Δ)
+            (Real.log
+              (@Nat.cast Real Real.instNatCast
+                (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.Y m C
+                  (@Fin.mk m
+                    (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    ⋯)))))
+'Erdos287.Scheme23EscapeHatches.windowCluster_gap_le_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.windowCluster_gap_le_max : ∀ {m r0 c0 δ : Nat}
+  (hδ : @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) δ)
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m)
+  (hr : @LE.le Nat instLENat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) r0 δ) m)
+  (hc : @LE.le Nat instLENat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) c0 δ) m) (i j : Fin δ),
+  @LE.le Nat instLENat
+    (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap δ
+      (@Erdos287.Scheme23EscapeHatches.windowCluster m C r0 c0 δ hr hc) i j)
+    (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C (@Fin.mk m r0 ⋯)
+      (@Fin.mk m
+        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) c0 δ)
+          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        ⋯))
+'Erdos287.Scheme23EscapeHatches.windowCluster_gap_ge_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.windowCluster_gap_ge_min : ∀ {m r0 c0 δ : Nat}
+  (hδ : @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) δ)
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m)
+  (hr : @LE.le Nat instLENat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) r0 δ) m)
+  (hc : @LE.le Nat instLENat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) c0 δ) m) (i j : Fin δ),
+  @LE.le Nat instLENat
+    (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C
+      (@Fin.mk m
+        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) r0 δ)
+          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        ⋯)
+      (@Fin.mk m c0 ⋯))
+    (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap δ
+      (@Erdos287.Scheme23EscapeHatches.windowCluster m C r0 c0 δ hr hc) i j)
+'Erdos287.Scheme23EscapeHatches.windowCluster_hatch_B_le_two_osc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287.Scheme23EscapeHatches.windowCluster_hatch_B_le_two_osc : ∀ {m r0 c0 δ : Nat}
+  (hδ : @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) δ)
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m)
+  (hr : @LE.le Nat instLENat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) r0 δ) m)
+  (hc : @LE.le Nat instLENat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) c0 δ) m),
+  have W := @Erdos287.Scheme23EscapeHatches.windowCluster m C r0 c0 δ hr hc;
+  have hmax :=
+    @Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C (@Fin.mk m r0 ⋯)
+      (@Fin.mk m
+        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) c0 δ)
+          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        ⋯);
+  have hmin :=
+    @Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C
+      (@Fin.mk m
+        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) r0 δ)
+          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        ⋯)
+      (@Fin.mk m c0 ⋯);
+  @LE.le Real Real.instLE
+    (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+      (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+        (Real.log
+          (@Nat.cast Real Real.instNatCast
+            (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap δ W
+              (@Fin.mk δ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) hδ)
+              (@Fin.mk δ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) hδ))))
+        (Real.log
+          (@Nat.cast Real Real.instNatCast
+            (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap δ W
+              (@Fin.mk δ
+                (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) δ
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯)
+              (@Fin.mk δ
+                (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) δ
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯)))))
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@Erdos287.Scheme22AdditiveConflict.gapLogSum δ W)
+          (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+            (@Nat.cast Real Real.instNatCast δ) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+      (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+      (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (Real.log (@Nat.cast Real Real.instNatCast hmax))
+        (Real.log (@Nat.cast Real Real.instNatCast hmin))))
+'Erdos287.Scheme23EscapeHatches.antidiag_osc_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.antidiag_osc_sum_le : ∀ {m K δ : Nat}
+  (hK : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) K)
+  (hδ : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) δ)
+  (hKδ : @LE.le Nat instLENat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) K δ) m)
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m),
+  @LE.le Real Real.instLE
+    (∑ t,
+      @HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+        (Real.log
+          (@Nat.cast Real Real.instNatCast
+            (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C
+              (@Fin.mk m (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@Fin.val K t) δ) ⋯)
+              (@Fin.mk m
+                (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                    (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) K (@Fin.val K t)) δ)
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯))))
+        (Real.log
+          (@Nat.cast Real Real.instNatCast
+            (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C
+              (@Fin.mk m
+                (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@Fin.val K t)
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    δ)
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯)
+              (@Fin.mk m
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+                    (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) K
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@Fin.val K t))
+                  δ)
+                ⋯)))))
+    (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+      (Real.log
+        (@Nat.cast Real Real.instNatCast
+          (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C
+            (@Fin.mk m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) ⋯)
+            (@Fin.mk m
+              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              ⋯))))
+      (Real.log
+        (@Nat.cast Real Real.instNatCast
+          (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C
+            (@Fin.mk m
+              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              ⋯)
+            (@Fin.mk m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) ⋯)))))
+'Erdos287.Scheme23EscapeHatches.antidiag_subcluster_exists_osc_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287.Scheme23EscapeHatches.antidiag_subcluster_exists_osc_le : ∀ {m K δ : Nat}
+  (hK : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) K)
+  (hδ : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) δ)
+  (hKδ : @LE.le Nat instLENat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) K δ) m)
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m),
+  have hm := ⋯;
+  ∃ t,
+    @LE.le Real Real.instLE
+      (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+        (Real.log
+          (@Nat.cast Real Real.instNatCast
+            (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C
+              (@Fin.mk m (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@Fin.val K t) δ) ⋯)
+              (@Fin.mk m
+                (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                    (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) K (@Fin.val K t)) δ)
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯))))
+        (Real.log
+          (@Nat.cast Real Real.instNatCast
+            (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C
+              (@Fin.mk m
+                (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@Fin.val K t)
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    δ)
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯)
+              (@Fin.mk m
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+                    (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) K
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@Fin.val K t))
+                  δ)
+                ⋯)))))
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+          (Real.log
+            (@Nat.cast Real Real.instNatCast
+              (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C
+                (@Fin.mk m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) hm)
+                (@Fin.mk m
+                  (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  ⋯))))
+          (Real.log
+            (@Nat.cast Real Real.instNatCast
+              (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C
+                (@Fin.mk m
+                  (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  ⋯)
+                (@Fin.mk m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) hm)))))
+        (@Nat.cast Real Real.instNatCast K))
+'Erdos287.Scheme23EscapeHatches.antidiag_subcluster_hatch_B_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287.Scheme23EscapeHatches.antidiag_subcluster_hatch_B_le : ∀ {m K δ : Nat}
+  (hK : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) K)
+  (hδ : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) δ)
+  (hKδ : @LE.le Nat instLENat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) K δ) m)
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m),
+  have hm := ⋯;
+  ∃ r0 c0,
+    ∃ (hr : @LE.le Nat instLENat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) r0 δ) m) (hc :
+      @LE.le Nat instLENat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) c0 δ) m),
+      have W := @Erdos287.Scheme23EscapeHatches.windowCluster m C r0 c0 δ hr hc;
+      @LE.le Real Real.instLE
+        (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+          (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+            (Real.log
+              (@Nat.cast Real Real.instNatCast
+                (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap δ W
+                  (@Fin.mk δ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) hδ)
+                  (@Fin.mk δ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) hδ))))
+            (Real.log
+              (@Nat.cast Real Real.instNatCast
+                (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap δ W
+                  (@Fin.mk δ
+                    (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) δ
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    ⋯)
+                  (@Fin.mk δ
+                    (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) δ
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    ⋯)))))
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+            (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+              (@Erdos287.Scheme22AdditiveConflict.gapLogSum δ W)
+              (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                (@Nat.cast Real Real.instNatCast δ) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+            (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+              (Real.log
+                (@Nat.cast Real Real.instNatCast
+                  (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C
+                    (@Fin.mk m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) hm)
+                    (@Fin.mk m
+                      (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      ⋯))))
+              (Real.log
+                (@Nat.cast Real Real.instNatCast
+                  (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C
+                    (@Fin.mk m
+                      (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      ⋯)
+                    (@Fin.mk m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) hm))))))
+          (@Nat.cast Real Real.instNatCast K))
+'Erdos287.Scheme23EscapeHatches.hatch_B_closed_of_log_hmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.hatch_B_closed_of_log_hmax : ∀ {m K δ : Nat}
+  (hK : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) K)
+  (hδ : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) δ)
+  (hKδ : @LE.le Nat instLENat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) K δ) m)
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m) {B : Real},
+  @LE.le Real Real.instLE
+      (Real.log
+        (@Nat.cast Real Real.instNatCast
+          (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C
+            (@Fin.mk m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) ⋯)
+            (@Fin.mk m
+              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              ⋯))))
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@Nat.cast Real Real.instNatCast K) B)
+        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))) →
+    ∃ r0 c0,
+      ∃ (hr : @LE.le Nat instLENat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) r0 δ) m) (hc :
+        @LE.le Nat instLENat (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) c0 δ) m),
+        have W := @Erdos287.Scheme23EscapeHatches.windowCluster m C r0 c0 δ hr hc;
+        @LE.le Real Real.instLE
+          (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+            (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+              (Real.log
+                (@Nat.cast Real Real.instNatCast
+                  (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap δ W
+                    (@Fin.mk δ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) hδ)
+                    (@Fin.mk δ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) hδ))))
+              (Real.log
+                (@Nat.cast Real Real.instNatCast
+                  (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap δ W
+                    (@Fin.mk δ
+                      (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) δ
+                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      ⋯)
+                    (@Fin.mk δ
+                      (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) δ
+                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      ⋯)))))
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                (@Erdos287.Scheme22AdditiveConflict.gapLogSum δ W)
+                (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                  (@Nat.cast Real Real.instNatCast δ) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+          B
+'Erdos287.Scheme23EscapeHatches.hatch_AB_master_Lgap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.hatch_AB_master_Lgap_bound : ∀ {m δ : Nat}
+  (hδ : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) δ)
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m) (f g : Fin δ → Fin m)
+  (hf :
+    @StrictMono (Fin δ) (Fin m) (@PartialOrder.toPreorder (Fin δ) (@Fin.instPartialOrder δ))
+      (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) f)
+  (hg :
+    @StrictMono (Fin δ) (Fin m) (@PartialOrder.toPreorder (Fin δ) (@Fin.instPartialOrder δ))
+      (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) g)
+  {B A_X A_Y : Real},
+  @LE.le Real Real.instLE
+      (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+        (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+          (Real.log
+            (@Nat.cast Real Real.instNatCast
+              (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap δ
+                (@Erdos287.Scheme23EscapeHatches.subcluster m δ C f g hf hg)
+                (@Fin.mk δ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) ⋯)
+                (@Fin.mk δ (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) ⋯))))
+          (Real.log
+            (@Nat.cast Real Real.instNatCast
+              (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap δ
+                (@Erdos287.Scheme23EscapeHatches.subcluster m δ C f g hf hg)
+                (@Fin.mk δ
+                  (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) δ
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  ⋯)
+                (@Fin.mk δ
+                  (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) δ
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  ⋯)))))
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+          (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@Erdos287.Scheme22AdditiveConflict.gapLogSum δ
+              (@Erdos287.Scheme23EscapeHatches.subcluster m δ C f g hf hg))
+            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+              (@Nat.cast Real Real.instNatCast δ) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+      B →
+    @LE.le Real Real.instLE
+        (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+              (@Erdos287.Scheme22AdditiveConflict.pairGcdXSum δ
+                (@Erdos287.Scheme23EscapeHatches.subcluster m δ C f g hf hg)))
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@Nat.cast Real Real.instNatCast δ)
+              (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Nat.cast Real Real.instNatCast δ)
+                (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))))
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (∑ t,
+              Real.log
+                (@Nat.cast Real Real.instNatCast
+                  ((@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X δ
+                        (@Erdos287.Scheme23EscapeHatches.subcluster m δ C f g hf hg)
+                        (@Fin.mk δ
+                          (@Fin.val
+                            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) δ
+                              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                            t)
+                          ⋯)).gcd
+                    (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X δ
+                      (@Erdos287.Scheme23EscapeHatches.subcluster m δ C f g hf hg)
+                      (@Fin.mk δ
+                        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                          (@Fin.val
+                            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) δ
+                              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                            t)
+                          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                        ⋯)))))
+            (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Nat.cast Real Real.instNatCast δ)
+              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))))
+        A_X →
+      @LE.le Real Real.instLE
+          (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+            (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                (@Erdos287.Scheme22AdditiveConflict.pairGcdYSum δ
+                  (@Erdos287.Scheme23EscapeHatches.subcluster m δ C f g hf hg)))
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@Nat.cast Real Real.instNatCast δ)
+                (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Nat.cast Real Real.instNatCast δ)
+                  (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))))
+            (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+              (∑ t,
+                Real.log
+                  (@Nat.cast Real Real.instNatCast
+                    ((@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.Y δ
+                          (@Erdos287.Scheme23EscapeHatches.subcluster m δ C f g hf hg)
+                          (@Fin.mk δ
+                            (@Fin.val
+                              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) δ
+                                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                              t)
+                            ⋯)).gcd
+                      (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.Y δ
+                        (@Erdos287.Scheme23EscapeHatches.subcluster m δ C f g hf hg)
+                        (@Fin.mk δ
+                          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                            (@Fin.val
+                              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) δ
+                                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                              t)
+                            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                          ⋯)))))
+              (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Nat.cast Real Real.instNatCast δ)
+                (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))))
+          A_Y →
+        @LE.le Real Real.instLE
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Nat.cast Real Real.instNatCast δ)
+                (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))))
+            (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+              (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+                (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                    (Real.log
+                      (@Nat.cast Real Real.instNatCast
+                        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) δ
+                          (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+                  B)
+                A_X)
+              A_Y))
+          (Real.log (@Nat.cast Real Real.instNatCast (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.L_gap m C)))
+'Erdos287.Scheme23EscapeHatches.sum_stride_diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.sum_stride_diff_le : ∀ {m d : Nat}
+  (hd : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) d)
+  (hdm : @LT.lt Nat instLTNat d m) (f : Fin m → Nat),
+  @Monotone (Fin m) Nat (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) Nat.instPreorder f →
+    @LE.le Nat instLENat
+      (∑ t,
+        @HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+          (f
+            (@Fin.mk m
+              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                (@Fin.val (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m d) t) d)
+              ⋯))
+          (f (@Fin.mk m (@Fin.val (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m d) t) ⋯)))
+      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) d
+        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+          (f
+            (@Fin.mk m
+              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              ⋯))
+          (f (@Fin.mk m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) ⋯))))
+'Erdos287.Scheme23EscapeHatches.amgm_stride_gcd_X_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.amgm_stride_gcd_X_le : ∀ {m d : Nat}
+  (hd : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) d)
+  (hdm : @LT.lt Nat instLTNat d m) (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m),
+  @LE.le Nat instLENat
+    (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+      (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m d) (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m d))
+      (∏ t,
+        (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C
+              (@Fin.mk m (@Fin.val (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m d) t) ⋯)).gcd
+          (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C
+            (@Fin.mk m
+              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                (@Fin.val (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m d) t) d)
+              ⋯))))
+    (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) d
+        (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+          (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C
+            (@Fin.mk m
+              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              ⋯))
+          (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C
+            (@Fin.mk m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) ⋯))))
+      (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m d))
+'Erdos287.Scheme23EscapeHatches.amgm_stride_gcd_X_log_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.amgm_stride_gcd_X_log_lt : ∀ {m d : Nat}
+  (hd : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) d)
+  (hdm : @LT.lt Nat instLTNat d m) (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m),
+  @LT.lt Real Real.instLT
+    (∑ t,
+      Real.log
+        (@Nat.cast Real Real.instNatCast
+          ((@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C
+                (@Fin.mk m (@Fin.val (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m d) t) ⋯)).gcd
+            (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C
+              (@Fin.mk m
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                  (@Fin.val (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m d) t) d)
+                ⋯)))))
+    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+      (@Nat.cast Real Real.instNatCast (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m d))
+      (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+        (Real.log
+          (@Nat.cast Real Real.instNatCast
+            (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C
+              (@Fin.mk m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) ⋯)
+              (@Fin.mk m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) ⋯))))
+        (Real.log
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@Nat.cast Real Real.instNatCast (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m d))
+            (@Nat.cast Real Real.instNatCast d)))))
+'Erdos287.Scheme23EscapeHatches.amgm_stride_gcd_Y_log_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.amgm_stride_gcd_Y_log_lt : ∀ {m d : Nat}
+  (hd : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) d)
+  (hdm : @LT.lt Nat instLTNat d m) (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m),
+  @LT.lt Real Real.instLT
+    (∑ t,
+      Real.log
+        (@Nat.cast Real Real.instNatCast
+          ((@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.Y m C
+                (@Fin.mk m (@Fin.val (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m d) t) ⋯)).gcd
+            (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.Y m C
+              (@Fin.mk m
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                  (@Fin.val (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m d) t) d)
+                ⋯)))))
+    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+      (@Nat.cast Real Real.instNatCast (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m d))
+      (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+        (Real.log
+          (@Nat.cast Real Real.instNatCast
+            (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C
+              (@Fin.mk m
+                (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯)
+              (@Fin.mk m
+                (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯))))
+        (Real.log
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@Nat.cast Real Real.instNatCast (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m d))
+            (@Nat.cast Real Real.instNatCast d)))))
+'Erdos287.Scheme23EscapeHatches.row_pair_gcd_le_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.row_pair_gcd_le_budget : ∀ {m k : Nat}
+  (hm : @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) m),
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) k →
+    ∀ (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m) (Q : Finset (Prod Nat Nat)),
+      (∀ (pe : Prod Nat Nat),
+          @Membership.mem (Prod Nat Nat) (Finset (Prod Nat Nat))
+              (@SetLike.instMembership (Finset (Prod Nat Nat)) (Prod Nat Nat) (@Finset.instSetLike (Prod Nat Nat))) Q
+              pe →
+            And (Nat.Prime (@Prod.fst Nat Nat pe))
+              (@LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) (@Prod.snd Nat Nat pe))) →
+        (∀ (pe : Prod Nat Nat),
+            @Membership.mem (Prod Nat Nat) (Finset (Prod Nat Nat))
+                (@SetLike.instMembership (Finset (Prod Nat Nat)) (Prod Nat Nat) (@Finset.instSetLike (Prod Nat Nat))) Q
+                pe →
+              @LE.le Nat instLENat
+                (@Finset.card (Fin m)
+                  (@Erdos287.Scheme21RoughConflict.rowDivSet m C
+                    (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+                      (@Prod.fst Nat Nat pe) (@Prod.snd Nat Nat pe))))
+                k) →
+          @LE.le Real Real.instLE
+            (∑ pe ∈ Q,
+              @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (@Nat.cast Real Real.instNatCast
+                    (@Finset.card (Fin m)
+                      (@Erdos287.Scheme21RoughConflict.rowDivSet m C
+                        (@HPow.hPow Nat Nat Nat
+                          (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+                          (@Prod.fst Nat Nat pe) (@Prod.snd Nat Nat pe)))))
+                  (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+                    (@Nat.cast Real Real.instNatCast
+                      (@Finset.card (Fin m)
+                        (@Erdos287.Scheme21RoughConflict.rowDivSet m C
+                          (@HPow.hPow Nat Nat Nat
+                            (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+                            (@Prod.fst Nat Nat pe) (@Prod.snd Nat Nat pe)))))
+                    (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))))
+                (Real.log (@Nat.cast Real Real.instNatCast (@Prod.fst Nat Nat pe))))
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Nat.cast Real Real.instNatCast k)
+                  (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+                (@Nat.cast Real Real.instNatCast m))
+              (Real.log
+                (@Nat.cast Real Real.instNatCast
+                  (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.Y m C
+                    (@Fin.mk m
+                      (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                        (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                      ⋯)))))
+'Erdos287.Scheme23EscapeHatches.gap_log_sum_le_deg_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.gap_log_sum_le_deg_sq : ∀ {m k : Nat}
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m),
+  (∀ (pe : Prod Nat Nat),
+      @Membership.mem (Prod Nat Nat) (Finset (Prod Nat Nat))
+          (@SetLike.instMembership (Finset (Prod Nat Nat)) (Prod Nat Nat) (@Finset.instSetLike (Prod Nat Nat)))
+          (@Erdos287.Scheme22AdditiveConflict.lgapPP m C) pe →
+        @LE.le Nat instLENat
+          (@Finset.card (Fin m)
+            (@Erdos287.Scheme21RoughConflict.rowDivSet m C
+              (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+                (@Prod.fst Nat Nat pe) (@Prod.snd Nat Nat pe))))
+          k) →
+    (∀ (pe : Prod Nat Nat),
+        @Membership.mem (Prod Nat Nat) (Finset (Prod Nat Nat))
+            (@SetLike.instMembership (Finset (Prod Nat Nat)) (Prod Nat Nat) (@Finset.instSetLike (Prod Nat Nat)))
+            (@Erdos287.Scheme22AdditiveConflict.lgapPP m C) pe →
+          @LE.le Nat instLENat
+            (@Finset.card (Fin m)
+              (@Erdos287.Scheme21RoughConflict.colDivSet m C
+                (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+                  (@Prod.fst Nat Nat pe) (@Prod.snd Nat Nat pe))))
+            k) →
+      @LE.le Real Real.instLE (@Erdos287.Scheme22AdditiveConflict.gapLogSum m C)
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+          (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+            (@Nat.cast Real Real.instNatCast k) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (Real.log (@Nat.cast Real Real.instNatCast (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.L_gap m C))))
+'Erdos287.Scheme23EscapeHatches.path_adj_pairs_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.path_adj_pairs_ge : ∀ {m : Nat}
+  (hm : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) m) (S : Finset (Fin m)),
+  @LE.le Nat instLENat
+    (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+      (@Finset.card (Fin m) S))
+    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) m (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+      (@Finset.card
+        (Fin
+          (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+        {t |
+          And
+            (@Membership.mem (Fin m) (Finset (Fin m))
+              (@SetLike.instMembership (Finset (Fin m)) (Fin m) (@Finset.instSetLike (Fin m))) S
+              (@Fin.mk m
+                (@Fin.val
+                  (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  t)
+                ⋯))
+            (@Membership.mem (Fin m) (Finset (Fin m))
+              (@SetLike.instMembership (Finset (Fin m)) (Fin m) (@Finset.instSetLike (Fin m))) S
+              (@Fin.mk m
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+                  (@Fin.val
+                    (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    t)
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯))}))
+'Erdos287.Scheme23EscapeHatches.pair_gcd_X_lt_upper_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.pair_gcd_X_lt_upper_gap : ∀ {m : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) m →
+    ∀ (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m) {i r r' : Fin m},
+      @LE.le (Fin m) (@instLEFin m) i r →
+        @LT.lt (Fin m) (@instLTFin m) r r' →
+          ∀ (j : Fin m),
+            @LT.lt Nat instLTNat
+              ((@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C r).gcd
+                (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C r'))
+              (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.gap m C i j)
+'Erdos287.Scheme23EscapeHatches.upper_rect_gapLogSum_gt_gcd_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287.Scheme23EscapeHatches.upper_rect_gapLogSum_gt_gcd_X : ∀ {m : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) m →
+    ∀ (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m) {r r' : Fin m},
+      @LT.lt (Fin m) (@instLTFin m) r r' →
+        @LT.lt Real Real.instLT
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@Nat.cast Real Real.instNatCast
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (@Fin.val m r)
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+              (@Nat.cast Real Real.instNatCast m))
+            (Real.log
+              (@Nat.cast Real Real.instNatCast
+                ((@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C r).gcd
+                  (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C r')))))
+          (@Erdos287.Scheme22AdditiveConflict.gapLogSum m C)
+'Erdos287.Scheme23EscapeHatches.popoviciu_sum_sq_diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.popoviciu_sum_sq_diff_le : ∀ {m : Nat}
+  (hm : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) m) (f : Fin m → Real),
+  @Monotone (Fin m) Real (@PartialOrder.toPreorder (Fin m) (@Fin.instPartialOrder m)) Real.instPreorder f →
+    @LE.le Real Real.instLE
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+        (∑ p with @LT.lt (Fin m) (@instLTFin m) (@Prod.fst (Fin m) (Fin m) p) (@Prod.snd (Fin m) (Fin m) p),
+          @HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+            (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (f (@Prod.snd (Fin m) (Fin m) p))
+              (f (@Prod.fst (Fin m) (Fin m) p)))
+            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+          (@Nat.cast Real Real.instNatCast m) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+          (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+            (f
+              (@Fin.mk m
+                (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                ⋯))
+            (f (@Fin.mk m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) ⋯)))
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'Erdos287.Scheme23EscapeHatches.vandermonde_popoviciu_gcd_X_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287.Scheme23EscapeHatches.vandermonde_popoviciu_gcd_X_bound : ∀ {m : Nat}
+  (hm : @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m)
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m),
+  @LE.le Real Real.instLE
+    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+      (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+      (@Erdos287.Scheme22AdditiveConflict.pairGcdXSum m C))
+    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@Nat.cast Real Real.instNatCast m)
+        (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Nat.cast Real Real.instNatCast m)
+          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))))
+      (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+          (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+          (Real.log
+            (@Nat.cast Real Real.instNatCast
+              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+                (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C
+                  (@Fin.mk m
+                    (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat) m
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    ⋯))
+                (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C
+                  (@Fin.mk m (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) ⋯))))))
+        (Real.log
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Nat.cast Real Real.instNatCast m)
+                (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))))
+            (@Nat.cast Real Real.instNatCast m)))))
+'Erdos287.Scheme23EscapeHatches.quad_pair_le_two_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287.Scheme23EscapeHatches.quad_pair_le_two_a : ∀ (a b : Int),
+  @LE.le Int Int.instLEInt
+    (@HSub.hSub Int Int Int (@instHSub Int Int.instSub)
+      (@HSub.hSub Int Int Int (@instHSub Int Int.instSub)
+        (@HMul.hMul Int Int Int (@instHMul Int Int.instMul)
+          (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))) a)
+          b)
+        (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) a
+          (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) a
+            (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+      (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) b
+        (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) b (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))))))
+    (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))) a)
+'Erdos287.Scheme23EscapeHatches.quad_form_le_two_m_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.quad_form_le_two_m_a : ∀ {m a b : Int},
+  @LE.le Int Int.instLEInt (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))) m →
+    @LE.le Int Int.instLEInt (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))) a →
+      @LE.le Int Int.instLEInt (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0))) b →
+        @LE.le Int Int.instLEInt
+          (@HSub.hSub Int Int Int (@instHSub Int Int.instSub)
+            (@HMul.hMul Int Int Int (@instHMul Int Int.instMul)
+              (@HMul.hMul Int Int Int (@instHMul Int Int.instMul)
+                (@HMul.hMul Int Int Int (@instHMul Int Int.instMul)
+                  (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+                  (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) m
+                    (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                a)
+              b)
+            (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) m
+              (@HAdd.hAdd Int Int Int (@instHAdd Int Int.instAdd)
+                (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) a
+                  (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) a
+                    (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))))
+                (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) b
+                  (@HSub.hSub Int Int Int (@instHSub Int Int.instSub) b
+                    (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1))))))))
+          (@HMul.hMul Int Int Int (@instHMul Int Int.instMul)
+            (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))
+              m)
+            a)
+'Erdos287.Scheme23EscapeHatches.gapLogSum_sub_pairGcd_le_sum_log_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287.Scheme23EscapeHatches.gapLogSum_sub_pairGcd_le_sum_log_X : ∀ {m : Nat}
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m),
+  @LE.le Real Real.instLE
+    (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+      (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Erdos287.Scheme22AdditiveConflict.gapLogSum m C)
+        (@Erdos287.Scheme22AdditiveConflict.pairGcdXSum m C))
+      (@Erdos287.Scheme22AdditiveConflict.pairGcdYSum m C))
+    (∑ i, Real.log (@Nat.cast Real Real.instNatCast (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C i)))
+'Erdos287.Scheme23EscapeHatches.quad_Xmean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.quad_Xmean_bound : ∀ {m : Nat},
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) m →
+    ∀ (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m),
+      @LE.le Real Real.instLE
+        (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Nat.cast Real Real.instNatCast m)
+              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+            (@Erdos287.Scheme22AdditiveConflict.gapLogSum m C))
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@Nat.cast Real Real.instNatCast m)
+            (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+              (@Erdos287.Scheme22AdditiveConflict.pairGcdXSum m C)
+              (@Erdos287.Scheme22AdditiveConflict.pairGcdYSum m C))))
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@Nat.cast Real Real.instNatCast m)
+          (∑ i, Real.log (@Nat.cast Real Real.instNatCast (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C i))))
+'Erdos287.Scheme23EscapeHatches.homogeneous_gap_forces_Xmean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.homogeneous_gap_forces_Xmean : ∀ {m : Nat},
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) m →
+    ∀ (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m) {Δ : Real},
+      @LE.le Real Real.instLE
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)) Δ)
+          (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+            (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                (@Erdos287.Scheme22AdditiveConflict.gapLogSum m C))
+              (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                (@Nat.cast Real Real.instNatCast m) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                  (@Erdos287.Scheme22AdditiveConflict.pairGcdXSum m C)
+                  (@Erdos287.Scheme22AdditiveConflict.pairGcdYSum m C)))
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@Nat.cast Real Real.instNatCast m)
+                (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Nat.cast Real Real.instNatCast m)
+                  (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))))) →
+        @LE.le Real Real.instLE
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HSub.hSub Real Real Real (@instHSub Real Real.instSub) (@Nat.cast Real Real.instNatCast m)
+              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+            Δ)
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (∑ i,
+              Real.log (@Nat.cast Real Real.instNatCast (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C i)))
+            (@Nat.cast Real Real.instNatCast m))
+'Erdos287.Scheme23EscapeHatches.log_det_quotK_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287.Scheme23EscapeHatches.log_det_quotK_nonneg : ∀ {m : Nat}
+  (C : Erdos287.Scheme20Nonlinear.CrossDivisibleCluster m),
+  @LE.le Real Real.instLE (@Erdos287.Scheme22AdditiveConflict.gapLogSum m C)
+    (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+      (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+        (∑ i, Real.log (@Nat.cast Real Real.instNatCast (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C i)))
+        (∑ p with @LT.lt (Fin m) (@instLTFin m) (@Prod.fst (Fin m) (Fin m) p) (@Prod.snd (Fin m) (Fin m) p),
+          Real.log
+            (@Nat.cast Real Real.instNatCast
+              (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+                (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C (@Prod.snd (Fin m) (Fin m) p))
+                (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.X m C (@Prod.fst (Fin m) (Fin m) p))))))
+      (∑ p with @LT.lt (Fin m) (@instLTFin m) (@Prod.fst (Fin m) (Fin m) p) (@Prod.snd (Fin m) (Fin m) p),
+        Real.log
+          (@Nat.cast Real Real.instNatCast
+            (@HSub.hSub Nat Nat Nat (@instHSub Nat instSubNat)
+              (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.Y m C (@Prod.snd (Fin m) (Fin m) p))
+              (@Erdos287.Scheme20Nonlinear.CrossDivisibleCluster.Y m C (@Prod.fst (Fin m) (Fin m) p))))))
+'Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight_nonneg : ∀ (n : Nat),
+  @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+    (Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight n)
+'Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight_one : @Eq Real
+  (Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+  (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+'Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight_eq_three_omega_of_squarefree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight_eq_three_omega_of_squarefree : ∀ {n : Nat},
+  @Squarefree Nat Nat.instMonoid n →
+    @Eq Real (Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight n)
+      (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+        (@OfNat.ofNat Real (nat_lit 3) (@instOfNatAtLeastTwo Real (nat_lit 3) Real.instNatCast ⋯))
+        (@Finset.card Nat n.primeFactors))
+'Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight_le_four_omega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight_le_four_omega : ∀ (n : Nat),
+  @LE.le Real Real.instLE (Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight n)
+    (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+      (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+      (@Finset.card Nat n.primeFactors))
+'Erdos287PrimeTheory.Scheme23WellFactorable.tau_eq_prod_primeFactors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.tau_eq_prod_primeFactors : ∀ {n : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) n →
+    @Eq Real (Erdos287PrimeTheory.Scheme19Actual.tau n)
+      (∏ p ∈ n.primeFactors,
+        @HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+          (@Nat.cast Real Real.instNatCast
+            (@DFunLike.coe (@Finsupp Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass)) Nat (fun x => Nat)
+              (@Finsupp.instFunLike Nat Nat (@MulZeroClass.toZero Nat Nat.instMulZeroClass)) n.factorization p))
+          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))
+'Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight_le_tau_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight_le_tau_sq : ∀ {n : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) n →
+    @LE.le Real Real.instLE (Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight n)
+      (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+        (Erdos287PrimeTheory.Scheme19Actual.tau n) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+'Erdos287PrimeTheory.Scheme23WellFactorable.smoothCapOmega_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.smoothCapOmega_nonneg : ∀ (U k : Nat),
+  @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+    (Erdos287PrimeTheory.Scheme23WellFactorable.smoothCapOmega U k)
+'Erdos287PrimeTheory.Scheme23WellFactorable.smoothCapOmega_le_smoothCap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.smoothCapOmega_le_smoothCap : ∀ (U k : Nat),
+  @LE.le Real Real.instLE (Erdos287PrimeTheory.Scheme23WellFactorable.smoothCapOmega U k)
+    (Erdos287PrimeTheory.Scheme22HighTypeI.smoothCap U k)
+'Erdos287PrimeTheory.Scheme23WellFactorable.smoothHarmonicOmegaWeight_le_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.smoothHarmonicOmegaWeight_le_smooth : ∀ (U N : Nat),
+  @LE.le Real Real.instLE (Erdos287PrimeTheory.Scheme23WellFactorable.smoothHarmonicOmegaWeight U N)
+    (Erdos287PrimeTheory.Scheme22HighTypeI.smoothHarmonicWeight U N)
+'Erdos287PrimeTheory.Scheme23WellFactorable.smallMu_sq_abs_le_cubefreeTwoOmega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.smallMu_sq_abs_le_cubefreeTwoOmega : ∀ (U a : Nat),
+  @LE.le Real Real.instLE
+    (@abs Real Real.lattice Real.instAddGroup
+      (@Int.cast Real Real.instIntCast
+        (@DFunLike.coe
+          (@ArithmeticFunction Int (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring))) Nat
+          (fun x => Int)
+          (@ArithmeticFunction.instFunLikeNat Int
+            (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+          (@HMul.hMul
+            (@ArithmeticFunction Int (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+            (@ArithmeticFunction Int (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+            (@ArithmeticFunction Int (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+            (@instHMul
+              (@ArithmeticFunction Int (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+              (@ArithmeticFunction.instMul Int Int.instSemiring))
+            (Erdos287PrimeTheory.Fusion.smallMu U) (Erdos287PrimeTheory.Fusion.smallMu U))
+          a)))
+    (Erdos287PrimeTheory.Scheme23WellFactorable.cubefreeTwoOmega a)
+'Erdos287PrimeTheory.Scheme23WellFactorable.cubefreeTwoOmega_mul_of_coprime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.cubefreeTwoOmega_mul_of_coprime : ∀ {a b : Nat},
+  a.Coprime b →
+    @Eq Real
+      (Erdos287PrimeTheory.Scheme23WellFactorable.cubefreeTwoOmega
+        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a b))
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (Erdos287PrimeTheory.Scheme23WellFactorable.cubefreeTwoOmega a)
+        (Erdos287PrimeTheory.Scheme23WellFactorable.cubefreeTwoOmega b))
+'Erdos287PrimeTheory.Scheme23WellFactorable.cubefreeTwoOmega_prime_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.cubefreeTwoOmega_prime_pow : ∀ {p j : Nat},
+  Nat.Prime p →
+    @Eq Real
+      (Erdos287PrimeTheory.Scheme23WellFactorable.cubefreeTwoOmega
+        (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) p j))
+      (@ite Real (@Eq Nat j (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+        (instDecidableEqNat j (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+        (@ite Real (@Eq Nat j (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (instDecidableEqNat j (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+          (@ite Real (@Eq Nat j (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (instDecidableEqNat j (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+            (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))))
+'Erdos287PrimeTheory.Scheme23WellFactorable.sum_cubefreeTwoOmega_prime_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.sum_cubefreeTwoOmega_prime_pow : ∀ {p j : Nat},
+  Nat.Prime p →
+    @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) j →
+      @Eq Real
+        (∑
+          a ∈
+            (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) p
+                j).divisors,
+          Erdos287PrimeTheory.Scheme23WellFactorable.cubefreeTwoOmega a)
+        (@ite Real (@Eq Nat j (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (instDecidableEqNat j (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@OfNat.ofNat Real (nat_lit 3) (@instOfNatAtLeastTwo Real (nat_lit 3) Real.instNatCast ⋯))
+          (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯)))
+'Erdos287PrimeTheory.Scheme23WellFactorable.sum_cubefreeTwoOmega_eq_omegaWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.sum_cubefreeTwoOmega_eq_omegaWeight : ∀ {s : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) s →
+    @Eq Real (∑ a ∈ s.divisors, Erdos287PrimeTheory.Scheme23WellFactorable.cubefreeTwoOmega a)
+      (Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight s)
+'Erdos287PrimeTheory.Scheme23WellFactorable.convPart_abs_le_omegaWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.convPart_abs_le_omegaWeight : ∀ (U : Nat) {k : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    @LE.le Real Real.instLE
+      (@abs Real Real.lattice Real.instAddGroup
+        (@Int.cast Real Real.instIntCast (Erdos287PrimeTheory.Scheme22HighTypeI.convPart U k)))
+      (Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight (Erdos287PrimeTheory.Scheme22HighTypeI.smoothPart U k))
+'Erdos287PrimeTheory.Scheme23WellFactorable.convPart_abs_le_three_omega_of_squarefree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.convPart_abs_le_three_omega_of_squarefree : ∀ {U k : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    @Squarefree Nat Nat.instMonoid (Erdos287PrimeTheory.Scheme22HighTypeI.smoothPart U k) →
+      @LE.le Real Real.instLE
+        (@abs Real Real.lattice Real.instAddGroup
+          (@Int.cast Real Real.instIntCast (Erdos287PrimeTheory.Scheme22HighTypeI.convPart U k)))
+        (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+          (@OfNat.ofNat Real (nat_lit 3) (@instOfNatAtLeastTwo Real (nat_lit 3) Real.instNatCast ⋯))
+          (@Finset.card Nat (Erdos287PrimeTheory.Scheme22HighTypeI.smoothPart U k).primeFactors))
+'Erdos287PrimeTheory.Scheme23WellFactorable.shortPart_abs_le_three_omega_of_squarefree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.shortPart_abs_le_three_omega_of_squarefree : ∀ {U k : Nat},
+  @LT.lt Nat instLTNat U k →
+    @Squarefree Nat Nat.instMonoid (Erdos287PrimeTheory.Scheme22HighTypeI.smoothPart U k) →
+      @LE.le Real Real.instLE
+        (@abs Real Real.lattice Real.instAddGroup
+          (@Int.cast Real Real.instIntCast (Erdos287PrimeTheory.Fusion.shortPart U k)))
+        (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+          (@OfNat.ofNat Real (nat_lit 3) (@instOfNatAtLeastTwo Real (nat_lit 3) Real.instNatCast ⋯))
+          (@Finset.card Nat (Erdos287PrimeTheory.Scheme22HighTypeI.smoothPart U k).primeFactors))
+'Erdos287PrimeTheory.Scheme23WellFactorable.convPart_abs_le_four_omega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.convPart_abs_le_four_omega : ∀ (U : Nat) {k : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    @LE.le Real Real.instLE
+      (@abs Real Real.lattice Real.instAddGroup
+        (@Int.cast Real Real.instIntCast (Erdos287PrimeTheory.Scheme22HighTypeI.convPart U k)))
+      (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+        (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+        (@Finset.card Nat (Erdos287PrimeTheory.Scheme22HighTypeI.smoothPart U k).primeFactors))
+'Erdos287PrimeTheory.Scheme23WellFactorable.convPart_abs_le_smoothCapOmega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.convPart_abs_le_smoothCapOmega : ∀ (U : Nat) {k : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    @LE.le Real Real.instLE
+      (@abs Real Real.lattice Real.instAddGroup
+        (@Int.cast Real Real.instIntCast (Erdos287PrimeTheory.Scheme22HighTypeI.convPart U k)))
+      (Erdos287PrimeTheory.Scheme23WellFactorable.smoothCapOmega U k)
+'Erdos287PrimeTheory.Scheme23WellFactorable.shortPart_abs_le_smoothCapOmega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.shortPart_abs_le_smoothCapOmega : ∀ {U k : Nat},
+  @LT.lt Nat instLTNat U k →
+    @LE.le Real Real.instLE
+      (@abs Real Real.lattice Real.instAddGroup
+        (@Int.cast Real Real.instIntCast (Erdos287PrimeTheory.Fusion.shortPart U k)))
+      (Erdos287PrimeTheory.Scheme23WellFactorable.smoothCapOmega U k)
+'Erdos287PrimeTheory.Scheme23WellFactorable.convPart_sq_eq_neg_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.convPart_sq_eq_neg_sq : ∀ {U r : Nat},
+  @Squarefree Nat Nat.instMonoid r →
+    @Eq Int
+      (Erdos287PrimeTheory.Scheme22HighTypeI.convPart U
+        (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) r
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@Neg.neg Int Int.instNegInt
+        (@HPow.hPow Int Nat Int (@instHPow Int Nat (@NPow.toPow Int (@Monoid.toNPow Int Int.instMonoid)))
+          (∑ x ∈ r.divisors with @LE.le Nat instLENat x U,
+            @DFunLike.coe
+              (@ArithmeticFunction Int (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+              Nat (fun x => Int)
+              (@ArithmeticFunction.instFunLikeNat Int
+                (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+              ArithmeticFunction.moebius x)
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'Erdos287PrimeTheory.Scheme23WellFactorable.harmonic_sum_le_one_add_log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.harmonic_sum_le_one_add_log : ∀ {M : Nat},
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) M →
+    @LE.le Real Real.instLE
+      (∑
+        n ∈
+          @Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) M,
+        @HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) (@Nat.cast Real Real.instNatCast n))
+      (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+        (Real.log (@Nat.cast Real Real.instNatCast M)))
+'Erdos287PrimeTheory.Scheme23WellFactorable.convPart_eq_double_sum_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.convPart_eq_double_sum_pos : ∀ (U : Nat) {k : Nat},
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) k →
+    @Eq Int (Erdos287PrimeTheory.Scheme22HighTypeI.convPart U k)
+      (@Neg.neg Int Int.instNegInt
+        (∑
+          x1 ∈
+            @Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) U,
+          ∑
+            x2 ∈
+              @Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) U,
+            @ite Int (@Dvd.dvd Nat Nat.instDvd (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) x1 x2) k)
+              ((@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) x1 x2).decidable_dvd k)
+              (@HMul.hMul Int Int Int (@instHMul Int Int.instMul)
+                (@DFunLike.coe
+                  (@ArithmeticFunction Int
+                    (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                  Nat (fun x => Int)
+                  (@ArithmeticFunction.instFunLikeNat Int
+                    (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                  ArithmeticFunction.moebius x1)
+                (@DFunLike.coe
+                  (@ArithmeticFunction Int
+                    (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                  Nat (fun x => Int)
+                  (@ArithmeticFunction.instFunLikeNat Int
+                    (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                  ArithmeticFunction.moebius x2))
+              (@OfNat.ofNat Int (nat_lit 0) (@instOfNat (nat_lit 0)))))
+'Erdos287PrimeTheory.Scheme23WellFactorable.convPart_harmonic_le_log_cubed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.convPart_harmonic_le_log_cubed : ∀ {U K : Nat},
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) U →
+    @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) K →
+      @LE.le Real Real.instLE
+        (∑
+          k ∈
+            @Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) K,
+          @HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@abs Real Real.lattice Real.instAddGroup
+              (@Int.cast Real Real.instIntCast (Erdos287PrimeTheory.Scheme22HighTypeI.convPart U k)))
+            (@Nat.cast Real Real.instNatCast k))
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+          (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+            (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+              (Real.log (@Nat.cast Real Real.instNatCast U)))
+            (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+          (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+            (Real.log (@Nat.cast Real Real.instNatCast K))))
+'Erdos287PrimeTheory.Scheme23WellFactorable.smooth_harmonic_omega_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.smooth_harmonic_omega_bound : ∀
+  (s : Erdos287PrimeTheory.Scheme19Actual.Predicates) (w : Nat → Nat → Real) {N : Nat},
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) N →
+    @LE.le Real Real.instLE
+      (@abs Real Real.lattice Real.instAddGroup
+        (Erdos287PrimeTheory.Fusion.term (Erdos287PrimeTheory.Scheme19Actual.actualCut s)
+          (Erdos287PrimeTheory.Scheme19Actual.high w) Erdos287PrimeTheory.Scheme22HighTypeI.convTypeI N))
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+            (@Nat.cast Real Real.instNatCast N))
+          (Erdos287PrimeTheory.Scheme23WellFactorable.smoothHarmonicOmegaWeight
+            (Erdos287PrimeTheory.Scheme19Actual.actualCut s N).U N))
+        (Erdos287PrimeTheory.Scheme19Actual.highHarmonic w N))
+'Erdos287PrimeTheory.Scheme23WellFactorable.eulerFactorU_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.eulerFactorU_nonneg : ∀ (U p : Nat),
+  Nat.Prime p →
+    @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+      (Erdos287PrimeTheory.Scheme23WellFactorable.eulerFactorU U p)
+'Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight_smoothPart_mul_of_coprime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight_smoothPart_mul_of_coprime : ∀ (U : Nat) {a b : Nat},
+  a.Coprime b →
+    @Eq Real
+      (Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight
+        (Erdos287PrimeTheory.Scheme22HighTypeI.smoothPart U (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a b)))
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight (Erdos287PrimeTheory.Scheme22HighTypeI.smoothPart U a))
+        (Erdos287PrimeTheory.Scheme23WellFactorable.omegaWeight (Erdos287PrimeTheory.Scheme22HighTypeI.smoothPart U b)))
+'Erdos287PrimeTheory.Scheme23WellFactorable.inv_sq_tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.inv_sq_tail_le : ∀ {E0 M : Nat},
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) E0 →
+    @LE.le Real Real.instLE
+      (∑
+        e ∈
+          @Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) E0
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            M,
+        @HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+          (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+            (@Nat.cast Real Real.instNatCast e) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) (@Nat.cast Real Real.instNatCast E0))
+'Erdos287PrimeTheory.Scheme23WellFactorable.tau_le_two_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.tau_le_two_sqrt : ∀ {e : Nat},
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) e →
+    @LE.le Real Real.instLE (Erdos287PrimeTheory.Scheme19Actual.tau e)
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+        (@Nat.cast Real Real.instNatCast e).sqrt)
+'Erdos287PrimeTheory.Scheme23WellFactorable.inv_rpow_three_halves_tail_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.inv_rpow_three_halves_tail_le : ∀ {E0 M : Nat},
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) E0 →
+    @LE.le Real Real.instLE
+      (∑
+        e ∈
+          @Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) E0
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+            M,
+        @HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+          (@HPow.hPow Real Real Real (@instHPow Real Real Real.instPow) (@Nat.cast Real Real.instNatCast e)
+            (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+              (@OfNat.ofNat Real (nat_lit 3) (@instOfNatAtLeastTwo Real (nat_lit 3) Real.instNatCast ⋯))
+              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)))))
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+        (@Nat.cast Real Real.instNatCast E0).sqrt)
+'Erdos287PrimeTheory.Scheme23WellFactorable.tau_pow_inv_sq_tail_of_rpow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.tau_pow_inv_sq_tail_of_rpow : ∀ {K E0 M : Nat},
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) E0 →
+    (∀ (e : Nat),
+        @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat))
+            (@Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) E0
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              M)
+            e →
+          @LE.le Real Real.instLE
+            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+              (Erdos287PrimeTheory.Scheme19Actual.tau e) K)
+            (@HPow.hPow Real Real Real (@instHPow Real Real Real.instPow) (@Nat.cast Real Real.instNatCast e)
+              (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+                (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))))) →
+      @LE.le Real Real.instLE
+        (∑
+          e ∈
+            @Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) E0
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              M,
+          @HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+              (Erdos287PrimeTheory.Scheme19Actual.tau e) K)
+            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+              (@Nat.cast Real Real.instNatCast e) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+          (@Nat.cast Real Real.instNatCast E0).sqrt)
+'Erdos287PrimeTheory.Scheme23WellFactorable.tau_pow_inv_sq_tail_eventual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.tau_pow_inv_sq_tail_eventual : ∀ (K : Nat),
+  @Filter.Eventually Nat
+    (fun E0 =>
+      ∀ (M : Nat),
+        @LE.le Real Real.instLE
+          (∑
+            e ∈
+              @Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) E0
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                M,
+            @HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+              (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                (Erdos287PrimeTheory.Scheme19Actual.tau e) K)
+              (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                (@Nat.cast Real Real.instNatCast e) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+            (@Nat.cast Real Real.instNatCast E0).sqrt))
+    (@Filter.atTop Nat Nat.instPreorder)
+'Erdos287PrimeTheory.Scheme23WellFactorable.e_tail_sq_hits_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.e_tail_sq_hits_le : ∀ {N e D' : Nat},
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) e →
+    @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) D' →
+      @LE.le Real Real.instLE
+        (@Nat.cast Real Real.instNatCast
+          (@Finset.card Nat
+            (Erdos287PrimeTheory.Scheme19Actual.hits N
+              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) e
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                D'))))
+        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+            (@Nat.cast Real Real.instNatCast N))
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+              (@Nat.cast Real Real.instNatCast e) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (@Nat.cast Real Real.instNatCast D')))
+'Erdos287PrimeTheory.Scheme23WellFactorable.convPart_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.convPart_open : ∀ (U D m : Nat),
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) D →
+    @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) m →
+      @Odd Nat Nat.instSemiring m →
+        @Eq Real
+          (@ite Real
+            (And (@Dvd.dvd Nat Nat.instDvd D m) (D.Coprime (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv) m D)))
+            (@instDecidableAnd (@Dvd.dvd Nat Nat.instDvd D m)
+              (D.Coprime (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv) m D)) (D.decidable_dvd m)
+              (D.instDecidableCoprime (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv) m D)))
+            (@Int.cast Real Real.instIntCast
+              (Erdos287PrimeTheory.Scheme22HighTypeI.convPart U
+                (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv) m D)))
+            (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+          (@Neg.neg Real Real.instNeg
+            (∑ e ∈ D.divisors,
+              @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@Int.cast Real Real.instIntCast
+                  (@DFunLike.coe
+                    (@ArithmeticFunction Int
+                      (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                    Nat (fun x => Int)
+                    (@ArithmeticFunction.instFunLikeNat Int
+                      (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                    ArithmeticFunction.moebius e))
+                (∑ a ∈ Erdos287PrimeTheory.Scheme19Actual.cols U D,
+                  @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (@Int.cast Real Real.instIntCast
+                      (@DFunLike.coe
+                        (@ArithmeticFunction Int
+                          (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                        Nat (fun x => Int)
+                        (@ArithmeticFunction.instFunLikeNat Int
+                          (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                        ArithmeticFunction.moebius a))
+                    (∑ b ∈ Erdos287PrimeTheory.Scheme19Actual.cols U D,
+                      @ite Real
+                        (@Dvd.dvd Nat Nat.instDvd
+                          (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D e)
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a b))
+                          m)
+                        ((@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D e)
+                              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a b)).decidable_dvd
+                          m)
+                        (@Int.cast Real Real.instIntCast
+                          (@DFunLike.coe
+                            (@ArithmeticFunction Int
+                              (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                            Nat (fun x => Int)
+                            (@ArithmeticFunction.instFunLikeNat Int
+                              (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                            ArithmeticFunction.moebius b))
+                        (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))))))
+'Erdos287PrimeTheory.Scheme23WellFactorable.convTypeI_eq_mainE_add_tailE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.convTypeI_eq_mainE_add_tailE : ∀
+  (s : Erdos287PrimeTheory.Scheme19Actual.Predicates) (u : Nat → Real) (N E0 : Nat),
+  @Eq Real
+    (Erdos287PrimeTheory.Fusion.term (Erdos287PrimeTheory.Scheme19Actual.actualCut s) (fun x => u)
+      Erdos287PrimeTheory.Scheme22HighTypeI.convTypeI N)
+    (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+      (Erdos287PrimeTheory.Scheme23WellFactorable.convMainE (Erdos287PrimeTheory.Scheme19Actual.actualCut s N).U E0 N u)
+      (Erdos287PrimeTheory.Scheme23WellFactorable.convTailE (Erdos287PrimeTheory.Scheme19Actual.actualCut s N).U E0 N
+        u))
+'Erdos287PrimeTheory.Scheme23WellFactorable.convTailE_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.convTailE_abs_le : ∀ (U E0 N K : Nat) (u : Nat → Real),
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) E0 →
+    @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) N →
+      (∀ (D : Nat),
+          @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat))
+              (@Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                  (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) N))
+              D →
+            @LE.le Real Real.instLE (@abs Real Real.lattice Real.instAddGroup (u D))
+              (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                (Erdos287PrimeTheory.Scheme19Actual.tau D) K)) →
+        (∀ (e : Nat),
+            @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat))
+                (@Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) E0
+                    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                    (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) N))
+                e →
+              @LE.le Real Real.instLE
+                (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                  (Erdos287PrimeTheory.Scheme19Actual.tau e) K)
+                (@HPow.hPow Real Real Real (@instHPow Real Real Real.instPow) (@Nat.cast Real Real.instNatCast e)
+                  (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                    (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+                    (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))))) →
+          @LE.le Real Real.instLE
+            (@abs Real Real.lattice Real.instAddGroup (Erdos287PrimeTheory.Scheme23WellFactorable.convTailE U E0 N u))
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                    (@Nat.cast Real Real.instNatCast N))
+                  (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                    (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                    (@Nat.cast Real Real.instNatCast E0).sqrt))
+                (∑
+                  D' ∈
+                    @Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                      (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) N),
+                  @HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                    (@HPow.hPow Real Nat Real
+                      (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                      (Erdos287PrimeTheory.Scheme19Actual.tau D') K)
+                    (@Nat.cast Real Real.instNatCast D')))
+              (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                (∑
+                  a ∈
+                    @Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) U,
+                  @HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                    (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+                    (@Nat.cast Real Real.instNatCast a))
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+'Erdos287PrimeTheory.Scheme23WellFactorable.convTailE_bound_log_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.convTailE_bound_log_cut : ∀
+  (s : Erdos287PrimeTheory.Scheme19Actual.Predicates) {K B B' : Nat} {w : Nat → Nat → Real},
+  Erdos287PrimeTheory.Scheme19Actual.controlled w K →
+    @LE.le Nat instLENat
+        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat)
+            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) B
+              (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) K
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+            (@OfNat.ofNat Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+        B' →
+      ∀ {c : Real},
+        @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) c →
+          @Filter.Eventually Nat
+            (fun N =>
+              @LE.le Real Real.instLE
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (@abs Real Real.lattice Real.instAddGroup
+                    (Erdos287PrimeTheory.Scheme23WellFactorable.convTailE
+                      (Erdos287PrimeTheory.Scheme19Actual.actualCut s N).U
+                      (@Nat.floor Real Real.semiring Real.partialOrder
+                        (@FloorRing.toFloorSemiring Real Real.instRing Real.linearOrder Real.instFloorRing)
+                        (@HPow.hPow Real Nat Real
+                          (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                          (Real.log (@Nat.cast Real Real.instNatCast N)) B'))
+                      N (Erdos287PrimeTheory.Scheme19Actual.high w N)))
+                  (@HPow.hPow Real Nat Real
+                    (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                    (Real.log (@Nat.cast Real Real.instNatCast N)) B))
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) c (@Nat.cast Real Real.instNatCast N)))
+            (@Filter.atTop Nat Nat.instPreorder)
+'Erdos287PrimeTheory.Scheme23WellFactorable.ceilingExp_of_delta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.ceilingExp_of_delta : ∀ (δ : Real),
+  @Eq Real
+    (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)))
+      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (@OfNat.ofNat Real (nat_lit 6) (@instOfNatAtLeastTwo Real (nat_lit 6) Real.instNatCast ⋯))
+        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) δ
+          (@OfNat.ofNat Real (nat_lit 6) (@instOfNatAtLeastTwo Real (nat_lit 6) Real.instNatCast ⋯)))))
+    (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)))
+      δ)
+'Erdos287PrimeTheory.Scheme23WellFactorable.eta_matches_s19' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.eta_matches_s19 : ∀ (s : Erdos287PrimeTheory.Scheme19Actual.Predicates)
+  (N : Nat),
+  And
+    (@Eq Nat
+      (Erdos287PrimeTheory.Scheme23WellFactorable.cutUEta
+        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+          (@OfNat.ofNat Real (nat_lit 10000) (@instOfNatAtLeastTwo Real (nat_lit 10000) Real.instNatCast ⋯)))
+        N)
+      (Erdos287PrimeTheory.Scheme19Actual.cutU N))
+    (And
+      (@Eq Real
+        (Erdos287PrimeTheory.Scheme23WellFactorable.ceilingDEta
+          (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+            (@OfNat.ofNat Real (nat_lit 10000) (@instOfNatAtLeastTwo Real (nat_lit 10000) Real.instNatCast ⋯)))
+          N)
+        (Erdos287PrimeTheory.Scheme19Actual.ceilingD N))
+      (And
+        (@Eq (Finset Nat)
+          (Erdos287PrimeTheory.Scheme23WellFactorable.rangeBVEta
+            (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+              (@OfNat.ofNat Real (nat_lit 10000) (@instOfNatAtLeastTwo Real (nat_lit 10000) Real.instNatCast ⋯)))
+            N)
+          (Erdos287PrimeTheory.Scheme19Actual.rangeBV N))
+        (@Eq Erdos287PrimeTheory.Fusion.Cut
+          (Erdos287PrimeTheory.Scheme23WellFactorable.actualCutEta
+            (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+              (@OfNat.ofNat Real (nat_lit 10000) (@instOfNatAtLeastTwo Real (nat_lit 10000) Real.instNatCast ⋯)))
+            s N)
+          (Erdos287PrimeTheory.Scheme19Actual.actualCut s N))))
+'Erdos287PrimeTheory.Scheme23WellFactorable.small_discrepancy_negligible_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.small_discrepancy_negligible_eta : ∀ {η : Real},
+  @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) η →
+    @LT.lt Real Real.instLT η
+        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+          (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))) →
+      Erdos287PrimeTheory.Fusion.negligible (Erdos287PrimeTheory.Scheme23WellFactorable.totalBVEta η)
+'Erdos287PrimeTheory.Scheme23WellFactorable.cover_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.cover_eta : ∀ (η : Real) {N t a e : Nat},
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) N →
+    @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) t →
+      @LE.le Real Real.instLE (@Nat.cast Real Real.instNatCast t)
+          (Erdos287PrimeTheory.Scheme23WellFactorable.farEta η N) →
+        @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) e →
+          @LE.le Real Real.instLE (@Nat.cast Real Real.instNatCast e)
+              (Erdos287PrimeTheory.Scheme23WellFactorable.smallEEta η N) →
+            @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) a →
+              @LE.le Real Real.instLE (@Nat.cast Real Real.instNatCast a)
+                  (Erdos287PrimeTheory.Scheme23WellFactorable.maxUEta η N) →
+                @Membership.mem Nat (Finset Nat) (@SetLike.instMembership (Finset Nat) Nat (@Finset.instSetLike Nat))
+                  (Erdos287PrimeTheory.Scheme23WellFactorable.rangeBVEta η N)
+                  (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                    (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) t e) a)
+'Erdos287PrimeTheory.Scheme23WellFactorable.far_square_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.far_square_eta : ∀ {η : Real},
+  @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) η →
+    ∀ {N t : Nat},
+      @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) N →
+        @LE.le Real Real.instLE (@Nat.cast Real Real.instNatCast t)
+            (Erdos287PrimeTheory.Scheme23WellFactorable.farEta η N) →
+          @LE.le Nat instLENat (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) t t) N
+'Erdos287PrimeTheory.Scheme23WellFactorable.typeI_level_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.typeI_level_eta : ∀ {η : Real},
+  @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) η →
+    @Filter.Eventually Nat
+      (fun N =>
+        @LE.le Real Real.instLE
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (Erdos287PrimeTheory.Scheme23WellFactorable.ceilingDEta η N)
+            (@Nat.cast Real Real.instNatCast (Erdos287PrimeTheory.Scheme23WellFactorable.cutUEta η N)))
+          (Erdos287PrimeTheory.Scheme23WellFactorable.farEta η N))
+      (@Filter.atTop Nat Nat.instPreorder)
+'Erdos287PrimeTheory.Scheme23WellFactorable.small_level_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.small_level_eta : ∀ {η : Real},
+  @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) η →
+    ∀ (s : Erdos287PrimeTheory.Scheme19Actual.Predicates),
+      @Filter.Eventually Nat
+        (fun N =>
+          @LE.le Real Real.instLE (Erdos287PrimeTheory.Scheme23WellFactorable.actualCutEta η s N).W
+            (Erdos287PrimeTheory.Scheme23WellFactorable.farEta η N))
+        (@Filter.atTop Nat Nat.instPreorder)
+'Erdos287PrimeTheory.Scheme23WellFactorable.actual_tail_zero_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.actual_tail_zero_eta : ∀ (η : Real)
+  (s : Erdos287PrimeTheory.Scheme19Actual.Predicates) (w : Nat → Nat → Real) (N : Nat),
+  @Eq Real
+    (Erdos287PrimeTheory.Fusion.term (Erdos287PrimeTheory.Scheme23WellFactorable.actualCutEta η s) w
+      Erdos287PrimeTheory.Fusion.longTail N)
+    (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))
+'Erdos287PrimeTheory.Scheme23WellFactorable.cutUEta_eq_one_of_lt_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.cutUEta_eq_one_of_lt_pow : ∀ {η : Real},
+  @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) η →
+    ∀ {N : Nat},
+      @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) N →
+        @LT.lt Real Real.instLT
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+              (@Nat.cast Real Real.instNatCast N))
+            (@HPow.hPow Real Real Real (@instHPow Real Real Real.instPow)
+              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+              (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) η)) →
+          @Eq Nat (Erdos287PrimeTheory.Scheme23WellFactorable.cutUEta η N)
+            (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+'Erdos287PrimeTheory.Scheme23WellFactorable.low_typeI_level_at_delta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.low_typeI_level_at_delta : ∀ {δ : Real},
+  @LT.lt Real Real.instLT (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) δ →
+    @LT.lt Real Real.instLT δ
+        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+          (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+          (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))) →
+      ∀ (s : Erdos287PrimeTheory.Scheme19Actual.Predicates),
+        And
+          (Erdos287PrimeTheory.Fusion.negligible
+            (Erdos287PrimeTheory.Scheme23WellFactorable.totalBVEta
+              (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) δ
+                (@OfNat.ofNat Real (nat_lit 6) (@instOfNatAtLeastTwo Real (nat_lit 6) Real.instNatCast ⋯)))))
+          (And
+            (@Filter.Eventually Nat
+              (fun N =>
+                @LE.le Real Real.instLE
+                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (Erdos287PrimeTheory.Scheme23WellFactorable.ceilingDEta
+                      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) δ
+                        (@OfNat.ofNat Real (nat_lit 6) (@instOfNatAtLeastTwo Real (nat_lit 6) Real.instNatCast ⋯)))
+                      N)
+                    (@Nat.cast Real Real.instNatCast
+                      (Erdos287PrimeTheory.Scheme23WellFactorable.cutUEta
+                        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) δ
+                          (@OfNat.ofNat Real (nat_lit 6) (@instOfNatAtLeastTwo Real (nat_lit 6) Real.instNatCast ⋯)))
+                        N)))
+                  (Erdos287PrimeTheory.Scheme23WellFactorable.farEta
+                    (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) δ
+                      (@OfNat.ofNat Real (nat_lit 6) (@instOfNatAtLeastTwo Real (nat_lit 6) Real.instNatCast ⋯)))
+                    N))
+              (@Filter.atTop Nat Nat.instPreorder))
+            (And
+              (@Filter.Eventually Nat
+                (fun N =>
+                  @LE.le Real Real.instLE
+                    (Erdos287PrimeTheory.Scheme23WellFactorable.actualCutEta
+                        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) δ
+                          (@OfNat.ofNat Real (nat_lit 6) (@instOfNatAtLeastTwo Real (nat_lit 6) Real.instNatCast ⋯)))
+                        s N).W
+                    (Erdos287PrimeTheory.Scheme23WellFactorable.farEta
+                      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) δ
+                        (@OfNat.ofNat Real (nat_lit 6) (@instOfNatAtLeastTwo Real (nat_lit 6) Real.instNatCast ⋯)))
+                      N))
+                (@Filter.atTop Nat Nat.instPreorder))
+              (@Eq Real
+                (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+                  (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                    (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+                    (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)))
+                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (@OfNat.ofNat Real (nat_lit 6) (@instOfNatAtLeastTwo Real (nat_lit 6) Real.instNatCast ⋯))
+                    (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) δ
+                      (@OfNat.ofNat Real (nat_lit 6) (@instOfNatAtLeastTwo Real (nat_lit 6) Real.instNatCast ⋯)))))
+                (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+                  (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                    (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+                    (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯)))
+                  δ))))
+'Erdos287PrimeTheory.Scheme23WellFactorable.full_to_scheme9_wf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.full_to_scheme9_wf : ∀ {Q : Real}
+  {f : @ArithmeticFunction Real Real.instZero},
+  @Erdos287.EbadiDiv.FullWellFactorable Real Real.normedCommRing Q f →
+    @Erdos287.Scheme9.WellFactorable Real Real.normedCommRing Q f
+'Erdos287PrimeTheory.Scheme23WellFactorable.wellFactorable_restrictCoprime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.wellFactorable_restrictCoprime : ∀ {Q : Real}
+  {f : @ArithmeticFunction Real Real.instZero} (r : Nat),
+  @Erdos287.Scheme9.WellFactorable Real Real.normedCommRing Q f →
+    @Erdos287.Scheme9.WellFactorable Real Real.normedCommRing Q
+      (Erdos287PrimeTheory.Scheme23WellFactorable.restrictCoprime r f)
+'Erdos287PrimeTheory.Scheme23WellFactorable.wellFactorable_mul_moebius_squarefree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.wellFactorable_mul_moebius_squarefree : ∀ {Q : Real}
+  {f : @ArithmeticFunction Real Real.instZero},
+  @Erdos287.Scheme9.WellFactorable Real Real.normedCommRing Q f →
+    @Erdos287.Scheme9.WellFactorable Real Real.normedCommRing Q
+      (Erdos287PrimeTheory.Scheme23WellFactorable.mulMoebius f)
+'Erdos287PrimeTheory.Scheme23WellFactorable.supported_shiftCoprime_mulMoebius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.supported_shiftCoprime_mulMoebius : ∀ {Q : Real} {d : Nat}
+  {α : @ArithmeticFunction Real Real.instZero},
+  @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) d →
+    @Erdos287.Scheme9.Supported Real Real.normedCommRing Q α →
+      @Erdos287.Scheme9.Supported Real Real.normedCommRing
+        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) Q
+          (@Nat.cast Real Real.instNatCast d))
+        (Erdos287PrimeTheory.Scheme23WellFactorable.mulMoebius
+          (Erdos287PrimeTheory.Scheme23WellFactorable.shiftCoprime d α))
+'Erdos287PrimeTheory.Scheme23WellFactorable.oneBounded_shiftCoprime_mulMoebius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.oneBounded_shiftCoprime_mulMoebius : ∀ {d : Nat}
+  {α : @ArithmeticFunction Real Real.instZero},
+  @Erdos287.Scheme9.OneBounded Real Real.normedCommRing α →
+    @Erdos287.Scheme9.OneBounded Real Real.normedCommRing
+      (Erdos287PrimeTheory.Scheme23WellFactorable.mulMoebius
+        (Erdos287PrimeTheory.Scheme23WellFactorable.shiftCoprime d α))
+'Erdos287PrimeTheory.Scheme23WellFactorable.moebius_mul_eq_sum_gcd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.moebius_mul_eq_sum_gcd : ∀ (r s : Nat),
+  @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) r →
+    @LT.lt Nat instLTNat (@OfNat.ofNat Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) s →
+      @Eq Real
+        (@Int.cast Real Real.instIntCast
+          (@DFunLike.coe
+            (@ArithmeticFunction Int (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring))) Nat
+            (fun x => Int)
+            (@ArithmeticFunction.instFunLikeNat Int
+              (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+            ArithmeticFunction.moebius (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) r s)))
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@Int.cast Real Real.instIntCast
+              (@DFunLike.coe
+                (@ArithmeticFunction Int (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                Nat (fun x => Int)
+                (@ArithmeticFunction.instFunLikeNat Int
+                  (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                ArithmeticFunction.moebius r))
+            (@Int.cast Real Real.instIntCast
+              (@DFunLike.coe
+                (@ArithmeticFunction Int (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                Nat (fun x => Int)
+                (@ArithmeticFunction.instFunLikeNat Int
+                  (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                ArithmeticFunction.moebius s)))
+          (∑ d ∈ (r.gcd s).divisors,
+            @Int.cast Real Real.instIntCast
+              (@DFunLike.coe
+                (@ArithmeticFunction Int (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                Nat (fun x => Int)
+                (@ArithmeticFunction.instFunLikeNat Int
+                  (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                ArithmeticFunction.moebius d)))
+'Erdos287PrimeTheory.Scheme23WellFactorable.mul_moebius_eq_sum_d' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.mul_moebius_eq_sum_d : ∀ (α β : @ArithmeticFunction Real Real.instZero)
+  (n : Nat),
+  @Eq Real
+    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+      (@DFunLike.coe (@ArithmeticFunction Real Real.instZero) Nat (fun x => Real)
+        (@ArithmeticFunction.instFunLikeNat Real Real.instZero)
+        (@HMul.hMul (@ArithmeticFunction Real Real.instZero) (@ArithmeticFunction Real Real.instZero)
+          (@ArithmeticFunction Real Real.instZero)
+          (@instHMul (@ArithmeticFunction Real Real.instZero) (@ArithmeticFunction.instMul Real Real.semiring)) α β)
+        n)
+      (@Int.cast Real Real.instIntCast
+        (@DFunLike.coe
+          (@ArithmeticFunction Int (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring))) Nat
+          (fun x => Int)
+          (@ArithmeticFunction.instFunLikeNat Int
+            (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+          ArithmeticFunction.moebius n)))
+    (∑ d ∈ n.divisors with
+      @Dvd.dvd Nat Nat.instDvd
+        (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) d
+          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        n,
+      @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+        (@Int.cast Real Real.instIntCast
+          (@DFunLike.coe
+            (@ArithmeticFunction Int (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring))) Nat
+            (fun x => Int)
+            (@ArithmeticFunction.instFunLikeNat Int
+              (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+            ArithmeticFunction.moebius d))
+        (@DFunLike.coe (@ArithmeticFunction Real Real.instZero) Nat (fun x => Real)
+          (@ArithmeticFunction.instFunLikeNat Real Real.instZero)
+          (@HMul.hMul (@ArithmeticFunction Real Real.instZero) (@ArithmeticFunction Real Real.instZero)
+            (@ArithmeticFunction Real Real.instZero)
+            (@instHMul (@ArithmeticFunction Real Real.instZero) (@ArithmeticFunction.instMul Real Real.semiring))
+            (Erdos287PrimeTheory.Scheme23WellFactorable.mulMoebius
+              (Erdos287PrimeTheory.Scheme23WellFactorable.shiftCoprime d α))
+            (Erdos287PrimeTheory.Scheme23WellFactorable.mulMoebius
+              (Erdos287PrimeTheory.Scheme23WellFactorable.shiftCoprime d β)))
+          (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv) n
+            (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) d
+              (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+'Erdos287PrimeTheory.Scheme23WellFactorable.wellFactorable_mul_moebius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.wellFactorable_mul_moebius : ∀ {Q : Real}
+  {f : @ArithmeticFunction Real Real.instZero},
+  @Erdos287.EbadiDiv.FullWellFactorable Real Real.normedCommRing Q f →
+    ∀ (Q1 Q2 : Real),
+      @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) Q1 →
+        @LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)) Q2 →
+          @Eq Real (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) Q1 Q2) Q →
+            ∃ α β,
+              And (@Erdos287.Scheme9.Supported Real Real.normedCommRing Q1 α)
+                (And (@Erdos287.Scheme9.Supported Real Real.normedCommRing Q2 β)
+                  (And (@Erdos287.Scheme9.OneBounded Real Real.normedCommRing α)
+                    (And (@Erdos287.Scheme9.OneBounded Real Real.normedCommRing β)
+                      (And
+                        (@Eq (@ArithmeticFunction Real Real.instZero) f
+                          (@HMul.hMul (@ArithmeticFunction Real Real.instZero) (@ArithmeticFunction Real Real.instZero)
+                            (@ArithmeticFunction Real Real.instZero)
+                            (@instHMul (@ArithmeticFunction Real Real.instZero)
+                              (@ArithmeticFunction.instMul Real Real.semiring))
+                            α β))
+                        (And
+                          (∀ (d : Nat),
+                            @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) d →
+                              And
+                                (@Erdos287.Scheme9.Supported Real Real.normedCommRing
+                                  (@HDiv.hDiv Real Real Real
+                                    (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) Q1
+                                    (@Nat.cast Real Real.instNatCast d))
+                                  (Erdos287PrimeTheory.Scheme23WellFactorable.mulMoebius
+                                    (Erdos287PrimeTheory.Scheme23WellFactorable.shiftCoprime d α)))
+                                (And
+                                  (@Erdos287.Scheme9.Supported Real Real.normedCommRing
+                                    (@HDiv.hDiv Real Real Real
+                                      (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid)) Q2
+                                      (@Nat.cast Real Real.instNatCast d))
+                                    (Erdos287PrimeTheory.Scheme23WellFactorable.mulMoebius
+                                      (Erdos287PrimeTheory.Scheme23WellFactorable.shiftCoprime d β)))
+                                  (And
+                                    (@Erdos287.Scheme9.OneBounded Real Real.normedCommRing
+                                      (Erdos287PrimeTheory.Scheme23WellFactorable.mulMoebius
+                                        (Erdos287PrimeTheory.Scheme23WellFactorable.shiftCoprime d α)))
+                                    (@Erdos287.Scheme9.OneBounded Real Real.normedCommRing
+                                      (Erdos287PrimeTheory.Scheme23WellFactorable.mulMoebius
+                                        (Erdos287PrimeTheory.Scheme23WellFactorable.shiftCoprime d β))))))
+                          (∀ (n : Nat),
+                            @Eq Real
+                              (@DFunLike.coe (@ArithmeticFunction Real Real.instZero) Nat (fun x => Real)
+                                (@ArithmeticFunction.instFunLikeNat Real Real.instZero)
+                                (Erdos287PrimeTheory.Scheme23WellFactorable.mulMoebius f) n)
+                              (∑ d ∈ n.divisors with
+                                And
+                                  (@Dvd.dvd Nat Nat.instDvd
+                                    (@HPow.hPow Nat Nat Nat
+                                      (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) d
+                                      (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                                    n)
+                                  (@LE.le Real Real.instLE (@Nat.cast Real Real.instNatCast d)
+                                    (@Min.min Real Real.instMin Q1 Q2)),
+                                @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                                  (@Int.cast Real Real.instIntCast
+                                    (@DFunLike.coe
+                                      (@ArithmeticFunction Int
+                                        (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                                      Nat (fun x => Int)
+                                      (@ArithmeticFunction.instFunLikeNat Int
+                                        (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                                      ArithmeticFunction.moebius d))
+                                  (@DFunLike.coe (@ArithmeticFunction Real Real.instZero) Nat (fun x => Real)
+                                    (@ArithmeticFunction.instFunLikeNat Real Real.instZero)
+                                    (@HMul.hMul (@ArithmeticFunction Real Real.instZero)
+                                      (@ArithmeticFunction Real Real.instZero) (@ArithmeticFunction Real Real.instZero)
+                                      (@instHMul (@ArithmeticFunction Real Real.instZero)
+                                        (@ArithmeticFunction.instMul Real Real.semiring))
+                                      (Erdos287PrimeTheory.Scheme23WellFactorable.mulMoebius
+                                        (Erdos287PrimeTheory.Scheme23WellFactorable.shiftCoprime d α))
+                                      (Erdos287PrimeTheory.Scheme23WellFactorable.mulMoebius
+                                        (Erdos287PrimeTheory.Scheme23WellFactorable.shiftCoprime d β)))
+                                    (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv) n
+                                      (@HPow.hPow Nat Nat Nat
+                                        (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid))) d
+                                        (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))))))))
+'Erdos287PrimeTheory.Scheme23WellFactorable.e_div_wf_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.e_div_wf_split : ∀ {e D' : Nat}
+  {α β : @ArithmeticFunction Real Real.instZero},
+  @Squarefree Nat Nat.instMonoid e →
+    e.Coprime D' →
+      @Squarefree Nat Nat.instMonoid D' →
+        @Eq Real
+          (@DFunLike.coe (@ArithmeticFunction Real Real.instZero) Nat (fun x => Real)
+            (@ArithmeticFunction.instFunLikeNat Real Real.instZero)
+            (@HMul.hMul (@ArithmeticFunction Real Real.instZero) (@ArithmeticFunction Real Real.instZero)
+              (@ArithmeticFunction Real Real.instZero)
+              (@instHMul (@ArithmeticFunction Real Real.instZero) (@ArithmeticFunction.instMul Real Real.semiring)) α β)
+            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) e D'))
+          (∑ e1 ∈ e.divisors,
+            @DFunLike.coe (@ArithmeticFunction Real Real.instZero) Nat (fun x => Real)
+              (@ArithmeticFunction.instFunLikeNat Real Real.instZero)
+              (@HMul.hMul (@ArithmeticFunction Real Real.instZero) (@ArithmeticFunction Real Real.instZero)
+                (@ArithmeticFunction Real Real.instZero)
+                (@instHMul (@ArithmeticFunction Real Real.instZero) (@ArithmeticFunction.instMul Real Real.semiring))
+                (Erdos287PrimeTheory.Scheme23WellFactorable.sliceFactor e1
+                  (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv) e e1) α)
+                (Erdos287PrimeTheory.Scheme23WellFactorable.sliceFactor
+                  (@HDiv.hDiv Nat Nat Nat (@instHDiv Nat Nat.instDiv) e e1) e1 β))
+              D')
+'Erdos287PrimeTheory.Scheme23WellFactorable.convMainE_eq_main_add_err' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Erdos287PrimeTheory.Scheme23WellFactorable.convMainE_eq_main_add_err : ∀ (U E0 N : Nat) (u : Nat → Real),
+  @Eq Real (Erdos287PrimeTheory.Scheme23WellFactorable.convMainE U E0 N u)
+    (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+      (@Neg.neg Real Real.instNeg
+        (∑
+          D ∈
+            @Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+              (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) N),
+          @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (u D)
+              (@Int.cast Real Real.instIntCast
+                (@DFunLike.coe
+                  (@ArithmeticFunction Int
+                    (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                  Nat (fun x => Int)
+                  (@ArithmeticFunction.instFunLikeNat Int
+                    (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                  ArithmeticFunction.moebius D)))
+            (∑ e ∈ D.divisors with @LE.le Nat instLENat e E0,
+              @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@Int.cast Real Real.instIntCast
+                  (@DFunLike.coe
+                    (@ArithmeticFunction Int
+                      (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                    Nat (fun x => Int)
+                    (@ArithmeticFunction.instFunLikeNat Int
+                      (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                    ArithmeticFunction.moebius e))
+                (∑ a ∈ Erdos287PrimeTheory.Scheme19Actual.cols U D,
+                  @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (@Int.cast Real Real.instIntCast
+                      (@DFunLike.coe
+                        (@ArithmeticFunction Int
+                          (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                        Nat (fun x => Int)
+                        (@ArithmeticFunction.instFunLikeNat Int
+                          (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                        ArithmeticFunction.moebius a))
+                    (∑ b ∈ Erdos287PrimeTheory.Scheme19Actual.cols U D,
+                      @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                        (@Int.cast Real Real.instIntCast
+                          (@DFunLike.coe
+                            (@ArithmeticFunction Int
+                              (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                            Nat (fun x => Int)
+                            (@ArithmeticFunction.instFunLikeNat Int
+                              (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                            ArithmeticFunction.moebius b))
+                        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                          (Erdos287PrimeTheory.Scheme19Actual.primeMass N)
+                          (@Nat.cast Real Real.instNatCast
+                            (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) D e)
+                                (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a b)).totient)))))))
+      (@Neg.neg Real Real.instNeg
+        (∑
+          e ∈
+            @Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+              (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) E0,
+          @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+            (@Int.cast Real Real.instIntCast
+              (@DFunLike.coe
+                (@ArithmeticFunction Int (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                Nat (fun x => Int)
+                (@ArithmeticFunction.instFunLikeNat Int
+                  (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                ArithmeticFunction.moebius e))
+            (∑
+              a ∈
+                @Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) U,
+              @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                (@Int.cast Real Real.instIntCast
+                  (@DFunLike.coe
+                    (@ArithmeticFunction Int
+                      (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                    Nat (fun x => Int)
+                    (@ArithmeticFunction.instFunLikeNat Int
+                      (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                    ArithmeticFunction.moebius a))
+                (∑
+                  b ∈
+                    @Finset.Icc Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) U,
+                  @HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (@Int.cast Real Real.instIntCast
+                      (@DFunLike.coe
+                        (@ArithmeticFunction Int
+                          (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                        Nat (fun x => Int)
+                        (@ArithmeticFunction.instFunLikeNat Int
+                          (@MulZeroClass.toZero Int (@instMulZeroClassOfSemiring Int Int.instSemiring)))
+                        ArithmeticFunction.moebius b))
+                    (@ite Real
+                      ((@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a b).Coprime
+                        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) e))
+                      ((@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) a b).instDecidableCoprime
+                        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat)
+                          (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) e))
+                      (Erdos287PrimeTheory.Scheme23WellFactorable.shiftedWFErrorTerm N e a b u)
+                      (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero))))))))
+'Erdos287PrimeTheory.Scheme23WellFactorable.typeI_high_negligible_of_wf_4_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.typeI_high_negligible_of_wf_4_7 : ∀
+  {s : Erdos287PrimeTheory.Scheme19Actual.Predicates} {K : Nat} {w : Nat → Nat → Real} {δ : Real},
+  @LT.lt Real Real.instLT
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+        (@OfNat.ofNat Real (nat_lit 2500) (@instOfNatAtLeastTwo Real (nat_lit 2500) Real.instNatCast ⋯)))
+      δ →
+    Erdos287PrimeTheory.Scheme19Actual.shortSupport w →
+      Erdos287PrimeTheory.Scheme19Actual.controlled w K →
+        @Filter.Eventually Nat
+            (fun N =>
+              @Erdos287.Scheme9.WellFactorable Real Real.normedCommRing
+                (@HPow.hPow Real Real Real (@instHPow Real Real Real.instPow)
+                  (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                    (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                    (@Nat.cast Real Real.instNatCast N))
+                  (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+                    (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                      (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+                      (@OfNat.ofNat Real (nat_lit 7) (@instOfNatAtLeastTwo Real (nat_lit 7) Real.instNatCast ⋯)))
+                    δ))
+                (Erdos287PrimeTheory.Scheme23WellFactorable.toArith (Erdos287PrimeTheory.Scheme19Actual.high w N)))
+            (@Filter.atTop Nat Nat.instPreorder) →
+          Erdos287PrimeTheory.Scheme23WellFactorable.ShiftedPrimeWFLevel
+              (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+                (@OfNat.ofNat Real (nat_lit 7) (@instOfNatAtLeastTwo Real (nat_lit 7) Real.instNatCast ⋯))) →
+            (∀ (B' : Nat),
+                Erdos287PrimeTheory.Scheme23WellFactorable.HighMainTermNegligible s w fun N =>
+                  @Nat.floor Real Real.semiring Real.partialOrder
+                    (@FloorRing.toFloorSemiring Real Real.instRing Real.linearOrder Real.instFloorRing)
+                    (@HPow.hPow Real Nat Real
+                      (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                      (Real.log (@Nat.cast Real Real.instNatCast N)) B')) →
+              Erdos287PrimeTheory.Fusion.negligible
+                (Erdos287PrimeTheory.Fusion.term (Erdos287PrimeTheory.Scheme19Actual.actualCut s)
+                  (Erdos287PrimeTheory.Scheme19Actual.high w) Erdos287PrimeTheory.Fusion.typeI)
+'Erdos287PrimeTheory.Scheme23WellFactorable.wf_bridge_prime_finiteness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Erdos287PrimeTheory.Scheme23WellFactorable.wf_bridge_prime_finiteness : ∀
+  {s : Erdos287PrimeTheory.Scheme19Actual.Predicates} {K : Nat} {w : Nat → Nat → Real} {δ : Real},
+  @LT.lt Real Real.instLT
+      (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+        (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+        (@OfNat.ofNat Real (nat_lit 2500) (@instOfNatAtLeastTwo Real (nat_lit 2500) Real.instNatCast ⋯)))
+      δ →
+    Erdos287PrimeTheory.Scheme19Actual.moderate K w →
+      Erdos287PrimeTheory.Scheme19Actual.pointwiseMajor w →
+        Erdos287PrimeTheory.Scheme19Actual.shortSupport w →
+          Erdos287PrimeTheory.Scheme19Actual.controlled w K →
+            @Filter.Eventually Nat
+                (fun N =>
+                  @Erdos287.Scheme9.WellFactorable Real Real.normedCommRing
+                    (@HPow.hPow Real Real Real (@instHPow Real Real Real.instPow)
+                      (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                        (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))
+                        (@Nat.cast Real Real.instNatCast N))
+                      (@HSub.hSub Real Real Real (@instHSub Real Real.instSub)
+                        (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                          (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+                          (@OfNat.ofNat Real (nat_lit 7) (@instOfNatAtLeastTwo Real (nat_lit 7) Real.instNatCast ⋯)))
+                        δ))
+                    (Erdos287PrimeTheory.Scheme23WellFactorable.toArith (Erdos287PrimeTheory.Scheme19Actual.high w N)))
+                (@Filter.atTop Nat Nat.instPreorder) →
+              Erdos287PrimeTheory.Scheme23WellFactorable.ShiftedPrimeWFLevel
+                  (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                    (@OfNat.ofNat Real (nat_lit 4) (@instOfNatAtLeastTwo Real (nat_lit 4) Real.instNatCast ⋯))
+                    (@OfNat.ofNat Real (nat_lit 7) (@instOfNatAtLeastTwo Real (nat_lit 7) Real.instNatCast ⋯))) →
+                (∀ (B' : Nat),
+                    Erdos287PrimeTheory.Scheme23WellFactorable.HighMainTermNegligible s w fun N =>
+                      @Nat.floor Real Real.semiring Real.partialOrder
+                        (@FloorRing.toFloorSemiring Real Real.instRing Real.linearOrder Real.instFloorRing)
+                        (@HPow.hPow Real Nat Real
+                          (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                          (Real.log (@Nat.cast Real Real.instNatCast N)) B')) →
+                  Erdos287PrimeTheory.Fusion.negligible
+                      (Erdos287PrimeTheory.Fusion.term (Erdos287PrimeTheory.Scheme19Actual.actualCut s) w
+                        Erdos287PrimeTheory.Fusion.shells) →
+                    Erdos287PrimeTheory.Fusion.SmoothGain
+                        (Erdos287PrimeTheory.Fusion.gap (Erdos287PrimeTheory.Scheme19Actual.actualCut s) w) →
+                      And (@Set.Finite Nat (@Set.ofPred Nat fun M => Erdos287.ExceptionalMax M))
+                        (@Set.Finite Nat (@Set.ofPred Nat fun k => Erdos287.ExceptionalArity k))

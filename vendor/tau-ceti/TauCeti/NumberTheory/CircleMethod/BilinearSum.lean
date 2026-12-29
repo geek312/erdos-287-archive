@@ -1,0 +1,194 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+-/
+import Mathlib
+import TauCeti.Algebra.BigOperators.Finset.WeightedCauchySchwarz
+import TauCeti.Algebra.BigOperators.Intervals
+import TauCeti.NumberTheory.CircleMethod.TypeISum
+
+/-! Selected declarations adapted for the pinned Lean toolchain. See the accompanying NOTICE. -/
+
+noncomputable section
+
+open Finset
+
+namespace TauCeti
+
+private theorem distInt_at_zero : distInt 0 = 0 := by simp [distInt_def]
+attribute [local simp] distInt_at_zero
+
+private theorem norm_sum_filter_Ioc_expTwoPiI_le (M N : ℕ) {n n' : ℕ} (hn : 0 < n) (hn' : 0 < n')
+    (α : ℝ) :
+    ‖∑ m ∈ Ioc M (2 * M) with m * n ≤ N ∧ m * n' ≤ N,
+        expTwoPiI (m * (α * ((n : ℝ) - n')))‖ ≤
+      if distInt (Nat.dist n n' * α) = 0 then (M : ℝ)
+      else min (M : ℝ) (distInt (Nat.dist n n' * α))⁻¹ := by
+  have hI : {m ∈ Ioc M (2 * M) | m * n ≤ N ∧ m * n' ≤ N} =
+      Ioc M (min (2 * M) (min (N / n) (N / n'))) := by
+    ext m
+    simp only [mem_filter, mem_Ioc, le_min_iff, Nat.le_div_iff_mul_le hn,
+      Nat.le_div_iff_mul_le hn']
+    tauto
+  have hdist : distInt (α * ((n : ℝ) - n')) = distInt (Nat.dist n n' * α) := by
+    rcases le_total n' n with h | h
+    · rw [Nat.dist_eq_sub_of_le_right h, Nat.cast_sub h, mul_comm]
+    · rw [Nat.dist_eq_sub_of_le h, Nat.cast_sub h, ← distInt_neg]
+      ring_nf
+  have hlen : ((min (2 * M) (min (N / n) (N / n')) - M : ℕ) : ℝ) ≤ M := by
+    exact_mod_cast (by omega : min (2 * M) (min (N / n) (N / n')) - M ≤ M)
+  rw [hI, ← hdist]
+  exact norm_sum_Ioc_expTwoPiI_le_ite_min_inv_distInt hlen _
+
+private theorem sum_Ioc_div_eq_sum_ite (b : ℕ → ℂ) (α : ℝ) {M N m : ℕ} (hM : 0 < M)
+    (hMm : M ≤ m) :
+    ∑ n ∈ Ioc 0 (N / m), b n * expTwoPiI (α * m * n) =
+      ∑ n ∈ Ioc 0 (N / M), if m * n ≤ N then b n * expTwoPiI (α * m * n) else 0 := by
+  rw [← sum_filter]
+  refine sum_congr ?_ fun _ _ ↦ rfl
+  ext n
+  simp only [mem_filter, mem_Ioc, Nat.le_div_iff_mul_le (hM.trans_le hMm),
+    Nat.le_div_iff_mul_le hM, mul_comm m n]
+  exact ⟨fun h ↦ ⟨⟨h.1, (Nat.mul_le_mul_left n hMm).trans h.2⟩, h.2⟩,
+    fun h ↦ ⟨h.1.1, h.2⟩⟩
+
+private theorem ofReal_sum_norm_sq_eq (M N : ℕ) (b : ℕ → ℂ) (α : ℝ) :
+    ((∑ m ∈ Ioc M (2 * M), ‖∑ n ∈ Ioc 0 (N / m), b n * expTwoPiI (α * m * n)‖ ^ 2 : ℝ) : ℂ) =
+      ∑ n ∈ Ioc 0 (N / M), ∑ n' ∈ Ioc 0 (N / M), b n * (starRingEnd ℂ) (b n') *
+        ∑ m ∈ Ioc M (2 * M) with m * n ≤ N ∧ m * n' ≤ N,
+          expTwoPiI (m * (α * ((n : ℝ) - n'))) := by
+  push_cast
+  rw [sum_congr rfl fun m hm ↦ by
+    have hm := mem_Ioc.1 hm
+    rw [← Complex.mul_conj', sum_Ioc_div_eq_sum_ite b α (by omega : 0 < M) hm.1.le, map_sum,
+      sum_mul_sum]]
+  rw [sum_comm]
+  refine sum_congr rfl fun n _ ↦ ?_
+  rw [sum_comm]
+  refine sum_congr rfl fun n' _ ↦ ?_
+  rw [sum_filter, mul_sum]
+  refine sum_congr rfl fun m _ ↦ ?_
+  have he : expTwoPiI (m * (α * ((n : ℝ) - n'))) =
+      expTwoPiI (α * m * n) * (starRingEnd ℂ) (expTwoPiI (α * m * n')) := by
+    rw [conj_expTwoPiI, ← expTwoPiI_add]
+    ring_nf
+  by_cases h : m * n ≤ N <;> by_cases h' : m * n' ≤ N <;>
+    simp only [h, h', and_self, and_false, false_and, ↓reduceIte, map_zero, zero_mul, mul_zero]
+  rw [he, map_mul]
+  ring
+
+private theorem sum_norm_sq_le_mul_sum_ite (M N : ℕ) (b : ℕ → ℂ) (α : ℝ) :
+    ∑ m ∈ Ioc M (2 * M), ‖∑ n ∈ Ioc 0 (N / m), b n * expTwoPiI (α * m * n)‖ ^ 2 ≤
+      (∑ n ∈ Ioc 0 (N / M), ‖b n‖ ^ 2) *
+        (2 * M + 2 * ∑ k ∈ Icc 1 (N / M),
+          if distInt (k * α) = 0 then (M : ℝ) else min (M : ℝ) (distInt (k * α))⁻¹) := by
+  set w : ℕ → ℝ := fun k ↦
+    if distInt (k * α) = 0 then (M : ℝ) else min (M : ℝ) (distInt (k * α))⁻¹ with hw_def
+  have hw : ∀ k, 0 ≤ w k := fun k ↦ by
+    simp only [hw_def]
+    split_ifs
+    · positivity
+    · exact le_min (by positivity) (inv_nonneg.2 (distInt_nonneg _))
+  calc ∑ m ∈ Ioc M (2 * M), ‖∑ n ∈ Ioc 0 (N / m), b n * expTwoPiI (α * m * n)‖ ^ 2
+      = ‖((∑ m ∈ Ioc M (2 * M),
+          ‖∑ n ∈ Ioc 0 (N / m), b n * expTwoPiI (α * m * n)‖ ^ 2 : ℝ) : ℂ)‖ := by
+        rw [Complex.norm_real, Real.norm_of_nonneg (by positivity)]
+    _ ≤ ∑ n ∈ Ioc 0 (N / M), ∑ n' ∈ Ioc 0 (N / M), ‖b n‖ * ‖b n'‖ * w (Nat.dist n n') := by
+        rw [ofReal_sum_norm_sq_eq]
+        refine (norm_sum_le _ _).trans (sum_le_sum fun n hn ↦
+          (norm_sum_le _ _).trans (sum_le_sum fun n' hn' ↦ ?_))
+        rw [norm_mul, norm_mul, Complex.norm_conj]
+        gcongr
+        exact norm_sum_filter_Ioc_expTwoPiI_le M N (mem_Ioc.1 hn).1 (mem_Ioc.1 hn').1 α
+    _ ≤ ∑ n ∈ Ioc 0 (N / M), ‖b n‖ ^ 2 * ∑ n' ∈ Ioc 0 (N / M), w (Nat.dist n n') :=
+        sum_sum_mul_mul_le_of_symm _ _ _ (fun _ _ _ _ ↦ hw _)
+          fun n _ n' _ ↦ by rw [Nat.dist_comm]
+    _ ≤ ∑ n ∈ Ioc 0 (N / M), ‖b n‖ ^ 2 * (2 * w 0 + 2 * ∑ k ∈ Icc 1 (N / M), w k) :=
+        sum_le_sum fun n hn ↦ mul_le_mul_of_nonneg_left (sum_Ioc_dist_le hw hn) (sq_nonneg _)
+    _ = (∑ n ∈ Ioc 0 (N / M), ‖b n‖ ^ 2) * (2 * M + 2 * ∑ k ∈ Icc 1 (N / M), w k) := by
+        rw [← sum_mul]
+        simp [hw_def]
+
+private theorem sum_Icc_ite_min_inv_distInt_le {α : ℝ} {c : ℤ} {q : ℕ} (hq : 0 < q)
+    (hc : Int.gcd c q = 1) (hα : |α - c / q| ≤ 1 / (q : ℝ) ^ 2) (M N : ℕ) :
+    ∑ k ∈ Icc 1 (N / M),
+        (if distInt (k * α) = 0 then (M : ℝ) else min (M : ℝ) (distInt (k * α))⁻¹) ≤
+      16 * ((N : ℝ) / q + N / M + q) * Real.log (2 * N * q) := by
+  rcases Nat.eq_zero_or_pos (N / M) with hH | hH
+  · rw [hH, Icc_eq_empty_of_lt one_pos, sum_empty]
+    exact mul_nonneg (by positivity) (by exact_mod_cast Real.log_natCast_nonneg (2 * N * q))
+  have hM : 0 < M := Nat.pos_of_ne_zero fun h ↦ by simp [h] at hH
+  have hlog0 : 0 ≤ Real.log (2 * (N / M : ℕ) * q) := Real.log_nonneg (by
+    have : (1 : ℝ) ≤ (N / M : ℕ) * q :=
+      one_le_mul_of_one_le_of_one_le (by exact_mod_cast hH) (by exact_mod_cast hq)
+    linarith)
+  calc ∑ k ∈ Icc 1 (N / M),
+        (if distInt (k * α) = 0 then (M : ℝ) else min (M : ℝ) (distInt (k * α))⁻¹)
+      ≤ ∑ k ∈ Icc 1 (N / M),
+        (if distInt (k * α) = 0 then (N : ℝ) / k else min ((N : ℝ) / k) (distInt (k * α))⁻¹) :=
+        sum_le_sum fun k hk ↦ ite_min_inv_distInt_le_of_le (by
+          have hk := mem_Icc.1 hk
+          rw [le_div_iff₀ (by exact_mod_cast hk.1), mul_comm]
+          exact_mod_cast (Nat.le_div_iff_mul_le hM).1 hk.2)
+    _ ≤ 16 * ((N : ℝ) / q + (N / M : ℕ) + q) * Real.log (2 * (N / M : ℕ) * q) :=
+        sum_min_inv_distInt_le hq hc hα (N / M) (Nat.cast_nonneg N)
+    _ ≤ 16 * ((N : ℝ) / q + N / M + q) * Real.log (2 * N * q) := by
+        have hHN : ((N / M : ℕ) : ℝ) ≤ N := by exact_mod_cast Nat.div_le_self N M
+        gcongr
+        exact Nat.cast_div_le
+
+private theorem sum_norm_sq_sum_expTwoPiI_le {α : ℝ} {c : ℤ} {q : ℕ} (hq : 0 < q)
+    (hc : Int.gcd c q = 1) (hα : |α - c / q| ≤ 1 / (q : ℝ) ^ 2) (M : ℕ) {N : ℕ} (hN : 0 < N)
+    (b : ℕ → ℂ) :
+    ∑ m ∈ Ioc M (2 * M), ‖∑ n ∈ Ioc 0 (N / m), b n * expTwoPiI (α * m * n)‖ ^ 2 ≤
+      36 * (∑ n ∈ Ioc 0 (N / M), ‖b n‖ ^ 2) *
+        (((N : ℝ) / M + M + (N : ℝ) / q + q) * Real.log (2 * N * q)) := by
+  have hL : 1 / 2 ≤ Real.log (2 * N * q) := by
+    have h2 : (2 : ℝ) ≤ 2 * N * q := by
+      have : (1 : ℝ) ≤ N * q :=
+        one_le_mul_of_one_le_of_one_le (by exact_mod_cast hN) (by exact_mod_cast hq)
+      linarith
+    linarith [Real.log_le_log (by norm_num) h2,
+      Real.one_sub_inv_le_log_of_pos (by norm_num : (0 : ℝ) < 2)]
+  refine (sum_norm_sq_le_mul_sum_ite M N b α).trans ?_
+  rw [mul_comm 36, mul_assoc]
+  refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+  have hI := sum_Icc_ite_min_inv_distInt_le hq hc hα M N
+  have hP : 0 ≤ (N : ℝ) / q + N / M + q := by positivity
+  nlinarith [mul_nonneg hP (by linarith : (0 : ℝ) ≤ Real.log (2 * N * q)),
+    mul_nonneg (Nat.cast_nonneg M : (0 : ℝ) ≤ M)
+      (by linarith : (0 : ℝ) ≤ 36 * Real.log (2 * N * q) - 2)]
+
+theorem norm_typeII_le {α : ℝ} {c : ℤ} {q : ℕ} (hq : 0 < q) (hc : Int.gcd c q = 1)
+    (hα : |α - c / q| ≤ 1 / (q : ℝ) ^ 2) (M N : ℕ) (a b : ℕ → ℂ) :
+    ‖∑ m ∈ Ioc M (2 * M), ∑ n ∈ Ioc 0 (N / m), a m * b n * expTwoPiI (α * m * n)‖ ≤
+      6 * √(∑ m ∈ Ioc M (2 * M), ‖a m‖ ^ 2) * √(∑ n ∈ Ioc 0 (N / M), ‖b n‖ ^ 2) *
+        √(((N : ℝ) / M + M + (N : ℝ) / q + q) * Real.log (2 * N * q)) := by
+  rcases Nat.eq_zero_or_pos N with rfl | hN
+  · simp
+  set A := ∑ m ∈ Ioc M (2 * M), ‖a m‖ ^ 2
+  set B := ∑ n ∈ Ioc 0 (N / M), ‖b n‖ ^ 2
+  set KL := ((N : ℝ) / M + M + (N : ℝ) / q + q) * Real.log (2 * N * q)
+  set T : ℕ → ℂ := fun m ↦ ∑ n ∈ Ioc 0 (N / m), b n * expTwoPiI (α * m * n)
+  have hA : 0 ≤ A := by positivity
+  have hB : 0 ≤ B := by positivity
+  -- Cauchy–Schwarz in `m`, then the mean-square bound.
+  have hS : ‖∑ m ∈ Ioc M (2 * M), ∑ n ∈ Ioc 0 (N / m), a m * b n * expTwoPiI (α * m * n)‖ ≤
+      ∑ m ∈ Ioc M (2 * M), ‖a m‖ * ‖T m‖ := by
+    refine (norm_sum_le _ _).trans_eq (sum_congr rfl fun m _ ↦ ?_)
+    simp only [T, mul_assoc, ← mul_sum, norm_mul]
+  have hsq : 6 * √A * √B * √KL = √(36 * A * B * KL) := by
+    have h36 : √(36 : ℝ) = 6 := by
+      rw [show (36 : ℝ) = 6 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    rw [Real.sqrt_mul (mul_nonneg (mul_nonneg (by norm_num) hA) hB) KL,
+      Real.sqrt_mul (mul_nonneg (by norm_num) hA) B, Real.sqrt_mul (by norm_num) A, h36]
+  rw [hsq]
+  refine hS.trans ((le_abs_self _).trans (Real.abs_le_sqrt ?_))
+  calc (∑ m ∈ Ioc M (2 * M), ‖a m‖ * ‖T m‖) ^ 2 ≤ A * ∑ m ∈ Ioc M (2 * M), ‖T m‖ ^ 2 :=
+        sum_mul_sq_le_sq_mul_sq _ _ _
+    _ ≤ A * (36 * B * KL) :=
+        mul_le_mul_of_nonneg_left (sum_norm_sq_sum_expTwoPiI_le hq hc hα M hN b) hA
+    _ = 36 * A * B * KL := by ring
+
+end TauCeti

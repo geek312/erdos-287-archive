@@ -1,0 +1,371 @@
+import Erdos287.Scheme24CrtBound
+import Erdos287PrimeTheory.Scheme24UnconditionalMain
+
+set_option pp.universes true
+set_option pp.fullNames true
+set_option pp.explicit true
+set_option pp.proofs false
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.rowValSet
+#check @Erdos287.Scheme24CrtBound.rowValSet
+#print Erdos287.Scheme24CrtBound.rowValSet
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.colValSet
+#check @Erdos287.Scheme24CrtBound.colValSet
+#print Erdos287.Scheme24CrtBound.colValSet
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.factorization_lcm_le
+#check @Erdos287.Scheme24CrtBound.factorization_lcm_le
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.gap_padicVal_eq_min
+#check @Erdos287.Scheme24CrtBound.gap_padicVal_eq_min
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.not_dvd_div_pow_padicVal
+#check @Erdos287.Scheme24CrtBound.not_dvd_div_pow_padicVal
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.pow_succ_dvd_sub_of_mod_eq
+#check @Erdos287.Scheme24CrtBound.pow_succ_dvd_sub_of_mod_eq
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.padic_level_residue_disjoint
+#check @Erdos287.Scheme24CrtBound.padic_level_residue_disjoint
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.two_adic_val_disjoint
+#check @Erdos287.Scheme24CrtBound.two_adic_val_disjoint
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.two_adic_level_sets_disjoint
+#check @Erdos287.Scheme24CrtBound.two_adic_level_sets_disjoint
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.two_adic_level_image_disjoint
+#check @Erdos287.Scheme24CrtBound.two_adic_level_image_disjoint
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.two_adic_deg_drop_disjoint
+#check @Erdos287.Scheme24CrtBound.two_adic_deg_drop_disjoint
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.Lgap_padicVal_eq_min_sup
+#check @Erdos287.Scheme24CrtBound.Lgap_padicVal_eq_min_sup
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.two_adic_Lgap_val_one_side_exceeds
+#check @Erdos287.Scheme24CrtBound.two_adic_Lgap_val_one_side_exceeds
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.two_adic_level_count_le_Lgap_val
+#check @Erdos287.Scheme24CrtBound.two_adic_level_count_le_Lgap_val
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.padic_level_pigeonhole_row
+#check @Erdos287.Scheme24CrtBound.padic_level_pigeonhole_row
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.padic_level_pigeonhole_col
+#check @Erdos287.Scheme24CrtBound.padic_level_pigeonhole_col
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.two_adic_level_all_pairs_dvd_row
+#check @Erdos287.Scheme24CrtBound.two_adic_level_all_pairs_dvd_row
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.two_adic_level_all_pairs_dvd_col
+#check @Erdos287.Scheme24CrtBound.two_adic_level_all_pairs_dvd_col
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.rowLcm
+#check @Erdos287.Scheme24CrtBound.rowLcm
+#print Erdos287.Scheme24CrtBound.rowLcm
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.colLcm
+#check @Erdos287.Scheme24CrtBound.colLcm
+#print Erdos287.Scheme24CrtBound.colLcm
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.rowLcm_dvd_X
+#check @Erdos287.Scheme24CrtBound.rowLcm_dvd_X
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.colLcm_dvd_Y
+#check @Erdos287.Scheme24CrtBound.colLcm_dvd_Y
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.rowLcm_dvd_Lgap
+#check @Erdos287.Scheme24CrtBound.rowLcm_dvd_Lgap
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.colLcm_dvd_Lgap
+#check @Erdos287.Scheme24CrtBound.colLcm_dvd_Lgap
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.gcd_rowLcm_dvd_X_diff
+#check @Erdos287.Scheme24CrtBound.gcd_rowLcm_dvd_X_diff
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.gcd_colLcm_dvd_Y_diff
+#check @Erdos287.Scheme24CrtBound.gcd_colLcm_dvd_Y_diff
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.gcd_rowLcm_colLcm_dvd_gap
+#check @Erdos287.Scheme24CrtBound.gcd_rowLcm_colLcm_dvd_gap
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.gap_padicVal_eq_min_lcm
+#check @Erdos287.Scheme24CrtBound.gap_padicVal_eq_min_lcm
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.two_adic_rowLcm_colLcm_disjoint_below_Lgap
+#check @Erdos287.Scheme24CrtBound.two_adic_rowLcm_colLcm_disjoint_below_Lgap
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.bandLogMass
+#check @Erdos287.Scheme24CrtBound.bandLogMass
+#print Erdos287.Scheme24CrtBound.bandLogMass
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.bandGapSum
+#check @Erdos287.Scheme24CrtBound.bandGapSum
+#print Erdos287.Scheme24CrtBound.bandGapSum
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.adjGcdXSum
+#check @Erdos287.Scheme24CrtBound.adjGcdXSum
+#print Erdos287.Scheme24CrtBound.adjGcdXSum
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.adjGcdYSum
+#check @Erdos287.Scheme24CrtBound.adjGcdYSum
+#print Erdos287.Scheme24CrtBound.adjGcdYSum
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.lowBand
+#check @Erdos287.Scheme24CrtBound.lowBand
+#print Erdos287.Scheme24CrtBound.lowBand
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.rowHighBand
+#check @Erdos287.Scheme24CrtBound.rowHighBand
+#print Erdos287.Scheme24CrtBound.rowHighBand
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.colHighBand
+#check @Erdos287.Scheme24CrtBound.colHighBand
+#print Erdos287.Scheme24CrtBound.colHighBand
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.highBand
+#check @Erdos287.Scheme24CrtBound.highBand
+#print Erdos287.Scheme24CrtBound.highBand
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.midBand
+#check @Erdos287.Scheme24CrtBound.midBand
+#print Erdos287.Scheme24CrtBound.midBand
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.lowBand_highBand_disjoint
+#check @Erdos287.Scheme24CrtBound.lowBand_highBand_disjoint
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.band_partition_log_Lgap
+#check @Erdos287.Scheme24CrtBound.band_partition_log_Lgap
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.band_partition_gapLogSum
+#check @Erdos287.Scheme24CrtBound.band_partition_gapLogSum
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.lowBand_gapSum_le
+#check @Erdos287.Scheme24CrtBound.lowBand_gapSum_le
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.midBand_gapSum_le
+#check @Erdos287.Scheme24CrtBound.midBand_gapSum_le
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.highBand_gapSum_le
+#check @Erdos287.Scheme24CrtBound.highBand_gapSum_le
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.rowHighBand_excess_le_adjGcdX
+#check @Erdos287.Scheme24CrtBound.rowHighBand_excess_le_adjGcdX
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.colHighBand_excess_le_adjGcdY
+#check @Erdos287.Scheme24CrtBound.colHighBand_excess_le_adjGcdY
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.highBand_logMass_le_adjGcd
+#check @Erdos287.Scheme24CrtBound.highBand_logMass_le_adjGcd
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.degree_split_hatch_A_master
+#check @Erdos287.Scheme24CrtBound.degree_split_hatch_A_master
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.strictHighBand
+#check @Erdos287.Scheme24CrtBound.strictHighBand
+#print Erdos287.Scheme24CrtBound.strictHighBand
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.strictMidBand
+#check @Erdos287.Scheme24CrtBound.strictMidBand
+#print Erdos287.Scheme24CrtBound.strictMidBand
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.strictHighBand_logMass_le_adjGcd
+#check @Erdos287.Scheme24CrtBound.strictHighBand_logMass_le_adjGcd
+set_option pp.universes false in
+#print axioms Erdos287.Scheme24CrtBound.strict_degree_split_hatch_A_master
+#check @Erdos287.Scheme24CrtBound.strict_degree_split_hatch_A_master
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.tau_mul_le
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.tau_mul_le
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.log_two_mul_le
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.log_two_mul_le
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.sum_wt_le_four_log_sq
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.sum_wt_le_four_log_sq
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.sum_tau_pow_wt_le
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.sum_tau_pow_wt_le
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.cutU_le_two_mul
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.cutU_le_two_mul
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.high_D_le_N_eventually
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.high_D_le_N_eventually
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.high_Dea_le_N_eventually
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.high_Dea_le_N_eventually
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.highMainTerm_pred_negligible_of_controlled
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.highMainTerm_pred_negligible_of_controlled
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.highMainTerm_negligible_of_controlled
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.highMainTerm_negligible_of_controlled
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.highMainTerm_odd_negligible_of_controlled
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.highMainTerm_odd_negligible_of_controlled
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.typeI_high_negligible_of_wf_4_7_uncond_main
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.typeI_high_negligible_of_wf_4_7_uncond_main
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.wf_bridge_prime_finiteness_uncond_main
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.wf_bridge_prime_finiteness_uncond_main
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.shiftedWFErrorTermOdd
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.shiftedWFErrorTermOdd
+#print Erdos287PrimeTheory.Scheme24UnconditionalMain.shiftedWFErrorTermOdd
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.convMainE_eq_odd
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.convMainE_eq_odd
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.convMainE_eq_main_odd_add_err_odd
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.convMainE_eq_main_odd_add_err_odd
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.BilinearShiftedPrimeLevel
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.BilinearShiftedPrimeLevel
+#print Erdos287PrimeTheory.Scheme24UnconditionalMain.BilinearShiftedPrimeLevel
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.BilinearShiftedPrimeLevelSqf
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.BilinearShiftedPrimeLevelSqf
+#print Erdos287PrimeTheory.Scheme24UnconditionalMain.BilinearShiftedPrimeLevelSqf
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.sliceFactor_supported
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.sliceFactor_supported
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.sliceFactor_oneBounded
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.sliceFactor_oneBounded
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.mulMoebius_supported
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.mulMoebius_supported
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.mulMoebius_oneBounded
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.mulMoebius_oneBounded
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.oneBounded_mul_abs_le_tau
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.oneBounded_mul_abs_le_tau
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.shiftedWFErrorTermOdd_eq_sqf_sum
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.shiftedWFErrorTermOdd_eq_sqf_sum
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.sliceFactor_eq_zero_of_lt
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.sliceFactor_eq_zero_of_lt
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.bilinear_sqf_implies_shiftedWFErrorTermOdd_tau
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.bilinear_sqf_implies_shiftedWFErrorTermOdd_tau
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.bilinear_implies_shiftedWFErrorTermOdd_bound
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.bilinear_implies_shiftedWFErrorTermOdd_bound
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.sum_tau_inv_sq_le_six
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.sum_tau_inv_sq_le_six
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.typeI_high_negligible_of_bilinear_4_7
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.typeI_high_negligible_of_bilinear_4_7
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.wf_bridge_prime_finiteness_bilinear
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.wf_bridge_prime_finiteness_bilinear
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.uniform_mixed_main_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.uniform_mixed_main_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.LimitsEta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.LimitsEta
+#print Erdos287PrimeTheory.Scheme24UnconditionalMain.LimitsEta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.limitsEta_eventual
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.limitsEta_eventual
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.farEta_below
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.farEta_below
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.LimitsEta.small
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.LimitsEta.small
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.LimitsEta.product_cap
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.LimitsEta.product_cap
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.LimitsEta.cover
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.LimitsEta.cover
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.clippedEta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.clippedEta
+#print Erdos287PrimeTheory.Scheme24UnconditionalMain.clippedEta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.pricesEta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.pricesEta
+#print Erdos287PrimeTheory.Scheme24UnconditionalMain.pricesEta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.clipEta_pos
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.clipEta_pos
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.pricesEta_pos
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.pricesEta_pos
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.weighted_disc_control_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.weighted_disc_control_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.discrepancy_price_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.discrepancy_price_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.comparison_cost_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.comparison_cost_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.line_price_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.line_price_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.column_price_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.column_price_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.four_cost_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.four_cost_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.sum_prices_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.sum_prices_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.LightEta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.LightEta
+#print Erdos287PrimeTheory.Scheme24UnconditionalMain.LightEta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.sum_columns_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.sum_columns_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.actual_rows_negligible_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.actual_rows_negligible_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.lowEta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.lowEta
+#print Erdos287PrimeTheory.Scheme24UnconditionalMain.lowEta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.selectedIEta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.selectedIEta
+#print Erdos287PrimeTheory.Scheme24UnconditionalMain.selectedIEta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.narrowEta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.narrowEta
+#print Erdos287PrimeTheory.Scheme24UnconditionalMain.narrowEta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.rowWeight_light_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.rowWeight_light_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.weighted_to_strip_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.weighted_to_strip_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.last_long_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.last_long_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.low_narrow_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.low_narrow_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.low_bounded_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.low_bounded_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.low_rewrite_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.low_rewrite_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.low_to_strip_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.low_to_strip_eta
+set_option pp.universes false in
+#print axioms Erdos287PrimeTheory.Scheme24UnconditionalMain.actual_low_typeI_eta
+#check @Erdos287PrimeTheory.Scheme24UnconditionalMain.actual_low_typeI_eta
