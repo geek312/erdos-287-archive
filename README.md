@@ -4,28 +4,40 @@ Source companion to Junlong Xing, *Reciprocal sums with denominator gaps at most
 
 [Erdős Problem 287](https://www.erdosproblems.com/287) asks whether every representation of one by distinct unit fractions with denominators greater than one has a gap of at least three. **This archive does not settle the problem.** The weighted construction and the near-unit families in the paper do not give a counterexample.
 
-| In the paper | Where to look |
+## What is proved
+
+| Paper | Formal scope |
 | --- | --- |
-| Theorem 1.5(i) at unit mass and Proposition 4.1(ii) for a given set of odd sites | [Direct Lean proofs](Paper287/Finite.lean) and [declarations with axioms](audit/Paper287Types.txt) |
+| Theorem 1.5 and Lemma 2.1 | [General wall identities](Paper287/Walls.lean), [finite incidence bound](Paper287/Windows.lean) and [asymptotic consequences with a prime-count input](Paper287/Scale.lean) |
+| Theorem 1.1 | [Finite high-frequency reduction](Paper287/Completion.lean) and [tilted inversion](Paper287/Tilted.lean) |
+| Propositions 4.1–4.2 | [Chain factorization](Paper287/Chains.lean), [free sites](Paper287/Finite.lean), [finite cumulants](Paper287/Pressure.lean) and [order-zero pressure limit](Paper287/Thermodynamic.lean) |
+| Theorems 1.2–1.3 | [Exact family inclusion](Paper287/Rounded.lean) and [rate transfer conditional on the weighted count](Paper287/Transfer.lean) |
+| Propositions 5.3 and 5.5 | [Fourier coverage criterion](Paper287/Fourier.lean), [prime layers](Paper287/Layers.lean) and [coverage limit](Paper287/LayerDensity.lean) |
+| Proposition A.3 | [Parity identities and moving intervals through twice the original scale](Paper287/Parity.lean) |
 | Finite exclusion in (1.4) | [Lower certificate](verification/ladder/LongCuts.lean) and [upper-bound bridge](verification/classical/Application3011.lean) |
 | Tables 1–3, §5.4 and (A.3) | [Numerical checks](docs/NUMERICS.md) |
-| Analytic results and related historical formalizations | [Scope by statement](docs/COVERAGE.md) and [verification history](docs/VERIFICATION.md) |
 
-Theorems 1.1–1.3, the asymptotic part of Theorem 1.5 and Appendix A have no complete Lean proofs in this repository. The lower certificate and the independent upper bound reduce the remaining question to a finite range. No exhaustive test of that range is claimed.
+Read [the scope by statement](docs/COVERAGE.md) before citing a formal result. Theorems 1.1–1.3 have no complete formal proofs here. The finite interval remaining in (1.4) has not been exhaustively checked.
 
-## Start with the two finite lemmas
+## Check the paper proofs
 
-Use a 64-bit Linux environment with Git, elan and the toolchain in [lean-toolchain](lean-toolchain). The root project uses Lean 4.33.1 and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. Keep [lake-manifest.json](lake-manifest.json) pinned. The first build needs network access and space for Mathlib.
+Use a 64-bit Linux environment with Git, elan, Python 3.12 and [Lean 4.33.1](lean-toolchain). Keep [lake-manifest.json](lake-manifest.json) pinned, including Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. The first build needs network access and space for dependencies.
 
 ```sh
 ulimit -s 65536
 lake exe cache get
 lake build Paper287
-lake env lean -s65536 audit/Paper287Audit.lean
-lake env leanchecker --verbose Paper287.Finite
+python3.12 -B tools/check_paper.py --jobs 2
 ```
 
-Read [Paper287/Finite.lean](Paper287/Finite.lean). The audit prints both signatures and the axiom lists. The [recorded output](audit/Paper287Types.txt) lists `propext`, `Classical.choice` and `Quot.sound`. The paper target imports only the needed part of the historical code.
+The [main entry point](Paper287.lean) covers Sections 1–5. The appendix target adds a larger historical dependency graph. To include it, run
+
+```sh
+lake build Paper287.Parity
+python3.12 -B tools/check_paper.py --parity-only
+```
+
+After both builds, `--with-parity` checks all 16 modules in one run. The checker verifies the printed types and axioms of 133 public theorem declarations and replays each module in the kernel. See [selected output](evidence/extended-checks.txt) and [scope of the verification](docs/VERIFICATION.md). These declarations include elementary lemmas and conditional implications.
 
 ## Check the numerical examples
 

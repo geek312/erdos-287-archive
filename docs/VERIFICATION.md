@@ -1,6 +1,18 @@
 # Verification record
 
-## Final manuscript · 29 December 2026
+## Extended formalization · 29 December 2026
+
+The [release check](../evidence/extended-checks.txt) ran on Linux using the pinned Lean 4.33.1 and Mathlib. The paper target and the appendix target built together (9,315 Lake jobs including dependencies). Existing dependency objects were available, including historical parity modules. Each of the 16 modules under `Paper287/` was kernel-replayed. The project and the selected companion proofs passed. The historical code emits linter warnings. The check does not replay every imported dependency or establish the analytic hypotheses of implications.
+
+| Probe | Theorem declarations | Exact types and axiom lists |
+| --- | ---: | --- |
+| [Original interface](../audit/Paper287Audit.lean) | 2 | [Original types](../audit/Paper287Types.txt) |
+| [Sections 1–5, additions](../audit/ExtendedAudit.lean) | 126 | [Extended types](../audit/ExtendedTypes.txt) |
+| [Appendix A.3](../audit/ParityAudit.lean) | 5 | [Parity types](../audit/ParityTypes.txt) |
+
+The combined logical dependencies were `propext`, `Classical.choice` and `Quot.sound`. The original two signatures agreed byte for byte with the first release. The 133 declarations include intermediate results. [The statement guide](COVERAGE.md) indicates where external hypotheses remain. The checks below document the earlier snapshot. In particular, `tools/replay.py` retains its historical scope. Use [the new check](../tools/check_paper.py) to cover the extended proofs.
+
+## Initial companion release · 29 December 2026
 
 The [statement guide](COVERAGE.md) links the numbered results in the paper to their Lean statements and records the additional hypotheses. [Selected output](../evidence/final-checks.txt) lists the checks for this release.
 

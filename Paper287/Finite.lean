@@ -1,4 +1,4 @@
-import Erdos287.Scheme2ParityLock
+import Paper287.Walls
 
 /-! Exact finite identities for the domain walls and the odd free-site construction.
 All harmonic sums use rational arithmetic. -/
@@ -24,55 +24,13 @@ theorem domain_walls {A : Finset ℕ} (h : IsExceptionalSet A) :
     intro n hn
     have g := A.min'_le n hn
     exact mem_Ioc.mpr ⟨by omega, A.le_max' n hn⟩
-  have wsub : W ⊆ A.erase M := by
-    intro n hn
-    obtain ⟨ha,hb⟩ := mem_filter.mp hn
-    have lo : n + 1 ≤ M := A.le_max' _ hb
-    exact mem_erase.mpr ⟨by omega, ha⟩
-  have bmem (n : ℕ) (hn : n ∈ B) : L + 1 < n ∧ n ≤ M ∧ n ∉ A := by
-    obtain ⟨hn',ha⟩ := mem_sdiff.mp hn
-    obtain ⟨g,f⟩ := mem_Ioc.mp hn'
-    have ne : n ≠ A.min' h.nonempty := fun e => ha (e.symm ▸ A.min'_mem h.nonempty)
-    exact ⟨by omega, f, ha⟩
-  have shift : (∑ n ∈ B, (1 : ℚ) / ((n : ℚ) - 1)) =
-      ∑ n ∈ A.erase M \ W, (1 : ℚ) / n := by
-    refine sum_bij (fun n _ => n - 1) ?_ ?_ ?_ ?_
-    · intro n hn
-      obtain ⟨a,b,c⟩ := bmem n hn
-      have ne : n - 1 + 1 ∉ A := by rwa [Nat.sub_add_cancel (by omega)]
-      have ha := (h.gap_le_two (n-1) (by omega) (show n - 1 < M by omega)).resolve_right ne
-      exact mem_sdiff.mpr ⟨mem_erase.mpr ⟨by omega,ha⟩, fun hw => ne (mem_filter.mp hw).2⟩
-    · intro i hi j hj e
-      have ai := (bmem i hi).1
-      have aj := (bmem j hj).1
-      omega
-    · intro i hi
-      obtain ⟨hi',hw⟩ := mem_sdiff.mp hi
-      obtain ⟨ne,ha⟩ := mem_erase.mp hi'
-      obtain ⟨a,b⟩ := mem_Ioc.mp (cover ha)
-      have no : i + 1 ∉ A := fun hnext => hw (mem_filter.mpr ⟨ha,hnext⟩)
-      exact ⟨i+1, mem_sdiff.mpr ⟨mem_Ioc.mpr ⟨by omega,by omega⟩,no⟩,by omega⟩
-    · intro n hn
-      have a := (bmem n hn).1
-      rw [Nat.cast_sub (show 1 ≤ n by omega), Nat.cast_one]
-  have first : (∑ n ∈ W, (1 : ℚ) / n) + (∑ n ∈ B, (1 : ℚ) / ((n : ℚ) - 1)) =
-      1 - 1 / (M : ℚ) := by
-    rw [shift, add_comm, sum_sdiff wsub, sum_erase_eq_sub (show M ∈ A from A.max'_mem _),
-      h.sum_inv_eq_one]
-  refine ⟨first, ?_⟩
-  have split : (∑ n ∈ B, (1 : ℚ) / ((n : ℚ) * (n - 1))) =
-      (∑ n ∈ B, (1 : ℚ) / ((n : ℚ) - 1)) - (∑ n ∈ B, (1 : ℚ) / n) := by
-    rw [← sum_sub_distrib]
-    refine sum_congr rfl fun n hn => ?_
-    have an := (bmem n hn).1
-    have p : (1 : ℚ) < n := by exact_mod_cast (show 1 < n by omega)
-    have a : 0 < (n : ℚ) := by linarith
-    have b : 0 < (n : ℚ) - 1 := by linarith
-    field_simp
-    ring
-  have mass : (∑ n ∈ B, (1 : ℚ) / n) = (∑ n ∈ Ioc L M, (1 : ℚ) / n) - 1 := by
-    rw [show B = Ioc L M \ A from rfl, sum_sdiff_eq_sub cover, h.sum_inv_eq_one]
-  rw [split, mass]
+  have cv : Cover L M A :=
+    ⟨cover, amin ▸ A.min'_mem h.nonempty, A.max'_mem _,
+      fun n hn hm => h.gap_le_two n (by omega) hm⟩
+  obtain ⟨one,two⟩ := domain_walls_general cv
+  rw [h.sum_inv_eq_one] at one two
+  refine ⟨one, ?_⟩
+  dsimp [W, B]
   linarith
 
 /-- Section 4, Proposition 4.1(ii). Further deletions at eligible odd sites preserve both endpoints

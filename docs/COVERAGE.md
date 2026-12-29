@@ -1,21 +1,37 @@
 # Guide to the proofs and calculations
 
-Numbers refer to Junlong Xing, *Reciprocal sums with denominator gaps at most two: Exact rates, prime congruences and Erdős Problem #287*, December 2026. Section 6.3 of the paper points to this archive.
+References follow Junlong Xing, *Reciprocal sums with denominator gaps at most two: Exact rates, prime congruences and Erdős Problem #287*, December 2026. The extended manuscript keeps the numbering of the original release. Use [the exact statements](../audit/ExtendedTypes.txt), [the original two declarations](../audit/Paper287Types.txt) and [the appendix statements](../audit/ParityTypes.txt) to check all quantifiers.
 
-## Direct formalizations
+## Section 2. Walls and prime windows
 
-Both statements in [Paper287/Finite.lean](../Paper287/Finite.lean) use rational sums. Their [printed types and axiom lists](../audit/Paper287Types.txt) give the exact hypotheses. The only reported logical dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+**Theorem 1.5(i), Lemma 2.1 and (2.1).** [Walls](../Paper287/Walls.lean) proves that `Cover` expresses (1.2), then proves both identities for arbitrary reciprocal mass. The first identity uses the bijection between omitted sites and occupied sites followed by an omission. The second retains the exact correction, whose upper bound telescopes. `wall_ceiling` includes the logarithmic lower comparison at mass one. `no_large_prime_multiple` works for any set of positive denominators up to $M$ with mass one and $M>44$, without a spacing condition. [Finite](../Paper287/Finite.lean) keeps the original unit-mass interface.
 
-**Theorem 1.5(i), unit-mass specialization.** `Paper287.domain_walls` assumes `Erdos287.IsExceptionalSet A`. Put $L=\min A-1$, $M=\max A$, $B_A=(L,M]\setminus A$ and $W=\{n:n,n+1\in A\}$. It proves both identities at $R(A)=1$, including
+**Theorem 1.5(ii).** Let $b$ count starts in $(M/4,M]$ with fewer than $t$ primes in the next $h$ sites, $r$ count occupied prime or twice-prime sites in the upper half and $w$ count walls there. [Windows](../Paper287/Windows.lean) proves the unconditional finite inequality
 
 $$
-\sum_{n\in W}\frac1n+\sum_{n\in B_A}\frac1{n(n-1)}
-=2-\sum_{L<n\le M}\frac1n-\frac1M.
+tM\le 4thw+t(8b+4h+2)+4hr.
 $$
 
-The paper also proves the identities at general mass. That extension and the robust short-interval estimate in Theorem 1.5(ii) are paper arguments.
+Each window without a wall contains a fully occupied parity class. Every site occurs in at most $h$ windows. [Quarter](../Paper287/Quarter.lean) transfers those estimates to the asymptotic conclusions, with the single-scale input made precise in [Scale](../Paper287/Scale.lean). For $1/20<s<\min(1,1/20+\varepsilon)$, `PrimeInput s c` asks that $b=o(M)$ at $h=\lceil M^s\rceil$, $t=\lceil c M^s/\log M\rceil$ for a fixed $c>0$. Under this input and $r\log M=o(M)$, `walls_power` gives both estimates for every constant below $1/4$. With unit mass, `ratio_power` gives the power saving with coefficient $1/32$. The [Jia estimate](https://doi.org/10.4064/aa-76-1-21-84) that supplies the prime counts remains external to Lean. No effective onset is claimed.
 
-**Proposition 4.1(ii), finite implication.** `Paper287.free_bits` assumes $L+1<M$, isolated forbidden sites $B$ missing the endpoints, and a given set $U$ of odd interior sites outside $B$ and both shifts. Removing $U$ from $S=(L,M]\setminus B$ preserves both endpoints and coverage of every adjacent pair. The remaining sum is one precisely when $R(U)=R(S)-1$. This implication does not construct $U$ or supply a counting result.
+## Section 3. Sparse odd denominators
+
+[Completion](../Paper287/Completion.lean) proves the finite arithmetic in Lemma 3.3. For each base $m$, one prime power fails to divide $m$ times the nearest integer to $h/m$. All candidates for that power are then exceptional. Counting these incidences gives the energy lower bound assuming explicit candidate counts, divisor and size bounds. [Tilted](../Paper287/Tilted.lean) proves existence and uniqueness of the central tilt with its bound, the no-wrap argument and the exact entropy-normalized Fourier inversion for the rational target. **Theorem 1.1 is incomplete.** The smooth and shifted counting estimates, verification of the candidate bounds for this reservoir and the uniform analytic local limit argument remain on paper.
+
+## Section 4. Independent sets and pressure
+
+* **Proposition 4.1.** [Chains](../Paper287/Chains.lean) gives the admissible-set description, separation and coverage by maximal runs, frozen factor, and ordered matrix product over each run for commutative semiring weights. [Finite](../Paper287/Finite.lean) proves the endpoint, gap and mass statements for any eligible odd deletion set, as required in part (ii).
+* **Proposition 4.2.** [Pressure](../Paper287/Pressure.lean) proves both finite cumulant identities, positivity of the variance when a positive free site exists, and a unique finite tilt for targets strictly between zero and a feasible mass. [Thermodynamic](../Paper287/Thermodynamic.lean) proves the locally uniform order-zero estimate by comparing monotone transfer products to their Perron factors, and the pressure limit for arbitrary sparse frozen sets. Uniform derivative convergence for orders one and two, the limiting second derivative formula and the limiting saddle point remain on paper.
+
+## Section 5. From weighted solutions to near-unit sums
+
+**Theorems 1.2 and 1.3.** [Rounded](../Paper287/Rounded.lean) uses the paper's actual integer cutoffs and odd lcm. `paper_inclusion` proves the inclusion in the unweighted family for all sufficiently large $M$, uniformly in $L$ and $B$. This includes the strict $M/Q_Y$ error and every required modular reciprocal sum. [Transfer](../Paper287/Transfer.lean) supplies the pressure limit in `unweighted_of_weighted`. At a specified tilt $b$, the remaining hypotheses are eventual nonemptiness of the weighted family and its claimed exponential rate.
+
+The same file proves the finite concentration and counting estimates. `bulk_of_reservoir` separates the clearing budget and final lattice hit from the entropy argument. Its $R$ denotes the smooth odd reservoir and $T$ includes compulsory omissions. `sparse_rates` yields both rates assuming sparsity, the explicit bulk conditions and tilt, mean and window limits. Verification of those hypotheses for the four stages, the density assertions and the full weighted count remain open in this formalization. No exact unweighted solution is constructed.
+
+**Proposition 5.3.** [Fourier](../Paper287/Fourier.lean) proves inversion, the absolute cosine-product discrepancy bound, and coverage of all residues from a separated-phase count $K$ with $2K\tau^2>\log q$. Eligibility, cardinality and uniform phase estimates for the particular cofactor set still require the paper's argument.
+
+**Proposition 5.5.** [Layers](../Paper287/Layers.lean) proves the phase identity, disjointness, denominator criterion and prime cutoff. [LayerDensity](../Paper287/LayerDensity.lean) proves that the covered proportion tends to $\log 2$ for fixed $C>0$ and $\rho>1$ using the [archived Mertens development](../Erdos287PrimeTheory/Vendor/RoughNormalization.lean). The illustrative examples in §5.4 are checked separately.
 
 ## The finite interval in (1.4)
 
@@ -29,16 +45,10 @@ See the [ladder instructions](../verification/ladder/README.md) and [printed sta
 
 **Upper bound, Lean 4.35.0.** [Peng's paper](https://hexagonmath.org/pdf/2612.00039v1) distinguishes the 26-group analytic argument from the 145-group formal argument. [Application3011.lean](../verification/classical/Application3011.lean) imports a port of the lower certificate and uses the 145-group upper cutoff. `Erdos287.FiniteCriterion.interval3011` gives the interval, and `Erdos287.FiniteCriterion.criterion3011` reduces the original statement to emptiness of the survivor set. The [reproduction instructions](../verification/classical/README.md) use a separate pinned checkout. The remaining set has not been exhaustively tested.
 
-## Analytic scope
+## Appendix A
 
-| Paper location | Related material | Limits of the evidence |
-| --- | --- | --- |
-| §2, parity and prime intervals | [Parity lock](../Erdos287/Scheme2ParityLock.lean) and [envelope](../Erdos287/Scheme3EnvelopeAndPrimePowers.lean) | The formal implications take prime supply as input. The paper applies [Jia](https://doi.org/10.4064/aa-76-1-21-84) to a class allowing exceptions. |
-| §3, Theorem 1.1 | Sparse odd smooth denominators | The local limit estimate with shifted deletions is proved on paper. |
-| §4, pressure and entropy | [Dimer quadrature](../tools/dimer.py), Table 1 | The numerical integration illustrates the limiting tilt. Proposition 4.2 and the entropy argument are analytic. |
-| §5, Theorems 1.2 and 1.3 | [Short-cofactor examples](../tools/phase.py), §5.4 | Theorem 1.2 counts near-unit sums with true congruences through $M/(\log M)^6$. Theorem 1.3 uses exact equality for perturbed weights. Its construction, including Proposition 5.3, is a paper proof. The four unfiltered examples illustrate phases only. |
-| Appendix A.1–A.2 | [Grouped Gram inequality](../verification/Scheme13GroupGram.lean) and [sparse rigidity](../Erdos287/Scheme19SparseRigidity.lean) | The grouped obstruction assumes the stated inequalities. The short-convolution estimate is an analytic argument with ineffective constants. |
-| Appendix A.3 | [Shifted primes](../Erdos287PrimeTheory/ChenMobius287.lean), [parity identities](../Erdos287PrimeTheory/ParityModelObstruction.lean), [moving intervals](../Erdos287PrimeTheory/Scheme18UnconditionalMobius.lean) | [MovingIntervals](../Erdos287PrimeTheory/Scheme17MovingInputs.lean) uses an upper endpoint at most $N$. The paper extends the normalized estimate to $2N$ for each fixed $0<\theta<1$. Table 2 and the enclosure (A.3) concern the sieve functional. |
-| Appendix A.4 | [Co-subset sparsity](../Erdos287/Scheme19CoSubsetSparsity.lean) and [coupling](../Erdos287/Scheme19ThreeTierCoupling.lean) | The collision, energy and denominator comparisons are scoped to the specified tests. Table 3 compares illustrative sizes. |
+* A.1–A.2. The [grouped Gram estimate](../verification/Scheme13GroupGram.lean) and [sparse rigidity](../Erdos287/Scheme19SparseRigidity.lean) are related results with their own inputs. The twisted variance proof is analytic.
+* A.3. [Parity](../Paper287/Parity.lean) proves the finite residual identity, the normalization change from $N$ to $2N$, and (A.4) with constant four for integer endpoints through $2N$, for every real $A_0>0$ and fixed $0<\theta<1$. It also proves failure at $\theta=1$ for every $A_0>1$ by taking $d=N$ prime. This uses the historical [unconditional interval theorem](../Erdos287PrimeTheory/Scheme18UnconditionalMobius.lean) and [parity identities](../Erdos287PrimeTheory/ParityModelObstruction.lean). It does not cover all the linear sieve estimates preceding the proposition.
+* A.4. The [co-subset sparsity](../Erdos287/Scheme19CoSubsetSparsity.lean) and [coupling](../Erdos287/Scheme19ThreeTierCoupling.lean) modules address particular tests. Table 3 illustrates comparison sizes.
 
-[Verification record](VERIFICATION.md) distinguishes this release's checks from historical replays. [Numerical methods](NUMERICS.md) explains rounding and model assumptions.
+[Verification record](VERIFICATION.md) identifies fresh kernel checks and cached dependencies. [Numerical methods](NUMERICS.md) describes the independent calculations.

@@ -1,0 +1,24 @@
+Lean 4.33.1, Linux, 29 December 2026
+lake build Paper287 Paper287.Parity
+Build completed successfully (9315 jobs).
+python3.12 -B tools/check_paper.py --jobs 4 --with-parity
+PASS signatures Paper287 2 Classical.choice, Quot.sound, propext
+PASS signatures Parity 5 Classical.choice, Quot.sound, propext
+PASS signatures Extended 126 Classical.choice, Quot.sound, propext
+PASS kernel Paper287.Chains
+PASS kernel Paper287.Completion
+PASS kernel Paper287.Finite
+PASS kernel Paper287.Fourier
+PASS kernel Paper287.LayerDensity
+PASS kernel Paper287.Layers
+PASS kernel Paper287.Parity
+PASS kernel Paper287.Pressure
+PASS kernel Paper287.Quarter
+PASS kernel Paper287.Rounded
+PASS kernel Paper287.Scale
+PASS kernel Paper287.Thermodynamic
+PASS kernel Paper287.Tilted
+PASS kernel Paper287.Transfer
+PASS kernel Paper287.Walls
+PASS kernel Paper287.Windows
+PASS 133 public theorem declarations, 16 module replays

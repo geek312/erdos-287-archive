@@ -1,0 +1,48 @@
+'Paper287.Parity.residual_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Parity.residual_identity : ∀ {ι : Type u_1} (S : Finset ℕ) (C : ℝ) (N : ℕ) (w : ℕ → ℝ) (R : ℝ) (J : Finset ι)
+  (E : ι → ℝ),
+  (Erdos287PrimeTheory.Fusion.mass S C N fun m => w m * ↑(ArithmeticFunction.moebius m)) = R + ∑ j ∈ J, E j →
+    (Erdos287PrimeTheory.Fusion.mass S C N w -
+          Erdos287PrimeTheory.Fusion.mass S C N fun m =>
+            Erdos287PrimeTheory.Fusion.ind (Erdos287PrimeTheory.Fusion.triple N m)) -
+        R =
+      ∑ j ∈ J, E j
+'Paper287.Parity.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Parity.rescale : ∀ (c : ℝ) {N : ℕ},
+  2 ≤ N →
+    ∀ (d l u : ℕ),
+      Erdos287PrimeTheory.Fusion.movingError c N d l u =
+        Real.log ↑(2 * N) / Real.log ↑N * Erdos287PrimeTheory.Fusion.movingError c (2 * N) d l u
+'Paper287.Parity.moving_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Parity.moving_twice : ∀ {c : ℝ},
+  Erdos287PrimeTheory.Fusion.MovingIntervals c →
+    ∀ {θ : ℝ},
+      0 < θ →
+        θ < 1 →
+          ∀ {a : ℝ},
+            0 < a →
+              ∀ᶠ (N : ℕ) in Filter.atTop,
+                ∀ d ∈ Erdos287PrimeTheory.Fusion.moduli θ N,
+                  ∀ (l u : ℕ),
+                    l ≤ u →
+                      u ≤ 2 * N → |Erdos287PrimeTheory.Fusion.movingError c N d l u| * ↑d * Real.log ↑N ^ a ≤ 4 * ↑N
+'Paper287.Parity.parity_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Parity.parity_model : ∀ {θ a : ℝ},
+  0 < θ →
+    θ < 1 →
+      0 < a →
+        ∀ᶠ (N : ℕ) in Filter.atTop,
+          ∀ d ∈ Erdos287PrimeTheory.Fusion.moduli θ N,
+            ∀ (l u : ℕ),
+              l ≤ u →
+                u ≤ 2 * N →
+                  |Erdos287PrimeTheory.Fusion.movingError ErdosSeriesLimit.twinPrimeConstant N d l u| * ↑d *
+                      Real.log ↑N ^ a ≤
+                    4 * ↑N
+'Paper287.Parity.endpoint_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Parity.endpoint_failure : ∀ (c : ℝ) {a : ℝ},
+  1 < a →
+    ∀ (K : ℝ) (N₀ : ℕ),
+      ∃ N ≥ N₀,
+        N ∈ Erdos287PrimeTheory.Fusion.moduli 1 N ∧
+          K * ↑N < |Erdos287PrimeTheory.Fusion.movingError c N N 0 N| * ↑N * Real.log ↑N ^ a

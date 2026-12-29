@@ -1,0 +1,765 @@
+'Paper287.Chains.mem_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Chains.mem_deletions : ∀ {D S : Finset ℕ}, D ∈ Paper287.Chains.deletions S ↔ D ⊆ S ∧ ∀ n ∈ D, n + 1 ∉ D
+'Paper287.Chains.Z_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Chains.Z_empty : ∀ {R : Type u_1} [inst : CommSemiring R] (u : ℕ → R), Paper287.Chains.Z u ∅ = 1
+'Paper287.Chains.Z_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Chains.Z_step : ∀ {R : Type u_1} [inst : CommSemiring R] (u : ℕ → R) {a b : ℕ},
+  a < b →
+    Paper287.Chains.Z u (Finset.Ico a b) =
+      Paper287.Chains.Z u (Finset.Ico (a + 1) b) + u a * Paper287.Chains.Z u (Finset.Ico (a + 2) b)
+'Paper287.Chains.transfer_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Chains.transfer_vec : ∀ {R : Type u_1} [inst : CommSemiring R] (u : ℕ → R) (a k : ℕ),
+  (Paper287.Chains.transfer u a k).mulVec ![1, 1] =
+    ![Paper287.Chains.Z u (Finset.Ico a (a + k)), Paper287.Chains.Z u (Finset.Ico (a + 1) (a + k))]
+'Paper287.Chains.transfer_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Chains.transfer_interval : ∀ {R : Type u_1} [inst : CommSemiring R] (u : ℕ → R) {a b : ℕ},
+  a ≤ b → Paper287.Chains.Z u (Finset.Ico a b) = ![1, 0] ⬝ᵥ (Paper287.Chains.transfer u a (b - a)).mulVec ![1, 1]
+'Paper287.Chains.Z_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Chains.Z_union : ∀ {R : Type u_1} [inst : CommSemiring R] (u : ℕ → R) {S T : Finset ℕ},
+  Paper287.Chains.Separated S T → Paper287.Chains.Z u (S ∪ T) = Paper287.Chains.Z u S * Paper287.Chains.Z u T
+'Paper287.Chains.run_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Chains.run_subset : ∀ (S : Finset ℕ) (a : ℕ), Paper287.Chains.run S a ⊆ S
+'Paper287.Chains.runs_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Chains.runs_separated : ∀ {S : Finset ℕ} {a b : ℕ},
+  a ∈ Paper287.Chains.starts S →
+    b ∈ Paper287.Chains.starts S → a ≠ b → Paper287.Chains.Separated (Paper287.Chains.run S a) (Paper287.Chains.run S b)
+'Paper287.Chains.runs_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Chains.runs_cover : ∀ (S : Finset ℕ), (Paper287.Chains.starts S).biUnion (Paper287.Chains.run S) = S
+'Paper287.Chains.Z_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Chains.Z_runs : ∀ {R : Type u_1} [inst : CommSemiring R] (u : ℕ → R) (S : Finset ℕ),
+  Paper287.Chains.Z u S =
+    ∏ a ∈ Paper287.Chains.starts S,
+      ![1, 0] ⬝ᵥ (Paper287.Chains.transfer u a (Paper287.Chains.stop S a - a)).mulVec ![1, 1]
+'Paper287.Chains.mem_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Chains.mem_admissible : ∀ {L M : ℕ} {F B A : Finset ℕ},
+  F ⊆ Finset.Ioc L M →
+    B ⊆ F →
+      L + 1 ∈ F →
+        M ∈ F →
+          L + 1 ∉ B →
+            M ∉ B →
+              (A ∈ Paper287.Chains.admissible (Finset.Ioc L M) F B ↔
+                A ⊆ Finset.Ioc L M ∧
+                  Disjoint B A ∧ F \ B ⊆ A ∧ L + 1 ∈ A ∧ M ∈ A ∧ ∀ (n : ℕ), L + 1 ≤ n → n < M → n ∈ A ∨ n + 1 ∈ A)
+'Paper287.Chains.frozen_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Chains.frozen_factor : ∀ {R : Type u_1} [inst : CommSemiring R] (u : ℕ → R) {I F B : Finset ℕ},
+  F ⊆ I →
+    B ⊆ F →
+      (∀ n ∈ B, n + 1 ∉ B) →
+        Paper287.Chains.Separated B (I \ F) →
+          ∑ A ∈ Paper287.Chains.admissible I F B, ∏ n ∈ I \ A, u n = (∏ n ∈ B, u n) * Paper287.Chains.Z u (I \ F)
+'Paper287.Chains.chain_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Chains.chain_factorization : ∀ {R : Type u_1} [inst : CommSemiring R] (u : ℕ → R) {L M : ℕ} {F B : Finset ℕ},
+  F ⊆ Finset.Ioc L M →
+    B ⊆ F →
+      (∀ n ∈ B, n + 1 ∉ B) →
+        (∀ n ∈ B, ∀ m ∈ Finset.Ioc L M, m + 1 = n ∨ n + 1 = m → m ∈ F) →
+          have I := Finset.Ioc L M;
+          have S := I \ F;
+          ∑ A ∈ Paper287.Chains.admissible I F B, ∏ n ∈ I \ A, u n =
+            (∏ n ∈ B, u n) *
+              ∏ a ∈ Paper287.Chains.starts S,
+                ![1, 0] ⬝ᵥ (Paper287.Chains.transfer u a (Paper287.Chains.stop S a - a)).mulVec ![1, 1]
+'Paper287.Completion.nearest_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Completion.nearest_between : ∀ {h : ℤ} {m Q : ℕ},
+  0 < m →
+    m < 2 * h.natAbs →
+      2 * h.natAbs ≤ Q → 0 < m * Paper287.Completion.nearest h m ∧ m * Paper287.Completion.nearest h m < Q
+'Paper287.Completion.divides_nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Completion.divides_nearest : ∀ {h : ℤ} {m n : ℕ} {D : ℝ},
+  0 < m →
+    0 < n →
+      m ∣ n →
+        0 < D →
+          ↑n ≤ ↑m * D → Paper287.Layers.phaseDist (↑h / ↑n) < 1 / (4 * D) → n ∣ m * Paper287.Completion.nearest h m
+'Paper287.Completion.missing_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Completion.missing_power : ∀ {h : ℤ} {m Q : ℕ},
+  0 < m →
+    m < 2 * h.natAbs →
+      2 * h.natAbs ≤ Q → ∃ q, Nat.Prime q ∧ q ∣ Q ∧ ¬q ^ Q.factorization q ∣ m * Paper287.Completion.nearest h m
+'Paper287.Completion.many_bad_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Completion.many_bad_multiples : ∀ {h : ℤ} {m Q K : ℕ} {D : ℝ} {S B : Finset ℕ},
+  0 < D →
+    0 < m →
+      m < 2 * h.natAbs →
+        2 * h.natAbs ≤ Q →
+          (∀ (q : ℕ), Nat.Prime q → q ∣ Q → K ≤ (Paper287.Completion.candidates (S ∪ B) D Q m q).card) →
+            K ≤ {x ∈ B ∪ Paper287.Completion.bad S h D | m ∣ x}.card
+'Paper287.Completion.completion_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Completion.completion_count : ∀ {h : ℤ} {Q K t : ℕ} {D : ℝ} {S B T : Finset ℕ},
+  0 < D →
+    (∀ m ∈ T, 0 < m ∧ m < 2 * h.natAbs) →
+      2 * h.natAbs ≤ Q →
+        (∀ m ∈ T, ∀ (q : ℕ), Nat.Prime q → q ∣ Q → K ≤ (Paper287.Completion.candidates (S ∪ B) D Q m q).card) →
+          (∀ n ∈ S ∪ B, n ≠ 0 ∧ n.divisors.card ≤ t) → T.card * K ≤ (B.card + (Paper287.Completion.bad S h D).card) * t
+'Paper287.Completion.card_bad_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Completion.card_bad_le : ∀ {D : ℝ},
+  0 < D → ∀ (S : Finset ℕ) (h : ℤ), ↑(Paper287.Completion.bad S h D).card ≤ 16 * D ^ 2 * Paper287.Completion.energy S h
+'Paper287.Completion.energy_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Completion.energy_lower_bound : ∀ {h : ℤ} {Q K t : ℕ} {D b : ℝ} {S B T : Finset ℕ},
+  0 < D →
+    0 < t →
+      (∀ m ∈ T, 0 < m ∧ m < 2 * h.natAbs) →
+        2 * h.natAbs ≤ Q →
+          (∀ m ∈ T, ∀ (q : ℕ), Nat.Prime q → q ∣ Q → K ≤ (Paper287.Completion.candidates (S ∪ B) D Q m q).card) →
+            (∀ n ∈ S ∪ B, n ≠ 0 ∧ n.divisors.card ≤ t) →
+              (↑B.card + 16 * D ^ 2 * b) * ↑t ≤ ↑T.card * ↑K → b ≤ Paper287.Completion.energy S h
+'Paper287.Completion.high_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Completion.high_frequency : ∀ {h : ℤ} {Q K t : ℕ} {D : ℝ} {S B T : Finset ℕ} {L Y : ℕ} {κ : ℝ},
+  Q = (Finset.filter Odd (Finset.Icc 1 Y)).lcm id →
+    0 < D →
+      0 < t →
+        (∀ m ∈ T, 0 < m ∧ m ≤ L) →
+          L < 2 * h.natAbs →
+            2 * h.natAbs ≤ Q →
+              (∀ m ∈ T,
+                  ∀ (q : ℕ), Nat.Prime q → Odd q → q ≤ Y → K ≤ (Paper287.Completion.candidates (S ∪ B) D Q m q).card) →
+                (∀ n ∈ S ∪ B, n ≠ 0 ∧ n.divisors.card ≤ t) →
+                  (↑B.card + 16 * D ^ 2 * (Real.log ↑Q / (4 * κ))) * ↑t ≤ ↑T.card * ↑K →
+                    Real.log ↑Q / (4 * κ) ≤ Paper287.Completion.energy S h
+'Paper287.Fourier.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Fourier.inversion : ∀ {q : ℕ} [inst : NeZero q] (D : Finset ℕ) (v : ℕ → ZMod q) (b : ZMod q),
+  ∑ h, Paper287.Fourier.term D v b h = ↑q * ↑(Paper287.Fourier.count D v b)
+'Paper287.Fourier.norm_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Fourier.norm_term : ∀ {q : ℕ} [inst : NeZero q] (D : Finset ℕ) (v : ℕ → ZMod q) (b h : ZMod q),
+  ‖Paper287.Fourier.term D v b h‖ = 2 ^ D.card * Paper287.Fourier.response D v h
+'Paper287.Fourier.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Fourier.discrepancy : ∀ {q : ℕ} [inst : NeZero q] (D : Finset ℕ) (v : ℕ → ZMod q) (b : ZMod q),
+  |↑q * ↑(Paper287.Fourier.count D v b) - 2 ^ D.card| ≤ 2 ^ D.card * Paper287.Fourier.leakage D v
+'Paper287.Fourier.all_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Fourier.all_targets : ∀ {q : ℕ} [inst : NeZero q] (D : Finset ℕ) (v : ℕ → ZMod q),
+  Paper287.Fourier.leakage D v < 1 → ∀ (b : ZMod q), ∃ E ⊆ D, ∑ n ∈ E, v n = b
+'Paper287.Fourier.cosine_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Fourier.cosine_decay : ∀ {x : ℝ},
+  0 ≤ x → x ≤ 1 → |Real.cos (Real.pi * x)| ≤ Real.exp (-2 * Min.min x (1 - x) ^ 2)
+'Paper287.Fourier.response_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Fourier.response_le : ∀ {q : ℕ} [NeZero q] (D : Finset ℕ) (v : ℕ → ZMod q) (h : ZMod q),
+  Paper287.Fourier.response D v h ≤ Real.exp (-2 * Paper287.Fourier.energy D v h)
+'Paper287.Fourier.leakage_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Fourier.leakage_le : ∀ {q : ℕ} [inst : NeZero q] {D : Finset ℕ} {v : ℕ → ZMod q} {E : ℝ},
+  (∀ (h : ZMod q), h ≠ 0 → E ≤ Paper287.Fourier.energy D v h) → Paper287.Fourier.leakage D v ≤ ↑q * Real.exp (-2 * E)
+'Paper287.Fourier.inverse_subset_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Fourier.inverse_subset_sums : ∀ {q : ℕ} [NeZero q] {D : Finset ℕ} {τ K : ℝ},
+  0 ≤ τ →
+    (∀ (h : ZMod q), h ≠ 0 → ∃ G ⊆ D, K ≤ ↑G.card ∧ ∀ m ∈ G, τ ≤ Paper287.Fourier.distance (h * (↑m)⁻¹)) →
+      Real.log ↑q < 2 * (K * τ ^ 2) → ∀ (b : ZMod q), ∃ E ⊆ D, ∑ m ∈ E, (↑m)⁻¹ = b
+'Paper287.Layers.mem_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Layers.mem_band : ∀ {C x : ℝ},
+  0 < C → 1 < x → ∀ {p : ℕ}, p ∈ Paper287.Layers.band C x ↔ Nat.Prime p ∧ √x < ↑p ∧ ↑p ≤ x / (C * Real.log x)
+'Paper287.Layers.reciprocal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Layers.reciprocal_limit : ∀ {C : ℝ},
+  0 < C → Filter.Tendsto (fun x => ∑ p ∈ Paper287.Layers.band C x, 1 / ↑p) Filter.atTop (nhds (Real.log 2))
+'Paper287.Layers.coveredProportion_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Layers.coveredProportion_tendsto : ∀ {C ρ : ℝ},
+  0 < C → 1 < ρ → Filter.Tendsto (Paper287.Layers.coveredProportion C ρ) Filter.atTop (nhds (Real.log 2))
+'Paper287.Layers.phase_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Layers.phase_identity : ∀ {p m : ℕ},
+  Nat.Prime p →
+    0 < m →
+      ¬p ∣ m →
+        ∀ {a r : ℤ},
+          ↑m ∣ a + r * ↑p →
+            Paper287.Layers.phaseDist (↑(↑a * (↑m)⁻¹).val / ↑p) = Paper287.Layers.phaseDist (↑r / ↑m + ↑a / (↑m * ↑p))
+'Paper287.Layers.mem_cofactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Layers.mem_cofactors : ∀ {A : Finset ℕ} {p m : ℕ}, 0 < p → (m ∈ Paper287.Layers.cofactors A p ↔ p * m ∈ A)
+'Paper287.Layers.mass_cofactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Layers.mass_cofactors : ∀ {p : ℕ} (A : Finset ℕ),
+  0 < p → Paper287.Layers.mass (Paper287.Layers.cofactors A p) = ↑p * Paper287.Layers.mass (Paper287.Layers.sites A p)
+'Paper287.Layers.coprime_commonDen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Layers.coprime_commonDen : ∀ {A : Finset ℕ} {M p q : ℕ},
+  A ⊆ Finset.Ioc 0 M → M < p * p → Nat.Prime q → M < q * q → q.Coprime (Paper287.Layers.commonDen A p)
+'Paper287.Layers.denominator_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Layers.denominator_criterion : ∀ {A : Finset ℕ} {M p : ℕ},
+  A ⊆ Finset.Ioc 0 M →
+    Nat.Prime p →
+      M < p * p →
+        (p.Coprime (Paper287.Layers.mass (Paper287.Layers.sites A p)).den ↔
+          ∃ c, Paper287.Layers.mass (Paper287.Layers.cofactors A p) = ↑c * ↑p / ↑(Paper287.Layers.commonDen A p))
+'Paper287.Layers.denominator_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Layers.denominator_cutoff : ∀ {A : Finset ℕ} {M p q : ℕ},
+  A ⊆ Finset.Ioc 0 M →
+    Nat.Prime p →
+      M < p * p →
+        p.Coprime (Paper287.Layers.mass (Paper287.Layers.sites A p)).den →
+          Nat.Prime q → M < q * q → ¬q ∣ (Paper287.Layers.mass (Paper287.Layers.sites A p)).den
+'Paper287.Layers.disjoint_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Layers.disjoint_sites : ∀ {A : Finset ℕ} {M p q : ℕ},
+  A ⊆ Finset.Ioc 0 M →
+    Nat.Prime p →
+      M < p * p → Nat.Prime q → M < q * q → p ≠ q → Disjoint (Paper287.Layers.sites A p) (Paper287.Layers.sites A q)
+'Paper287.Layers.card_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Layers.card_sites : ∀ {p : ℕ} (L M : ℕ),
+  0 < p → (Paper287.Layers.sites (Finset.Ioc L M) p).card = M / p - L / p
+'Paper287.Layers.coverage_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Layers.coverage_error : ∀ {L M : ℕ},
+  L ≤ M →
+    ∀ (P : Finset ℕ),
+      (∀ p ∈ P, Nat.Prime p ∧ M < p * p) →
+        |↑(P.biUnion (Paper287.Layers.sites (Finset.Ioc L M))).card - (↑M - ↑L) * ∑ p ∈ P, 1 / ↑p| ≤ ↑P.card
+'Paper287.Pressure.partition_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Pressure.partition_eq_sum : ∀ (S : Finset ℕ) (M : ℕ) (b : ℝ),
+  Paper287.Pressure.partition S M b = ∑ D ∈ Paper287.Chains.deletions S, Real.exp (-b * ↑M * Paper287.Pressure.mass D)
+'Paper287.Pressure.partition_eq_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Pressure.partition_eq_Z : ∀ (S : Finset ℕ) (M : ℕ) (b : ℝ),
+  Paper287.Pressure.partition S M b = Paper287.Chains.Z (fun n => Real.exp (-b * ↑M / ↑n)) S
+'Paper287.Pressure.partition_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Pressure.partition_pos : ∀ (S : Finset ℕ) (M : ℕ) (b : ℝ), 0 < Paper287.Pressure.partition S M b
+'Paper287.Pressure.pressure_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Pressure.pressure_deriv : ∀ (S : Finset ℕ) (M : ℕ) (b : ℝ),
+  0 < M → HasDerivAt (Paper287.Pressure.pressure S M) (-Paper287.Pressure.mean S M b) b
+'Paper287.Pressure.variance_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Pressure.variance_eq : ∀ (S : Finset ℕ) (M : ℕ) (b : ℝ),
+  Paper287.Pressure.variance S M b =
+    Paper287.Pressure.moment S M (fun D => Paper287.Pressure.mass D ^ 2) b / Paper287.Pressure.partition S M b -
+      Paper287.Pressure.mean S M b ^ 2
+'Paper287.Pressure.mean_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Pressure.mean_deriv : ∀ (S : Finset ℕ) (M : ℕ) (b : ℝ),
+  HasDerivAt (Paper287.Pressure.mean S M) (-↑M * Paper287.Pressure.variance S M b) b
+'Paper287.Pressure.finite_cumulants' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Pressure.finite_cumulants : ∀ (S : Finset ℕ) (M : ℕ) (b : ℝ),
+  0 < M →
+    -deriv (Paper287.Pressure.pressure S M) b = Paper287.Pressure.mean S M b ∧
+      deriv (deriv (Paper287.Pressure.pressure S M)) b = ↑M * Paper287.Pressure.variance S M b
+'Paper287.Pressure.variance_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Pressure.variance_pos : ∀ (S : Finset ℕ) (M : ℕ) (b : ℝ),
+  (∃ n ∈ S, 0 < n) → 0 < Paper287.Pressure.variance S M b
+'Paper287.Pressure.pressure_second_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Pressure.pressure_second_pos : ∀ (S : Finset ℕ) (M : ℕ) (b : ℝ),
+  0 < M → (∃ n ∈ S, 0 < n) → 0 < deriv (deriv (Paper287.Pressure.pressure S M)) b
+'Paper287.Pressure.chain_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Pressure.chain_count : ∀ (M L : ℕ) (F : Finset ℕ),
+  (Paper287.Chains.starts (Finset.Ioc L M \ F)).card ≤ F.card + 1
+'Paper287.Pressure.mean_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Pressure.mean_strictAnti : ∀ (S : Finset ℕ) (M : ℕ),
+  0 < M → (∃ n ∈ S, 0 < n) → StrictAnti (Paper287.Pressure.mean S M)
+'Paper287.Pressure.tilt_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Pressure.tilt_estimate : ∀ (S : Finset ℕ) (M : ℕ) (b : ℝ) {E : Finset ℕ},
+  E ∈ Paper287.Chains.deletions S →
+    b * ↑M * (Paper287.Pressure.mean S M b - Paper287.Pressure.mass E) ≤ ↑(Paper287.Chains.deletions S).card
+'Paper287.Pressure.finite_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Pressure.finite_tilt : ∀ (S : Finset ℕ) (M : ℕ),
+  0 < M →
+    (∃ n ∈ S, 0 < n) →
+      ∀ {t : ℝ},
+        0 < t →
+          ∀ {E : Finset ℕ},
+            E ∈ Paper287.Chains.deletions S → t < Paper287.Pressure.mass E → ∃! b, Paper287.Pressure.mean S M b = t
+'Paper287.quarter_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.quarter_asymptotic : ∀ {h t : ℕ → ℕ} {C : ℝ},
+  Paper287.ShortSupply h t C →
+    ∀ (A : ℕ → Finset ℕ),
+      (Paper287.Sublinear fun M => Real.log ↑M * ↑(Paper287.exceptions M (A M)).card) →
+        ∀ {c : ℝ},
+          c < 1 / 4 →
+            ∀ᶠ (M : ℕ) in Filter.atTop,
+              ∀ (L : ℕ),
+                Paper287.Cover L M (A M) →
+                  2 * L < M →
+                    ∀ (H : ℝ),
+                      ↑(h M) ≤ H →
+                        c * ↑M ≤ H * ↑(Paper287.highWalls M (A M)).card ∧
+                          ∑ n ∈ Finset.Ioc L M, 1 / ↑n + 1 / ↑M + c / H ≤ 2 * ∑ n ∈ A M, 1 / ↑n
+'Paper287.exceptional_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.exceptional_ratio : ∀ {h t : ℕ → ℕ} {C : ℝ},
+  Paper287.ShortSupply h t C →
+    ∀ᶠ (M : ℕ) in Filter.atTop,
+      ∀ (L : ℕ) (A : Finset ℕ),
+        0 < L →
+          Paper287.Cover L M A → ∑ n ∈ A, 1 / ↑n = 1 → ∀ (H : ℝ), ↑(h M) ≤ H → ↑M / ↑L ≤ Real.exp 2 * (1 - 1 / (32 * H))
+'Paper287.Rounded.oddLcm_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Rounded.oddLcm_valid : ∀ (Y : ℕ),
+  0 < Paper287.Rounded.oddLcm Y ∧ ∀ (q : ℕ), Nat.Prime q → Y < q → ¬q ∣ Paper287.Rounded.oddLcm Y
+'Paper287.Rounded.weight_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Rounded.weight_error : ∀ {M X Q n : ℕ},
+  0 < Q → 0 < n → 0 ≤ 1 / ↑n - Paper287.Rounded.weight M X Q n ∧ 1 / ↑n - Paper287.Rounded.weight M X Q n < 1 / ↑Q
+'Paper287.Rounded.total_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Rounded.total_error : ∀ {M X Q : ℕ} {A : Finset ℕ},
+  0 < Q →
+    A ⊆ Finset.Icc 1 M →
+      ∑ n ∈ A, Paper287.Rounded.weight M X Q n = 1 → 0 ≤ ∑ n ∈ A, 1 / ↑n - 1 ∧ ∑ n ∈ A, 1 / ↑n - 1 < ↑A.card / ↑Q
+'Paper287.Rounded.exact_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Rounded.exact_multiple : ∀ {M X q m : ℕ},
+  Nat.Prime q → M < q ^ 2 → q ≤ X → 0 < q * m → q * m ≤ M → Paper287.Rounded.ExactSite M X (q * m)
+'Paper287.Rounded.mem_cofactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Rounded.mem_cofactors : ∀ {A : Finset ℕ} {q m : ℕ}, 0 < q → (m ∈ Paper287.Rounded.cofactors A q ↔ q * m ∈ A)
+'Paper287.Rounded.true_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Rounded.true_congruence : ∀ {M X Q q : ℕ} {A : Finset ℕ},
+  Nat.Prime q →
+    M < q ^ 2 →
+      q ≤ X →
+        ¬q ∣ Q →
+          A ⊆ Finset.Icc 1 M →
+            ∑ n ∈ A, Paper287.Rounded.weight M X Q n = 1 → ∑ m ∈ Paper287.Rounded.cofactors A q, (↑m)⁻¹ = 0
+'Paper287.Rounded.weighted_imp_nearUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Rounded.weighted_imp_nearUnit : ∀ {L M X Y : ℕ} {A : Finset ℕ},
+  Y ^ 2 ≤ M →
+    A ⊆ Finset.Ioc L M →
+      ∑ n ∈ A, Paper287.Rounded.weight M X (Paper287.Rounded.oddLcm Y) n = 1 → Paper287.Rounded.NearUnit M X Y A
+'Paper287.Rounded.family_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Rounded.family_inclusion : ∀ {L M X Y : ℕ} {B : Finset ℕ},
+  Y ^ 2 ≤ M → Paper287.Rounded.weighted L M X Y B ⊆ Paper287.Rounded.unweighted L M X Y
+'Paper287.Rounded.family_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Rounded.family_card_le : ∀ {L M X Y : ℕ} {B : Finset ℕ},
+  Y ^ 2 ≤ M → (Paper287.Rounded.weighted L M X Y B).card ≤ (Paper287.Rounded.unweighted L M X Y).card
+'Paper287.Rounded.partition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Rounded.partition_bound : ∀ (L M X Y : ℕ) (b : ℝ),
+  ↑(Paper287.Rounded.unweighted L M X Y).card *
+      Real.exp
+        (-b * ↑M * (Paper287.Rounded.mass (Finset.Ioc L M) - 1) - |b| * ↑M * (↑M / ↑(Paper287.Rounded.oddLcm Y))) ≤
+    Paper287.Rounded.partition L M b
+'Paper287.Rounded.log_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Rounded.log_card_bound : ∀ {L M X Y : ℕ} (b : ℝ),
+  0 < M →
+    (Paper287.Rounded.unweighted L M X Y).Nonempty →
+      Real.log ↑(Paper287.Rounded.unweighted L M X Y).card / ↑M ≤
+        Real.log (Paper287.Rounded.partition L M b) / ↑M + b * (Paper287.Rounded.mass (Finset.Ioc L M) - 1) +
+          |b| * (↑M / ↑(Paper287.Rounded.oddLcm Y))
+'Paper287.Rounded.mass_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Rounded.mass_tendsto : ∀ {ρ : ℝ},
+  1 < ρ →
+    Filter.Tendsto (fun M => Paper287.Rounded.mass (Finset.Ioc (Paper287.Rounded.lower ρ M) M)) Filter.atTop
+      (nhds (Real.log ρ))
+'Paper287.Rounded.rate_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Rounded.rate_transfer : ∀ {ρ b P : ℝ},
+  1 < ρ →
+    ∀ (X Y : ℕ → ℕ) (B : ℕ → Finset ℕ),
+      (∀ᶠ (M : ℕ) in Filter.atTop, Y M ^ 2 ≤ M) →
+        Filter.Tendsto (fun M => ↑M / ↑(Paper287.Rounded.oddLcm (Y M))) Filter.atTop (nhds 0) →
+          (∀ᶠ (M : ℕ) in Filter.atTop,
+              (Paper287.Rounded.weighted (Paper287.Rounded.lower ρ M) M (X M) (Y M) (B M)).Nonempty) →
+            Filter.Tendsto
+                (fun M =>
+                  Real.log ↑(Paper287.Rounded.weighted (Paper287.Rounded.lower ρ M) M (X M) (Y M) (B M)).card / ↑M)
+                Filter.atTop (nhds (P + b * (Real.log ρ - 1))) →
+              Filter.Tendsto (fun M => Real.log (Paper287.Rounded.partition (Paper287.Rounded.lower ρ M) M b) / ↑M)
+                  Filter.atTop (nhds P) →
+                Filter.Tendsto
+                  (fun M =>
+                    Real.log ↑(Paper287.Rounded.unweighted (Paper287.Rounded.lower ρ M) M (X M) (Y M)).card / ↑M)
+                  Filter.atTop (nhds (P + b * (Real.log ρ - 1)))
+'Paper287.Rounded.two_pow_le_oddLcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Rounded.two_pow_le_oddLcm : ∀ {Y : ℕ}, 0 < Y → 2 ^ Y ≤ (Y + 1) * (Y * Paper287.Rounded.oddLcm Y)
+'Paper287.Rounded.oddLcm_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Rounded.oddLcm_large : ∀ {Y M : ℕ},
+  2 ≤ M → 8 * Real.log ↑M ≤ ↑Y → Y ^ 2 ≤ M → M ^ 2 ≤ Paper287.Rounded.oddLcm Y
+'Paper287.Rounded.paperY_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Rounded.paperY_bounds : ∀ᶠ (M : ℕ) in Filter.atTop,
+  Paper287.Rounded.paperY M ^ 2 ≤ M ∧ M ^ 2 ≤ Paper287.Rounded.oddLcm (Paper287.Rounded.paperY M)
+'Paper287.Rounded.paper_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Rounded.paper_grid : Filter.Tendsto (fun M => ↑M / ↑(Paper287.Rounded.oddLcm (Paper287.Rounded.paperY M)))
+  Filter.atTop (nhds 0)
+'Paper287.Rounded.paper_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Rounded.paper_inclusion : ∀ᶠ (M : ℕ) in Filter.atTop,
+  ∀ (L : ℕ) (B : Finset ℕ),
+    Paper287.Rounded.weighted L M (Paper287.Rounded.paperX M) (Paper287.Rounded.paperY M) B ⊆
+      Paper287.Rounded.unweighted L M (Paper287.Rounded.paperX M) (Paper287.Rounded.paperY M)
+'Paper287.Rounded.paper_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Rounded.paper_rate : ∀ {ρ b P : ℝ},
+  1 < ρ →
+    ∀ (B : ℕ → Finset ℕ),
+      (∀ᶠ (M : ℕ) in Filter.atTop,
+          (Paper287.Rounded.weighted (Paper287.Rounded.lower ρ M) M (Paper287.Rounded.paperX M)
+              (Paper287.Rounded.paperY M) (B M)).Nonempty) →
+        Filter.Tendsto
+            (fun M =>
+              Real.log
+                  ↑(Paper287.Rounded.weighted (Paper287.Rounded.lower ρ M) M (Paper287.Rounded.paperX M)
+                        (Paper287.Rounded.paperY M) (B M)).card /
+                ↑M)
+            Filter.atTop (nhds (P + b * (Real.log ρ - 1))) →
+          Filter.Tendsto (fun M => Real.log (Paper287.Rounded.partition (Paper287.Rounded.lower ρ M) M b) / ↑M)
+              Filter.atTop (nhds P) →
+            Filter.Tendsto
+              (fun M =>
+                Real.log
+                    ↑(Paper287.Rounded.unweighted (Paper287.Rounded.lower ρ M) M (Paper287.Rounded.paperX M)
+                          (Paper287.Rounded.paperY M)).card /
+                  ↑M)
+              Filter.atTop (nhds (P + b * (Real.log ρ - 1)))
+'Paper287.PrimeInput.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.PrimeInput.supply : ∀ {s c : ℝ},
+  Paper287.PrimeInput s c →
+    0 < s → s < 1 → 0 < c → Paper287.ShortSupply (Paper287.lengthAt s) (Paper287.thresholdAt s c) (2 / c)
+'Paper287.walls_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.walls_power : ∀ {s c ε : ℝ},
+  Paper287.PrimeInput s c →
+    0 < s →
+      s < 1 →
+        0 < c →
+          s < 1 / 20 + ε →
+            ∀ (A : ℕ → Finset ℕ),
+              (Paper287.Sublinear fun M => Real.log ↑M * ↑(Paper287.exceptions M (A M)).card) →
+                ∀ {a : ℝ},
+                  a < 1 / 4 →
+                    ∀ᶠ (M : ℕ) in Filter.atTop,
+                      ∀ (L : ℕ),
+                        Paper287.Cover L M (A M) →
+                          2 * L < M →
+                            have H := ↑(Paper287.lengthAt (1 / 20 + ε) M);
+                            a * ↑M ≤ H * ↑(Paper287.highWalls M (A M)).card ∧
+                              ∑ n ∈ Finset.Ioc L M, 1 / ↑n + 1 / ↑M + a / H ≤ 2 * ∑ n ∈ A M, 1 / ↑n
+'Paper287.ratio_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.ratio_power : ∀ {s c ε : ℝ},
+  Paper287.PrimeInput s c →
+    0 < s →
+      s < 1 →
+        0 < c →
+          s < 1 / 20 + ε →
+            ∀ᶠ (M : ℕ) in Filter.atTop,
+              ∀ (L : ℕ) (A : Finset ℕ),
+                0 < L →
+                  Paper287.Cover L M A →
+                    ∑ n ∈ A, 1 / ↑n = 1 → ↑M / ↑L ≤ Real.exp 2 * (1 - 1 / 32 * ↑M ^ (-(1 / 20 + ε)))
+'Paper287.Thermodynamic.mu_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Thermodynamic.mu_ge : ∀ {v : ℝ}, 0 ≤ v → 1 ≤ Paper287.Thermodynamic.mu v
+'Paper287.Thermodynamic.mu_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Thermodynamic.mu_mono : Monotone Paper287.Thermodynamic.mu
+'Paper287.Thermodynamic.mu_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Thermodynamic.mu_eq : ∀ {v : ℝ}, 0 ≤ v → Paper287.Thermodynamic.mu v * (Paper287.Thermodynamic.mu v - 1) = v
+'Paper287.Thermodynamic.interval_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Thermodynamic.interval_comparison : ∀ (u : ℕ → ℝ),
+  (∀ (n : ℕ), 0 < u n) →
+    ∀ {l : ℕ} {C : ℝ},
+      (∀ n ≥ l, Paper287.Thermodynamic.mu (u n) ≤ C) →
+        MonotoneOn u (Set.Ici l) ∨ AntitoneOn u (Set.Ici l) →
+          ∀ (a b : ℕ),
+            l ≤ a →
+              |Real.log (Paper287.Chains.Z u (Finset.Ico a b)) -
+                    ∑ n ∈ Finset.Ico a b, Real.log (Paper287.Thermodynamic.mu (u n))| ≤
+                Real.log C
+'Paper287.Thermodynamic.discrete_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Thermodynamic.discrete_comparison : ∀ (u : ℕ → ℝ),
+  (∀ (n : ℕ), 0 < u n) →
+    ∀ {l : ℕ} {C : ℝ},
+      (∀ n ≥ l, Paper287.Thermodynamic.mu (u n) ≤ C) →
+        MonotoneOn u (Set.Ici l) ∨ AntitoneOn u (Set.Ici l) →
+          ∀ (S : Finset ℕ),
+            (∀ n ∈ S, l ≤ n) →
+              |Real.log (Paper287.Chains.Z u S) - ∑ n ∈ S, Real.log (Paper287.Thermodynamic.mu (u n))| ≤
+                ↑(Paper287.Chains.starts S).card * Real.log C
+'Paper287.Thermodynamic.pressure_discretization' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Thermodynamic.pressure_discretization : ∀ {b d B : ℝ} {L M : ℕ},
+  L ≤ M →
+    0 < M →
+      0 < d →
+        d ≤ ↑L / ↑M →
+          |b| ≤ B →
+            ∀ (F : Finset ℕ),
+              |Paper287.Pressure.pressure (Finset.Ioc L M \ F) M b - Paper287.Thermodynamic.limit (↑L / ↑M) b| ≤
+                (2 * ↑F.card + 2) / ↑M * Real.log (Paper287.Thermodynamic.mu (Real.exp (B / d)))
+'Paper287.Thermodynamic.pressure_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Thermodynamic.pressure_error : ∀ {c d b B : ℝ} {L M : ℕ},
+  L ≤ M →
+    0 < M →
+      0 < d →
+        d ≤ c →
+          c ≤ 1 →
+            d ≤ ↑L / ↑M →
+              |b| ≤ B →
+                ∀ (F : Finset ℕ),
+                  |Paper287.Pressure.pressure (Finset.Ioc L M \ F) M b - Paper287.Thermodynamic.limit c b| ≤
+                    ((2 * ↑F.card + 2) / ↑M + |↑L / ↑M - c|) * Real.log (Paper287.Thermodynamic.mu (Real.exp (B / d)))
+'Paper287.Thermodynamic.pressure_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Thermodynamic.pressure_limit : ∀ {c : ℝ},
+  0 < c →
+    c < 1 →
+      ∀ (b : ℝ) (L : ℕ → ℕ),
+        Filter.Tendsto (fun M => ↑(L M) / ↑M) Filter.atTop (nhds c) →
+          ∀ (F : ℕ → Finset ℕ),
+            Filter.Tendsto (fun M => ↑(F M).card / ↑M) Filter.atTop (nhds 0) →
+              Filter.Tendsto (fun M => Paper287.Pressure.pressure (Finset.Ioc (L M) M \ F M) M b) Filter.atTop
+                (nhds (Paper287.Thermodynamic.limit c b))
+'Paper287.Tilted.grid_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Tilted.grid_mass : ∀ {Q : ℕ} {U : Finset ℕ},
+  (∀ n ∈ U, n ∣ Q) → ↑(Paper287.Tilted.grid Q U) = ↑Q * Paper287.Layers.mass U
+'Paper287.Tilted.no_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Tilted.no_wrap : ∀ {Q : ℕ} [NeZero Q] {S U : Finset ℕ} {T : ℚ} {b : ℕ},
+  (∀ n ∈ S, n ∣ Q) →
+    Paper287.Layers.mass S < 1 →
+      T ≤ Paper287.Layers.mass S → ↑b = ↑Q * T → U ⊆ S → (↑(Paper287.Tilted.grid Q U) = ↑b ↔ Paper287.Layers.mass U = T)
+'Paper287.Tilted.prob_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Tilted.prob_eq : ∀ (α : ℝ) (n : ℕ), Paper287.Tilted.prob α n = (1 + Real.exp (α / ↑n))⁻¹
+'Paper287.Tilted.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Tilted.inversion : ∀ {Q : ℕ} [inst : NeZero Q] {S : Finset ℕ} {T : ℚ} {b : ℕ},
+  (∀ n ∈ S, n ∣ Q) →
+    Paper287.Layers.mass S < 1 →
+      T ≤ Paper287.Layers.mass S →
+        ↑b = ↑Q * T →
+          ∀ (α : ℝ),
+            ↑(Real.exp (-α * ↑T)) * ↑(Paper287.Tilted.solutions S T).card =
+              ↑(Paper287.Tilted.partition S α) / ↑Q * ∑ h, Paper287.Tilted.response S α b h
+'Paper287.Tilted.entropy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Tilted.entropy_identity : ∀ (S : Finset ℕ) (α : ℝ) (T : ℚ),
+  ∑ n ∈ S, Paper287.Tilted.prob α n / ↑n = ↑T →
+    Real.log (Real.exp (α * ↑T) * Paper287.Tilted.partition S α) =
+      ∑ n ∈ S, Paper287.Tilted.binaryEntropy (Paper287.Tilted.prob α n)
+'Paper287.Tilted.entropy_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Tilted.entropy_inversion : ∀ {Q : ℕ} [inst : NeZero Q] {S : Finset ℕ} {T : ℚ} {b : ℕ},
+  (∀ n ∈ S, n ∣ Q) →
+    Paper287.Layers.mass S < 1 →
+      T ≤ Paper287.Layers.mass S →
+        ↑b = ↑Q * T →
+          ∀ (α : ℝ),
+            ∑ n ∈ S, Paper287.Tilted.prob α n / ↑n = ↑T →
+              ↑(Paper287.Tilted.solutions S T).card =
+                ↑(Real.exp (∑ n ∈ S, Paper287.Tilted.binaryEntropy (Paper287.Tilted.prob α n))) / ↑Q *
+                  ∑ h, Paper287.Tilted.response S α b h
+'Paper287.Tilted.strictAnti_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Tilted.strictAnti_mean : ∀ {S : Finset ℕ}, S.Nonempty → (∀ n ∈ S, 0 < n) → StrictAnti (Paper287.Tilted.mean S)
+'Paper287.Tilted.unique_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Tilted.unique_tilt : ∀ {S : Finset ℕ} {T : ℚ} {M : ℕ},
+  S.Nonempty →
+    S ⊆ Finset.Ioc 0 M →
+      ↑(Paper287.Layers.mass S) / 4 ≤ ↑T →
+        ↑T ≤ 3 * ↑(Paper287.Layers.mass S) / 4 →
+          ∃ α, |α| ≤ ↑M * Real.log 3 ∧ Paper287.Tilted.mean S α = ↑T ∧ ∀ (β : ℝ), Paper287.Tilted.mean S β = ↑T → β = α
+'Paper287.Transfer.independent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Transfer.independent_eq : ∀ (L M : ℕ),
+  Paper287.Rounded.independent L M = Paper287.Chains.deletions (Finset.Ioc L M \ {L + 1, M})
+'Paper287.Transfer.mass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Transfer.mass_eq : ∀ (D : Finset ℕ), Paper287.Rounded.mass D = Paper287.Pressure.mass D
+'Paper287.Transfer.partition_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Transfer.partition_eq : ∀ (L M : ℕ) (b : ℝ),
+  Paper287.Rounded.partition L M b = Paper287.Pressure.partition (Finset.Ioc L M \ {L + 1, M}) M b
+'Paper287.Transfer.lower_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Transfer.lower_ratio : ∀ {ρ : ℝ},
+  1 < ρ → Filter.Tendsto (fun M => ↑(Paper287.Rounded.lower ρ M) / ↑M) Filter.atTop (nhds ρ⁻¹)
+'Paper287.Transfer.endpoints_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.Transfer.endpoints_sparse : ∀ (L : ℕ → ℕ),
+  Filter.Tendsto (fun M => ↑{L M + 1, M}.card / ↑M) Filter.atTop (nhds 0)
+'Paper287.Transfer.typical_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Transfer.typical_weight : ∀ {S : Finset ℕ} {M : ℕ} {b δ : ℝ},
+  0 < δ →
+    2 * Paper287.Pressure.variance S M b ≤ δ ^ 2 →
+      Paper287.Pressure.partition S M b / 2 ≤ ∑ D ∈ Paper287.Transfer.typical S M b δ, Paper287.Pressure.weight M b D
+'Paper287.Transfer.typical_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Transfer.typical_count : ∀ {S : Finset ℕ} {M : ℕ} {b δ : ℝ},
+  0 < δ →
+    2 * Paper287.Pressure.variance S M b ≤ δ ^ 2 →
+      Paper287.Pressure.partition S M b / 2 ≤
+        ↑(Paper287.Transfer.typical S M b δ).card * Real.exp (-b * ↑M * Paper287.Pressure.mean S M b + |b| * ↑M * δ)
+'Paper287.Transfer.recover_bulk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Transfer.recover_bulk : ∀ {L M X Y : ℕ} {S T B D : Finset ℕ},
+  L < M →
+    S ⊆ Finset.Ioo (L + 1) M →
+      T ⊆ Finset.Ioo (L + 1) M →
+        Paper287.Chains.Separated S T →
+          D ∈ Paper287.Chains.deletions S →
+            Paper287.Transfer.Fillable L M X Y B T D → ∃ A ∈ Paper287.Rounded.weighted L M X Y B, S \ A = D
+'Paper287.Transfer.card_weighted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Transfer.card_weighted_lower : ∀ {L M X Y : ℕ} {S T B : Finset ℕ} {b δ : ℝ},
+  L < M →
+    S ⊆ Finset.Ioo (L + 1) M →
+      T ⊆ Finset.Ioo (L + 1) M →
+        Paper287.Chains.Separated S T →
+          (∀ D ∈ Paper287.Transfer.typical S M b δ, Paper287.Transfer.Fillable L M X Y B T D) →
+            (Paper287.Transfer.typical S M b δ).card ≤ (Paper287.Rounded.weighted L M X Y B).card
+'Paper287.Transfer.entropy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Transfer.entropy_lower : ∀ {L M X Y : ℕ} {S T B : Finset ℕ} {b δ : ℝ},
+  L < M →
+    S ⊆ Finset.Ioo (L + 1) M →
+      T ⊆ Finset.Ioo (L + 1) M →
+        Paper287.Chains.Separated S T →
+          (∀ D ∈ Paper287.Transfer.typical S M b δ, Paper287.Transfer.Fillable L M X Y B T D) →
+            0 < δ →
+              2 * Paper287.Pressure.variance S M b ≤ δ ^ 2 →
+                (Paper287.Rounded.weighted L M X Y B).Nonempty ∧
+                  Paper287.Pressure.pressure S M b + b * Paper287.Pressure.mean S M b - |b| * δ - Real.log 2 / ↑M ≤
+                    Real.log ↑(Paper287.Rounded.weighted L M X Y B).card / ↑M
+'Paper287.Transfer.pressure_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Transfer.pressure_shift : ∀ {M L : ℕ} {S : Finset ℕ},
+  0 < M →
+    S ⊆ Finset.Ioc L M →
+      ∀ (b t : ℝ),
+        Paper287.Pressure.pressure S M b - |t - b| * Paper287.Rounded.mass (Finset.Ioc L M) ≤
+          Paper287.Pressure.pressure S M t
+'Paper287.Transfer.rates_of_bulk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Transfer.rates_of_bulk : ∀ {ρ b P : ℝ},
+  1 < ρ →
+    ∀ (S T B : ℕ → Finset ℕ) (t δ : ℕ → ℝ),
+      (∀ᶠ (M : ℕ) in Filter.atTop,
+          Paper287.Transfer.Bulk (Paper287.Rounded.lower ρ M) M (Paper287.Rounded.paperX M) (Paper287.Rounded.paperY M)
+            (S M) (T M) (B M) (t M) (δ M)) →
+        Filter.Tendsto t Filter.atTop (nhds b) →
+          Filter.Tendsto (fun M => Paper287.Pressure.mean (S M) M (t M)) Filter.atTop (nhds (Real.log ρ - 1)) →
+            Filter.Tendsto δ Filter.atTop (nhds 0) →
+              Filter.Tendsto (fun M => Paper287.Pressure.pressure (S M) M b) Filter.atTop (nhds P) →
+                Filter.Tendsto
+                    (fun M =>
+                      Paper287.Pressure.pressure
+                        (Finset.Ioc (Paper287.Rounded.lower ρ M) M \ {Paper287.Rounded.lower ρ M + 1, M}) M b)
+                    Filter.atTop (nhds P) →
+                  Filter.Tendsto
+                      (fun M =>
+                        Real.log
+                            ↑(Paper287.Rounded.weighted (Paper287.Rounded.lower ρ M) M (Paper287.Rounded.paperX M)
+                                  (Paper287.Rounded.paperY M) (B M)).card /
+                          ↑M)
+                      Filter.atTop (nhds (P + b * (Real.log ρ - 1))) ∧
+                    Filter.Tendsto
+                      (fun M =>
+                        Real.log
+                            ↑(Paper287.Rounded.unweighted (Paper287.Rounded.lower ρ M) M (Paper287.Rounded.paperX M)
+                                  (Paper287.Rounded.paperY M)).card /
+                          ↑M)
+                      Filter.atTop (nhds (P + b * (Real.log ρ - 1)))
+'Paper287.Transfer.rounding_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Transfer.rounding_cost : ∀ {M X Y : ℕ} {D : Finset ℕ},
+  D ⊆ Finset.Icc 1 M →
+    0 ≤ Paper287.Pressure.mass D - ↑(Paper287.Transfer.W M X Y D) ∧
+      Paper287.Pressure.mass D - ↑(Paper287.Transfer.W M X Y D) ≤ ↑M / ↑(Paper287.Rounded.oddLcm Y)
+'Paper287.Transfer.typical_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Transfer.typical_residual : ∀ {L M X Y : ℕ} {S B D : Finset ℕ} {t : ℝ} {H : ℚ},
+  S ⊆ Finset.Ioo (L + 1) M →
+    ↑M / ↑(Paper287.Rounded.oddLcm Y) ≤ H / 80 →
+      Paper287.Pressure.mean S M t = ↑(Paper287.Transfer.W M X Y (Finset.Ioc L M \ B)) - 1 - ↑H / 2 →
+        D ∈ Paper287.Transfer.typical S M t (↑H / 80) → |Paper287.Transfer.residual L M X Y B D - H / 2| ≤ H / 40
+'Paper287.Transfer.fill_of_cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Transfer.fill_of_cleared : ∀ {L M X Y : ℕ} {B T D R : Finset ℕ} {H : ℚ},
+  B ⊆ Finset.Ioc L M →
+    0 < H →
+      |Paper287.Transfer.residual L M X Y B D - H / 2| ≤ H / 40 →
+        Paper287.Transfer.Cleared M X Y B T R H (Paper287.Transfer.residual L M X Y B D) →
+          (∀ n ∈ R, Paper287.Rounded.ExactSite M X n) →
+            Paper287.Transfer.Hits Y R H → Paper287.Transfer.Fillable L M X Y B T D
+'Paper287.Transfer.bulk_of_reservoir' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Transfer.bulk_of_reservoir : ∀ {L M X Y : ℕ} {S T B R : Finset ℕ} {H : ℚ} {t : ℝ},
+  L < M →
+    S ⊆ Finset.Ioo (L + 1) M →
+      T ⊆ Finset.Ioo (L + 1) M →
+        Paper287.Chains.Separated S T →
+          B ⊆ Finset.Ioc L M →
+            0 < H →
+              ↑M / ↑(Paper287.Rounded.oddLcm Y) ≤ H / 80 →
+                Paper287.Pressure.mean S M t = ↑(Paper287.Transfer.W M X Y (Finset.Ioc L M \ B)) - 1 - ↑H / 2 →
+                  2 * Paper287.Pressure.variance S M t ≤ (↑H / 80) ^ 2 →
+                    (∀ D ∈ Paper287.Chains.deletions S,
+                        |Paper287.Transfer.residual L M X Y B D - H / 2| ≤ H / 40 →
+                          Paper287.Transfer.Cleared M X Y B T R H (Paper287.Transfer.residual L M X Y B D)) →
+                      (∀ n ∈ R, Paper287.Rounded.ExactSite M X n) →
+                        Paper287.Transfer.Hits Y R H → Paper287.Transfer.Bulk L M X Y S T B t (↑H / 80)
+'Paper287.Transfer.endpoint_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Transfer.endpoint_pressure : ∀ {ρ : ℝ},
+  1 < ρ →
+    ∀ (b : ℝ),
+      Filter.Tendsto
+        (fun M =>
+          Paper287.Pressure.pressure (Finset.Ioc (Paper287.Rounded.lower ρ M) M \ {Paper287.Rounded.lower ρ M + 1, M}) M
+            b)
+        Filter.atTop (nhds (Paper287.Thermodynamic.limit ρ⁻¹ b))
+'Paper287.Transfer.unweighted_of_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Transfer.unweighted_of_weighted : ∀ {ρ b : ℝ},
+  1 < ρ →
+    ∀ (B : ℕ → Finset ℕ),
+      (∀ᶠ (M : ℕ) in Filter.atTop,
+          (Paper287.Rounded.weighted (Paper287.Rounded.lower ρ M) M (Paper287.Rounded.paperX M)
+              (Paper287.Rounded.paperY M) (B M)).Nonempty) →
+        Filter.Tendsto
+            (fun M =>
+              Real.log
+                  ↑(Paper287.Rounded.weighted (Paper287.Rounded.lower ρ M) M (Paper287.Rounded.paperX M)
+                        (Paper287.Rounded.paperY M) (B M)).card /
+                ↑M)
+            Filter.atTop (nhds (Paper287.Transfer.entropy ρ b)) →
+          Filter.Tendsto
+            (fun M =>
+              Real.log
+                  ↑(Paper287.Rounded.unweighted (Paper287.Rounded.lower ρ M) M (Paper287.Rounded.paperX M)
+                        (Paper287.Rounded.paperY M)).card /
+                ↑M)
+            Filter.atTop (nhds (Paper287.Transfer.entropy ρ b))
+'Paper287.Transfer.sparse_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.Transfer.sparse_rates : ∀ {ρ b : ℝ},
+  1 < ρ →
+    ∀ (F T B : ℕ → Finset ℕ) (t δ : ℕ → ℝ),
+      Filter.Tendsto (fun M => ↑(F M).card / ↑M) Filter.atTop (nhds 0) →
+        (∀ᶠ (M : ℕ) in Filter.atTop,
+            Paper287.Transfer.Bulk (Paper287.Rounded.lower ρ M) M (Paper287.Rounded.paperX M)
+              (Paper287.Rounded.paperY M) (Finset.Ioc (Paper287.Rounded.lower ρ M) M \ F M) (T M) (B M) (t M) (δ M)) →
+          Filter.Tendsto t Filter.atTop (nhds b) →
+            Filter.Tendsto (fun M => Paper287.Pressure.mean (Finset.Ioc (Paper287.Rounded.lower ρ M) M \ F M) M (t M))
+                Filter.atTop (nhds (Real.log ρ - 1)) →
+              Filter.Tendsto δ Filter.atTop (nhds 0) →
+                Filter.Tendsto
+                    (fun M =>
+                      Real.log
+                          ↑(Paper287.Rounded.weighted (Paper287.Rounded.lower ρ M) M (Paper287.Rounded.paperX M)
+                                (Paper287.Rounded.paperY M) (B M)).card /
+                        ↑M)
+                    Filter.atTop (nhds (Paper287.Transfer.entropy ρ b)) ∧
+                  Filter.Tendsto
+                    (fun M =>
+                      Real.log
+                          ↑(Paper287.Rounded.unweighted (Paper287.Rounded.lower ρ M) M (Paper287.Rounded.paperX M)
+                                (Paper287.Rounded.paperY M)).card /
+                        ↑M)
+                    Filter.atTop (nhds (Paper287.Transfer.entropy ρ b))
+'Paper287.cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.cover_iff : ∀ {L M : ℕ} {A : Finset ℕ},
+  A ⊆ Finset.Ioc L M →
+    L + 1 ≤ M →
+      (Paper287.Cover L M A ↔
+        L + 1 ∉ Finset.Ioc L M \ A ∧ M ∉ Finset.Ioc L M \ A ∧ ∀ n ∈ Finset.Ioc L M \ A, n + 1 ∉ Finset.Ioc L M \ A)
+'Paper287.domain_walls_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.domain_walls_general : ∀ {L M : ℕ} {A : Finset ℕ},
+  Paper287.Cover L M A →
+    have B := Finset.Ioc L M \ A;
+    have W := Erdos287.Scheme2.unitStepFinset A;
+    ∑ n ∈ W, 1 / ↑n + ∑ n ∈ B, 1 / (↑n - 1) = ∑ n ∈ A, 1 / ↑n - 1 / ↑M ∧
+      2 * ∑ n ∈ A, 1 / ↑n = ∑ n ∈ Finset.Ioc L M, 1 / ↑n + 1 / ↑M + ∑ n ∈ W, 1 / ↑n + ∑ n ∈ B, 1 / (↑n * (↑n - 1))
+'Paper287.no_large_prime_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.no_large_prime_multiple : ∀ {M : ℕ} {A : Finset ℕ},
+  44 < M → A ⊆ Finset.Ioc 0 M → ∑ n ∈ A, 1 / ↑n = 1 → ∀ {q : ℕ}, Nat.Prime q → M < 4 * q → ∀ n ∈ A, ¬q ∣ n
+'Paper287.wall_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.wall_mass : ∀ {L M : ℕ} {A : Finset ℕ},
+  Paper287.Cover L M A →
+    ∀ {W : Finset ℕ},
+      W ⊆ Erdos287.Scheme2.unitStepFinset A → ∑ n ∈ Finset.Ioc L M, 1 / ↑n + 1 / ↑M + ↑W.card / ↑M ≤ 2 * ∑ n ∈ A, 1 / ↑n
+'Paper287.correction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.correction_bound : ∀ {L M : ℕ},
+  0 < L → L ≤ M → ∀ (A : Finset ℕ), ∑ n ∈ Finset.Ioc L M \ A, 1 / (↑n * (↑n - 1)) ≤ 1 / ↑L - 1 / ↑M
+'Paper287.wall_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.wall_ceiling : ∀ {L M : ℕ} {A : Finset ℕ},
+  Paper287.Cover L M A →
+    ∑ n ∈ A, 1 / ↑n = 1 →
+      Real.log ((↑M + 1) / (↑L + 1)) ≤ ∑ n ∈ Finset.Ioc L M, 1 / ↑n ∧
+        ∑ n ∈ Finset.Ioc L M, 1 / ↑n ≤ 2 - 1 / ↑M - ↑(Erdos287.Scheme2.unitStepFinset A).card / ↑M
+'Paper287.window_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.window_charge : ∀ {L M h t u : ℕ} {A : Finset ℕ},
+  Paper287.Cover L M A →
+    4 ≤ M →
+      2 * L < M →
+        u ∈ Paper287.goodStarts M h t →
+          t ≤
+            t * (Paper287.highWalls M A ∩ Paper287.window u h).card +
+              (Paper287.exceptions M A ∩ Paper287.window u h).card
+'Paper287.window_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.window_multiplicity : ∀ (S T : Finset ℕ) (h : ℕ), ∑ u ∈ S, (T ∩ Paper287.window u h).card ≤ h * T.card
+'Paper287.robust_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.robust_walls : ∀ {L M : ℕ} {A : Finset ℕ},
+  Paper287.Cover L M A →
+    4 ≤ M →
+      2 * L < M →
+        ∀ (h t : ℕ),
+          t * (Paper287.goodStarts M h t).card ≤
+            t * (h * (Paper287.highWalls M A).card) + h * (Paper287.exceptions M A).card
+'Paper287.exceptions_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.exceptions_empty : ∀ {M : ℕ} {A : Finset ℕ},
+  44 < M → A ⊆ Finset.Ioc 0 M → ∑ n ∈ A, 1 / ↑n = 1 → Paper287.exceptions M A = ∅
+'Paper287.exact_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.exact_walls : ∀ {L M : ℕ} {A : Finset ℕ},
+  Paper287.Cover L M A →
+    44 < M →
+      2 * L < M → ∑ n ∈ A, 1 / ↑n = 1 → ∀ (h : ℕ), (Paper287.goodStarts M h 1).card ≤ h * (Paper287.highWalls M A).card
+'Paper287.good_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper287.good_density : ∀ (M h t : ℕ),
+  M ≤ 4 * (Paper287.goodStarts M h t).card + 8 * (Paper287.badStarts M h t).card + 4 * h + 2
+'Paper287.robust_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper287.robust_quarter : ∀ {L M : ℕ} {A : Finset ℕ},
+  Paper287.Cover L M A →
+    4 ≤ M →
+      2 * L < M →
+        ∀ (h t : ℕ),
+          t * M ≤
+            4 * t * (h * (Paper287.highWalls M A).card) + t * (8 * (Paper287.badStarts M h t).card + 4 * h + 2) +
+              4 * h * (Paper287.exceptions M A).card
